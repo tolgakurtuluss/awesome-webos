@@ -149,6 +149,9 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [TiviBro](https://github.com/ohmybahgosh/TiviBro) - TiviMate-style IPTV player with a channel guide and catch-up, for Xtream Codes or M3U playlists. Developed with AI assistance, according to its README.
 ![Stars](https://img.shields.io/github/stars/ohmybahgosh/TiviBro?style=flat-square)
 
+- [HLS Stream Player](https://github.com/yavuzKomecoglu/hls-stream-player) - Open-source player for your own M3U/M3U8 playlists and Xtream Codes accounts that sorts content into Live TV, Movies and Series, with favorites, resume and a remote-friendly English/Turkish interface. Installs through Developer Mode without root; targets webOS 4.0 and newer.
+![Stars](https://img.shields.io/github/stars/yavuzKomecoglu/hls-stream-player?style=flat-square)
+
 ## Games and game streaming
 
 - [RetroArch](https://repo.webosbrew.org/apps/com.retroarch.webos/) - Libretro emulation frontend. It may need the [webOS 64-bit bridge](https://repo.webosbrew.org/apps/org.webosbrew.bridge-64to32/), so check the current instructions for your TV.
