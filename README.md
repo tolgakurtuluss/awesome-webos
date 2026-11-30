@@ -245,6 +245,8 @@ To use the official Developer Mode, you need a free LG Developer account and the
 
 - [SynergyWebOS](https://github.com/ryanspice/SynergyWebOS) - Native Synergy keyboard and mouse client for rooted LG webOS TVs, with separately provisioned input services. Its 0.4.1 candidate adds an optional Windows XInput bridge; physical controller validation is pending. ![Stars](https://img.shields.io/github/stars/ryanspice/SynergyWebOS?style=flat-square)
 
+- [TranslateOS](https://github.com/emrah-aydin/TranslateOS) - Instant Turkish subtitles for PS5 games on LG TVs: real-time AI-powered translation for GTA 5 and GTA 6. No computer required—just the TV. ![Stars](https://img.shields.io/github/stars/emrah-aydin/TranslateOS?style=flat-square)
+
 ## Privacy and debloating
 
 > ⚠️ **Note:** Blocking updates, telemetry, or network traffic can break apps and TV features. See [SAFETY.md](SAFETY.md) before applying these tools.
@@ -302,7 +304,15 @@ To use the official Developer Mode, you need a free LG Developer account and the
 
 ## Browsers
 
--[tobeaddedlater](tobeaddedlater)
+- [WebOS-Chromium Browser](https://github.com/sarahahzub/WebOS-Chromium) - Native Chromium Browser Port for LG webOS TVs, with GPU rendering and hardware video decoding. Tuned for TV memory and fast launch. Installs as a Developer Mode IPK, No Root Needed.
+![Stars](https://img.shields.io/github/stars/sarahahzub/WebOS-Chromium?style=flat-square)
+
+- [Wren Browser](https://github.com/sostk/webos-wpe-browser) - A native web browser for LG TVs: WPE WebKit 2.50 with a JavaScript JIT, GPU drawing, hardware video through LG's own media pipeline and Widevine DRM on the TV's built-in CDM.
+![Stars](https://img.shields.io/github/stars/sostk/webos-wpe-browser?style=flat-square)
+
+- [Robin Browser](https://github.com/mihai2mn/robin-webos) - Robin: a web browser for rooted LG webOS TVs, driven with the remote. Based on Wren by sostk.
+![Stars](https://img.shields.io/github/stars/mihai2mn/robin-webos?style=flat-square)
+
 
 ## Rooting and recovery
 
