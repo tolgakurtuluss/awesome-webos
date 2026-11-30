@@ -478,6 +478,9 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [Bolli Twitch](https://github.com/aktiwers/bolli-twitch) - Unofficial Twitch client for LG webOS TVs modelled on Twitch's TV app, with ad-free live streams and past broadcasts up to 1080p60, chat with third-party emotes, and channel points. Tested on an LG C7 with webOS 3.9; developed with AI assistance.
 ![Stars](https://img.shields.io/github/stars/aktiwers/bolli-twitch?style=flat-square)
 
+- [Octane for Twitch](https://github.com/andreswhr/octane-twitch) - Native ad-free Twitch client for LG webOS TVs written in Rust with SDL2 and OpenGL ES (no browser or WebView), with live streams, live rewind, past broadcasts and clips, chat with third-party emotes, and channel points. Developed with AI assistance.
+![Stars](https://img.shields.io/github/stars/andreswhr/octane-twitch?style=flat-square)
+
 - [Crunchyroll](https://repo.webosbrew.org/apps/com.crunchyroll.webos/) - Crunchyroll client for webOS.
 
 - [Crunchyroll Stream](https://repo.webosbrew.org/apps/com.crunchyroll.stream.app/) - Another Crunchyroll client for webOS.
