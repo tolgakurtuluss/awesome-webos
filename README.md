@@ -277,6 +277,8 @@ To use the official Developer Mode, you need a free LG Developer account and the
 
 - [NightLight](https://github.com/evilbananas/nightlight-webos) - Turns Eye Comfort Mode (LG's blue light filter) on in the evening and off in the morning, following sunset and sunrise (with an optional offset) or fixed times. Requires root and the Homebrew Channel. Tested on webOS 10.3.1. ![Stars](https://img.shields.io/github/stars/evilbananas/nightlight-webos?style=flat-square)
 
+- [BrewDash](https://github.com/sodasoba1/BrewDash) - Native dashboard for rooted LG webOS TVs, bringing SABnzbd, Radarr, Sonarr, Seerr and Pi-hole monitoring and controls together in a remote-friendly interface, with optional online media discovery. Requires root and the Homebrew Channel. Tested on webOS 24; compatibility with other versions is not yet confirmed. ![Stars](https://img.shields.io/github/stars/sodasoba1/BrewDash?style=flat-square)
+
 - [USB Audio](https://github.com/ohmybahgosh/WEBOS-USB-AUDIO) - Turns on LG's built-in USB sound output on rooted LG webOS TVs, for USB headsets, speakers and DACs. Developed with AI assistance, according to its README.
 ![Stars](https://img.shields.io/github/stars/ohmybahgosh/WEBOS-USB-AUDIO?style=flat-square)
 
