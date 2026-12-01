@@ -148,6 +148,8 @@ To use the official Developer Mode, you need a free LG Developer account and the
 
 - [Stremio Origin](https://github.com/stremio-origin/webos) - A native TV app for Stremio addons, written in C, for LG webOS 4+ TVs.
 
+- [NieRTV](https://github.com/SikeXML/NieR-TV) - Ultra-minimal, 60 fps native Rust Stremio client for LG webOS (3.x–26), Windows (x64), and Android (Android TV + Phones/Tablets).![Stars](https://img.shields.io/github/stars/SikeXML/NieR-TV?style=flat-square)
+
 - [TiviBro](https://github.com/ohmybahgosh/TiviBro) - TiviMate-style IPTV player with a channel guide and catch-up, for Xtream Codes or M3U playlists. Developed with AI assistance, according to its README.
 ![Stars](https://img.shields.io/github/stars/ohmybahgosh/TiviBro?style=flat-square)
 
@@ -339,7 +341,7 @@ To use the official Developer Mode, you need a free LG Developer account and the
 ![Stars](https://img.shields.io/github/stars/lasharor/cleanyourtv-WebOS?style=flat-square)
 
 - [tvlauncher](https://github.com/Mokto/tvlauncher) - Native Rust and SDL2 home screen and media player for rooted LG TVs, with Jellyfin, Plex and live TV, drawn without a browser or WebView. Requires root and the Homebrew Channel. Tested on an LG C1 with webOS 6.5.3. ![Stars](https://img.shields.io/github/stars/Mokto/tvlauncher?style=flat-square)
-- 
+
 - [WiiOS](https://github.com/KaykCaputo/WiiOS-webOS) - Wii-inspired home screen launcher for LG webOS TVs. ![Stars](https://img.shields.io/github/stars/KaykCaputo/WiiOS-webOS?style=flat-square)
 
 - [webOS Console Home](https://github.com/testtrader1993/webos-console-home) - Console-style home screen with large tiles for HDMI inputs, settings and screen off, installed through Developer Mode without root. Tested on webOS 6.5. ![Stars](https://img.shields.io/github/stars/testtrader1993/webos-console-home?style=flat-square)
