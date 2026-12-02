@@ -292,6 +292,8 @@ To use the official Developer Mode, you need a free LG Developer account and the
 
 - [tos-subs](https://github.com/tolgakurtuluss/tos-subs) - Real-time game subtitle translation on your LG webOS TV. No PC, camera or capture card needed — everything runs on the TV over HDMI (PS4/PS5, Xbox, Switch, PC). ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/tos-subs?style=flat-square)
 
+- [lg-oled-screenshrink](https://github.com/joonkeat/lg-oled-screenshrink) - A workaround to mitigate LG OLED screen delamination by shrinking the active display area. ![Stars](https://img.shields.io/github/stars/joonkeat/lg-oled-screenshrink?style=flat-square)
+
 
 ## Privacy and debloating
 
