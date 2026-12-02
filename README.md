@@ -201,6 +201,8 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [Hotaru](https://github.com/renjfk/hotaru-webos) - Native PlayStation Remote Play client for LG webOS TVs, built on chiaki-ng's libchiaki. Installs in Developer Mode or through the Homebrew Channel on a rooted TV; currently an early beta tested on webOS 6.
 ![Stars](https://img.shields.io/github/stars/renjfk/hotaru-webos?style=flat-square)
 
+- [TurboRiviera](https://github.com/famcellini/TurboRiviera) - An original 90s-style arcade road racer for LG webOS TVs. ![Stars](https://img.shields.io/github/stars/famcellini/TurboRiviera?style=flat-square)
+
 ## Ambilight and lighting
 
 - [PicCap](https://github.com/TBSniller/piccap) - Ambilight sender app that works with compatible Hyperion setups.
@@ -414,8 +416,6 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [webOS Homebrew Project: Dev Mode guide](https://www.webosbrew.org/devmode) - Community walkthrough for enabling Developer Mode.
 
 - [webOS Homebrew Project: Rooting guide](https://www.webosbrew.org/rooting) - Community guide to rooting supported TVs.
-
-- [LG TV GitHub Stars list](https://github.com/stars/m1804-code/lists/lg-tv) - Community-curated list of LG TV-related repositories.
 
 - [cobuild: LG TVs](https://cobuild.sh/devices/lg-tvs) - Catalog of 40 open-source apps and tools for LG webOS TVs, grouped by what they do, with supported model years.
   
