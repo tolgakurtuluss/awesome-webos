@@ -38,6 +38,16 @@ Use a Markdown list entry with a title-cased project name, a dash, and a descrip
 - [Project Name](https://github.com/<your-user-name>/<your-repo-name>) - A concise description of what the project does.
 ```
 
+### Tagging native apps
+
+If the TV app is native code (C, C++, Rust, QML, SDL, OpenGL ES) rather than a web app or WebView, add the Native badge before the Stars badge:
+
+```md
+- [Project Name](https://github.com/<your-user-name>/<your-repo-name>) - A concise description of what the project does. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/<your-user-name>/<your-repo-name>?style=flat-square)
+```
+
+Only use it when the TV app itself is native. A web UI that controls a native service, or a web app packaged as an `.ipk`, does not qualify.
+
 ## Pull request checklist
 
 - [ ] The resource is relevant to webOS TVs.
@@ -45,6 +55,7 @@ Use a Markdown list entry with a title-cased project name, a dash, and a descrip
 - [ ] The resource is not a duplicate.
 - [ ] The description is factual, concise, starts with an uppercase letter, and ends with a period.
 - [ ] A GitHub repository entry includes a Stars badge with the correct owner and repository name.
+- [ ] The Native badge is only used for genuinely native (non-web) TV apps.
 - [ ] The entry is in the most appropriate category.
 - [ ] Compatibility and root requirements are only stated when supported by evidence.
 - [ ] Attribution is accurate and does not imply that the person who shared the link created the project.
