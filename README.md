@@ -50,128 +50,124 @@ To use the official Developer Mode, you need a free LG Developer account and the
 
 - [Kodi](https://github.com/xbmc/xbmc) - Open-source media player and entertainment hub. The catalog lists webOS 4.0 or later as a requirement. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/xbmc/xbmc?style=flat-square)
 
-- [Jellyfin](https://github.com/jellyfin/jellyfin-webos) - webOS client for Jellyfin Server.
-![Stars](https://img.shields.io/github/stars/jellyfin/jellyfin-webos?style=flat-square)
-
-- [Moonfin](https://github.com/Moonfin-Client/Smart-TV) - Enhanced Jellyfin client for LG webOS and Samsung Tizen TVs. Built with the Enact/Sandstone framework.
-![Stars](https://img.shields.io/github/stars/Moonfin-Client/Smart-TV?style=flat-square)
-
-- [Litefin](https://github.com/MoazSalem/litefin) - High-performance Jellyfin client for LG webOS and Samsung Tizen TVs. Designed to run well even on older hardware.
-![Stars](https://img.shields.io/github/stars/MoazSalem/litefin?style=flat-square)
-
-- [Breezyfin](https://github.com/botagas/Breezyfin) - Unofficial, performance-oriented Jellyfin client for LG webOS TVs. Offers a remote-friendly TV interface.
-![Stars](https://img.shields.io/github/stars/botagas/Breezyfin?style=flat-square)
-
-- [OcenFin](https://github.com/seluce/OcenFin) - Lightweight Jellyfin client built with Svelte for TV performance. Developed with heavy AI assistance, according to its FAQ.
-![Stars](https://img.shields.io/github/stars/seluce/OcenFin?style=flat-square)
-
-- [PlxNative](https://github.com/plxnative/plx-native) - Unofficial native Plex client, not affiliated with Plex. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/plxnative/plx-native?style=flat-square)
-
-- [Immich](https://github.com/aneeshtigga/immich-webos) - webOS client for the Immich photo server. ![Stars](https://img.shields.io/github/stars/aneeshtigga/immich-webos?style=flat-square)
-
-- [Immich TV](https://github.com/Seeky91/immich-tv-webos) - Your self-hosted Immich photo and video library on your LG TV, built to be browsed from the couch with the remote. ![Stars](https://img.shields.io/github/stars/Seeky91/immich-tv-webos?style=flat-square)
-
-- [Gallery3D](https://github.com/mariotaku/Gallery3D) - The classic Android Froyo 3D photo gallery, for photos on a USB drive. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/Gallery3D?style=flat-square)
-
 - [YouTube AdFree](https://github.com/webosbrew/youtube-webos) - YouTube TV app with ad blocking and SponsorBlock integration. Uninstall the official YouTube app before installing it.
 ![Stars](https://img.shields.io/github/stars/webosbrew/youtube-webos?style=flat-square)
 
-- [youtube-webos](https://github.com/NicholasBly/youtube-webos) - Unofficial YouTube app for webOS without ads.
-![Stars](https://img.shields.io/github/stars/NicholasBly/youtube-webos?style=flat-square)
-
-- [youtube-webos-fork](https://github.com/foxi69/youtube-webos) - Another fork of unofficial YouTube app for webOS without ads.
-![Stars](https://img.shields.io/github/stars/foxi69/youtube-webos?style=flat-square)
-
-- [Bolli YouTube](https://github.com/aktiwers/bolli-youtube) - Unofficial YouTube client for LG webOS TVs with its own player, ad blocking, SponsorBlock, DeArrow, Return YouTube Dislike, and casting from the YouTube and YouTube Music phone apps. Tested on an LG C7 with webOS 3.9; developed with AI assistance.
-![Stars](https://img.shields.io/github/stars/aktiwers/bolli-youtube?style=flat-square)
-
-- [ytnative](https://github.com/danzig666/ytnative) - Ad-free native YouTube client written in Rust, a port of SmartTube. Plays up to 4K60 with HDR10 (AV1), with SponsorBlock, sign-in and account features, and installs from its own Homebrew Channel repository. Does not require root. Needs webOS 4 or newer; tested on an LG C3 (webOS 23), an LG BX (webOS 5.5) and an LG C9 (webOS 4.10). Developed with AI assistance.
-![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/danzig666/ytnative?style=flat-square)
-
-- [YouTube webOS Cobalt AdFree](https://github.com/RF1705/youtube-webos-cobalt-adfree) - Unofficial Cobalt-based YouTube client for webOS TVs with ad blocking and SponsorBlock support. Installs through the Homebrew Channel and replaces the official YouTube app. ![Stars](https://img.shields.io/github/stars/RF1705/youtube-webos-cobalt-adfree?style=flat-square)
-  
-- [Twitch AdFree](https://github.com/adamff-dev/twitch-adfree-webos) - Twitch client for webOS TVs. ![Stars](https://img.shields.io/github/stars/adamff-dev/twitch-adfree-webos?style=flat-square)
-
-- [SmartTwitchWebOSTV](https://github.com/fgl27/SmartTwitchTV) - Twitch client with a TV-focused experience. ![Stars](https://img.shields.io/github/stars/fgl27/SmartTwitchTV?style=flat-square)
-
-- [Bolli Twitch](https://github.com/aktiwers/bolli-twitch) - Unofficial Twitch client for LG webOS TVs modelled on Twitch's TV app, with ad-free live streams and past broadcasts up to 1080p60, chat with third-party emotes, and channel points. Tested on an LG C7 with webOS 3.9; developed with AI assistance.
-![Stars](https://img.shields.io/github/stars/aktiwers/bolli-twitch?style=flat-square)
-
-- [Octane for Twitch](https://github.com/andreswhr/octane-twitch) - Native ad-free Twitch client for LG webOS TVs written in Rust with SDL2 and OpenGL ES (no browser or WebView), with live streams, live rewind, past broadcasts and clips, chat with third-party emotes, and channel points. Developed with AI assistance.
-![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/andreswhr/octane-twitch?style=flat-square)
-
-- [Crunchyroll](https://github.com/mateussouzaweb/crunchyroll-webos) - Crunchyroll client for webOS. ![Stars](https://img.shields.io/github/stars/mateussouzaweb/crunchyroll-webos?style=flat-square)
-
-- [Crunchyroll Stream](https://github.com/ediaz23/crunchyroll-webos-stream) - Unofficial Crunchyroll app for LG Smart TVs, allowing users to browse and stream anime directly on their TV. ![Stars](https://img.shields.io/github/stars/ediaz23/crunchyroll-webos-stream?style=flat-square)
-
-- [BiliTV webOS](https://github.com/asdf17128/bili-webos) - Open-source Bilibili client for LG webOS TVs.
-![Stars](https://img.shields.io/github/stars/asdf17128/bili-webos?style=flat-square)
-
-- [Qoder IPTV Player](https://github.com/HCLGitHub/qoder-iptv) - IPTV player for webOS. ![Stars](https://img.shields.io/github/stars/HCLGitHub/qoder-iptv?style=flat-square)
-
-- [WebOS TVHeadend Client](https://github.com/WillinuX-Code/webos-tvheadend) - Client for watching live TV from a TVHeadend server. ![Stars](https://img.shields.io/github/stars/WillinuX-Code/webos-tvheadend?style=flat-square)
-
-- [Subsonic Player](https://github.com/pando85/subsonic-player-webos) - Web-based music player for Subsonic-compatible servers. ![Stars](https://img.shields.io/github/stars/pando85/subsonic-player-webos?style=flat-square)
-
-- [Sendspin Cinema](https://github.com/zonya/sendspin-cinema-webos) - Multimedia app available through the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/zonya/sendspin-cinema-webos?style=flat-square)
-
-- [streamkatze](https://github.com/informatic/streamkatze) - Streaming app available through the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/informatic/streamkatze?style=flat-square)
-
-- [DecoTV](https://github.com/CheerChen/decotv-webos) - Media app available through the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/CheerChen/decotv-webos?style=flat-square)
-
-- [Nuvio Native Legacy](https://github.com/iqui27/nuvio-native-legacy) - An unofficial native Nuvio client app for LG webOS 3+ TVs.
-![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/iqui27/nuvio-native-legacy?style=flat-square)
+- [PlxNative](https://github.com/plxnative/plx-native) - Unofficial native Plex client, not affiliated with Plex. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/plxnative/plx-native?style=flat-square)
 
 - [Nuvio TV (Smart)](https://github.com/NuvioMedia/NuvioTVSmart) - Official Chromium web-based Nuvio client app. Nuvio TV supports LG webOS TVs from 2020 onward (webOS 5+).
 ![Stars](https://img.shields.io/github/stars/NuvioMedia/NuvioTVSmart?style=flat-square)
 
-- [Decoder bench](https://github.com/beatcracker/decoder-bench) - Tool for testing the TV's video decoding capabilities. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/beatcracker/decoder-bench?style=flat-square)
+- [Jellyfin](https://github.com/jellyfin/jellyfin-webos) - webOS client for Jellyfin Server.
+![Stars](https://img.shields.io/github/stars/jellyfin/jellyfin-webos?style=flat-square)
 
-- [native-jelly](https://github.com/sostk/native-jelly) - A native Jellyfin client adapted from PLX Native, with a modern TV-focused interface and Jellyfin support.
-![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/sostk/native-jelly?style=flat-square)
+- [SmartTwitchWebOSTV](https://github.com/fgl27/SmartTwitchTV) - Twitch client with a TV-focused experience. ![Stars](https://img.shields.io/github/stars/fgl27/SmartTwitchTV?style=flat-square)
 
-- [CSWeb TV](https://github.com/sostk/cloudstream-webos-native) - A native LG webOS TV app that runs unmodified CloudStream .cs3 extensions on the TV.
-![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/sostk/cloudstream-webos-native?style=flat-square)
+- [Nuvio Native Legacy](https://github.com/iqui27/nuvio-native-legacy) - An unofficial native Nuvio client app for LG webOS 3+ TVs.
+![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/iqui27/nuvio-native-legacy?style=flat-square)
+
+- [youtube-webos](https://github.com/NicholasBly/youtube-webos) - Unofficial YouTube app for webOS without ads.
+![Stars](https://img.shields.io/github/stars/NicholasBly/youtube-webos?style=flat-square)
+
+- [Litefin](https://github.com/MoazSalem/litefin) - High-performance Jellyfin client for LG webOS and Samsung Tizen TVs. Designed to run well even on older hardware.
+![Stars](https://img.shields.io/github/stars/MoazSalem/litefin?style=flat-square)
+
+- [Moonfin](https://github.com/Moonfin-Client/Smart-TV) - Enhanced Jellyfin client for LG webOS and Samsung Tizen TVs. Built with the Enact/Sandstone framework.
+![Stars](https://img.shields.io/github/stars/Moonfin-Client/Smart-TV?style=flat-square)
+
+- [Stremio Origin](https://github.com/stremio-origin/webos) - A native TV app for Stremio addons, written in C, for LG webOS 4+ TVs. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square)
+
+- [YouTube webOS Cobalt AdFree](https://github.com/RF1705/youtube-webos-cobalt-adfree) - Unofficial Cobalt-based YouTube client for webOS TVs with ad blocking and SponsorBlock support. Installs through the Homebrew Channel and replaces the official YouTube app. ![Stars](https://img.shields.io/github/stars/RF1705/youtube-webos-cobalt-adfree?style=flat-square)
+
+- [BiliTV webOS](https://github.com/asdf17128/bili-webos) - Open-source Bilibili client for LG webOS TVs.
+![Stars](https://img.shields.io/github/stars/asdf17128/bili-webos?style=flat-square)
 
 - [aurora-tv](https://github.com/GuiDev1994/aurora-tv) - Unofficial fork of Moonlight TV for LG webOS (C1–C5 and compatible sets), focused on high-quality streaming on OLED TVs with a remote- and gamepad-friendly UI.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/GuiDev1994/aurora-tv?style=flat-square)
 
-- [StashWebOS](https://github.com/pustal/StashWebOS) - An unofficial Stash client for LG webOS TVs, made for the remote and careful with the TV's small storage.
-![Stars](https://img.shields.io/github/stars/pustal/StashWebOS?style=flat-square)
+- [Crunchyroll](https://github.com/mateussouzaweb/crunchyroll-webos) - Crunchyroll client for webOS. ![Stars](https://img.shields.io/github/stars/mateussouzaweb/crunchyroll-webos?style=flat-square)
 
+- [Twitch AdFree](https://github.com/adamff-dev/twitch-adfree-webos) - Twitch client for webOS TVs. ![Stars](https://img.shields.io/github/stars/adamff-dev/twitch-adfree-webos?style=flat-square)
+  
 - [StremCompat](https://github.com/Alexesmm/stremcompat-lg-webos) - Unofficial Stremio compatibility client for older ARMv7 LG TVs running webOS 3.x and 4.x, with account and addon sync, source quality filters, and native playback. Installs through Developer Mode without root access. ![Stars](https://img.shields.io/github/stars/Alexesmm/stremcompat-lg-webos?style=flat-square)
 
-- [Stremio Origin](https://github.com/stremio-origin/webos) - A native TV app for Stremio addons, written in C, for LG webOS 4+ TVs. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square)
+- [ytnative](https://github.com/danzig666/ytnative) - Ad-free native YouTube client written in Rust, a port of SmartTube. Plays up to 4K60 with HDR10 (AV1), with SponsorBlock, sign-in and account features, and installs from its own Homebrew Channel repository. Does not require root. Needs webOS 4 or newer; tested on an LG C3 (webOS 23), an LG BX (webOS 5.5) and an LG C9 (webOS 4.10). Developed with AI assistance.
+![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/danzig666/ytnative?style=flat-square)
+
+- [Breezyfin](https://github.com/botagas/Breezyfin) - Unofficial, performance-oriented Jellyfin client for LG webOS TVs. Offers a remote-friendly TV interface.
+![Stars](https://img.shields.io/github/stars/botagas/Breezyfin?style=flat-square)
+
+- [Immich](https://github.com/aneeshtigga/immich-webos) - webOS client for the Immich photo server. ![Stars](https://img.shields.io/github/stars/aneeshtigga/immich-webos?style=flat-square)
+
+- [youtube-webos-fork](https://github.com/foxi69/youtube-webos) - Another fork of unofficial YouTube app for webOS without ads.
+![Stars](https://img.shields.io/github/stars/foxi69/youtube-webos?style=flat-square)
+
+- [Immich TV](https://github.com/Seeky91/immich-tv-webos) - Your self-hosted Immich photo and video library on your LG TV, built to be browsed from the couch with the remote. ![Stars](https://img.shields.io/github/stars/Seeky91/immich-tv-webos?style=flat-square)
+
+- [WebOS TVHeadend Client](https://github.com/WillinuX-Code/webos-tvheadend) - Client for watching live TV from a TVHeadend server. ![Stars](https://img.shields.io/github/stars/WillinuX-Code/webos-tvheadend?style=flat-square)
+
+- [Bolli YouTube](https://github.com/aktiwers/bolli-youtube) - Unofficial YouTube client for LG webOS TVs with its own player, ad blocking, SponsorBlock, DeArrow, Return YouTube Dislike, and casting from the YouTube and YouTube Music phone apps. Tested on an LG C7 with webOS 3.9; developed with AI assistance.
+![Stars](https://img.shields.io/github/stars/aktiwers/bolli-youtube?style=flat-square)
+
+- [native-jelly](https://github.com/sostk/native-jelly) - A native Jellyfin client adapted from PLX Native, with a modern TV-focused interface and Jellyfin support.
+![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/sostk/native-jelly?style=flat-square)
 
 - [TiviBro](https://github.com/ohmybahgosh/TiviBro) - TiviMate-style IPTV player with a channel guide and catch-up, for Xtream Codes or M3U playlists. Developed with AI assistance, according to its README.
 ![Stars](https://img.shields.io/github/stars/ohmybahgosh/TiviBro?style=flat-square)
 
+- [OcenFin](https://github.com/seluce/OcenFin) - Lightweight Jellyfin client built with Svelte for TV performance. Developed with heavy AI assistance, according to its FAQ.
+![Stars](https://img.shields.io/github/stars/seluce/OcenFin?style=flat-square)
+
+- [CSWeb TV](https://github.com/sostk/cloudstream-webos-native) - A native LG webOS TV app that runs unmodified CloudStream .cs3 extensions on the TV.
+![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/sostk/cloudstream-webos-native?style=flat-square)
+
+- [Crunchyroll Stream](https://github.com/ediaz23/crunchyroll-webos-stream) - Unofficial Crunchyroll app for LG Smart TVs, allowing users to browse and stream anime directly on their TV. ![Stars](https://img.shields.io/github/stars/ediaz23/crunchyroll-webos-stream?style=flat-square)
+
+- [Sendspin Cinema](https://github.com/zonya/sendspin-cinema-webos) - Multimedia app available through the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/zonya/sendspin-cinema-webos?style=flat-square)
+
+- [Octane for Twitch](https://github.com/andreswhr/octane-twitch) - Native ad-free Twitch client for LG webOS TVs written in Rust with SDL2 and OpenGL ES (no browser or WebView), with live streams, live rewind, past broadcasts and clips, chat with third-party emotes, and channel points. Developed with AI assistance.
+![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/andreswhr/octane-twitch?style=flat-square)
+
 - [HLS Stream Player](https://github.com/yavuzKomecoglu/hls-stream-player) - Open-source player for your own M3U/M3U8 playlists and Xtream Codes accounts that sorts content into Live TV, Movies and Series, with favorites, resume and a remote-friendly English/Turkish interface. Installs through Developer Mode without root; targets webOS 4.0 and newer.
 ![Stars](https://img.shields.io/github/stars/yavuzKomecoglu/hls-stream-player?style=flat-square)
 
-## Games and game streaming
+- [Qoder IPTV Player](https://github.com/HCLGitHub/qoder-iptv) - IPTV player for webOS. ![Stars](https://img.shields.io/github/stars/HCLGitHub/qoder-iptv?style=flat-square)
 
-- [RetroArch](https://github.com/webosbrew/RetroArch) - RetroArch is a free, open-source frontend for emulators, game engines, and media players built on the libretro API. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/webosbrew/RetroArch?style=flat-square)
+- [Subsonic Player](https://github.com/pando85/subsonic-player-webos) - Web-based music player for Subsonic-compatible servers. ![Stars](https://img.shields.io/github/stars/pando85/subsonic-player-webos?style=flat-square)
+
+- [Decoder bench](https://github.com/beatcracker/decoder-bench) - Tool for testing the TV's video decoding capabilities. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/beatcracker/decoder-bench?style=flat-square)
+
+- [streamkatze](https://github.com/informatic/streamkatze) - Streaming app available through the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/informatic/streamkatze?style=flat-square)
+
+- [Bolli Twitch](https://github.com/aktiwers/bolli-twitch) - Unofficial Twitch client for LG webOS TVs modelled on Twitch's TV app, with ad-free live streams and past broadcasts up to 1080p60, chat with third-party emotes, and channel points. Tested on an LG C7 with webOS 3.9; developed with AI assistance.
+![Stars](https://img.shields.io/github/stars/aktiwers/bolli-twitch?style=flat-square)
+
+- [DecoTV](https://github.com/CheerChen/decotv-webos) - Media app available through the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/CheerChen/decotv-webos?style=flat-square)
+
+- [StashWebOS](https://github.com/pustal/StashWebOS) - An unofficial Stash client for LG webOS TVs, made for the remote and careful with the TV's small storage.
+![Stars](https://img.shields.io/github/stars/pustal/StashWebOS?style=flat-square)
+
+- [Gallery3D](https://github.com/mariotaku/Gallery3D) - The classic Android Froyo 3D photo gallery, for photos on a USB drive. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/Gallery3D?style=flat-square)
+
+## Games and game streaming
 
 - [Moonlight TV](https://github.com/mariotaku/moonlight-tv) - Lightweight NVIDIA GameStream client for streaming PC games to your TV. Supports up to four controllers.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/moonlight-tv?style=flat-square)
 
 - [IHSplay](https://github.com/mariotaku/ihsplay) - SDL2-based Steam Link client for webOS TV ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/ihsplay?style=flat-square)
 
+- [RetroArch](https://github.com/webosbrew/RetroArch) - RetroArch is a free, open-source frontend for emulators, game engines, and media players built on the libretro API. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/webosbrew/RetroArch?style=flat-square)
+
 - [Punktfunk](https://github.com/punktfunk/client-webos/) - Low-latency desktop/game streaming client. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/punktfunk/client-webos?style=flat-square)
-
-- [PocketVibe](https://github.com/tolgakurtuluss/pocketvibe-webos) - Play three.js games on your webOS. A launcher, game store and starter kit for ROCKNIX and Android handhelds.
-![Stars](https://img.shields.io/github/stars/tolgakurtuluss/pocketvibe-webos?style=flat-square)
-
-- [OpenTTD](https://github.com/7coil/webos-openttd) - OpenTTD is an open source simulation game based on Transport Tycoon Deluxe. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/7coil/webos-openttd?style=flat-square)
-
-- [Chocolate Doom Demo](https://github.com/webosbrew/chocolate-doom) - Demo build of the classic Doom source port. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/webosbrew/chocolate-doom?style=flat-square)
 
 - [3D Pinball – Space Cadet](https://github.com/webosbrew/SpaceCadetPinball) - Port of the classic Windows pinball game. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/webosbrew/SpaceCadetPinball?style=flat-square)
 
-- [2048 Port](https://github.com/Kzuismee/2048-Port-for-WebOS) - The classic 2048 puzzle game, played with the remote. ![Stars](https://img.shields.io/github/stars/Kzuismee/2048-Port-for-WebOS?style=flat-square)
+- [Hotaru](https://github.com/renjfk/hotaru-webos) - Native PlayStation Remote Play client for LG webOS TVs, built on chiaki-ng's libchiaki. Installs in Developer Mode or through the Homebrew Channel on a rooted TV; currently an early beta tested on webOS 6.
+![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/renjfk/hotaru-webos?style=flat-square)
 
 - [Fruit Ninja](https://github.com/mariotaku/FruitNinja) - Unofficial webOS version of the arcade game. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/FruitNinja?style=flat-square)
+
+- [Chocolate Doom Demo](https://github.com/webosbrew/chocolate-doom) - Demo build of the classic Doom source port. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/webosbrew/chocolate-doom?style=flat-square)
 
 - [gfn-webos](https://github.com/duffpl/gfn-webos) - Unofficial native GeForce NOW client for LG webOS TVs, built on OpenNOW.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/duffpl/gfn-webos?style=flat-square)
@@ -179,20 +175,24 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [SonicWebMania](https://github.com/pustal/SonicWebMania) - Sonic Mania + Sonic 1, 2, CD and Sonic Nexus for LG webOS TVs. Requires the user to own the game(s) to provide the assets.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/SonicWebMania?style=flat-square)
 
-- [Sonic 3 - Angel Island Revisited](https://github.com/pustal/Sonic-3-A.I.R.-Knuckles-Web) - Sonic 3 - Angel Island Revisited for LG webOS TVs. Requires the user to own Sonic 3 and Knucles to provide the ROM file.
-![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Sonic-3-A.I.R.-Knuckles-Web?style=flat-square)
-
 - [Web Mario 64](https://github.com/pustal/Web-Mario-64) - uper Mario 64 for LG webOS TVs, built from Ghostship, HarbourMasters' PC port of the Super Mario 64 decompilation. Requires the user to own the game to provide the assets.
   ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Web-Mario-64?style=flat-square)
 
+- [OpenTTD](https://github.com/7coil/webos-openttd) - OpenTTD is an open source simulation game based on Transport Tycoon Deluxe. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/7coil/webos-openttd?style=flat-square)
+
 - [Animal Crossing Port](https://github.com/pustal/Animal-Crossing-WebOS) - Animal Crossing (GameCube) for LG webOS TVs. Requires the user to own the game to provide the assets.
   ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Animal-Crossing-WebOS?style=flat-square)
+
+- [PocketVibe](https://github.com/tolgakurtuluss/pocketvibe-webos) - Play three.js games on your webOS. A launcher, game store and starter kit for ROCKNIX and Android handhelds.
+![Stars](https://img.shields.io/github/stars/tolgakurtuluss/pocketvibe-webos?style=flat-square)
+
+- [2048 Port](https://github.com/Kzuismee/2048-Port-for-WebOS) - The classic 2048 puzzle game, played with the remote. ![Stars](https://img.shields.io/github/stars/Kzuismee/2048-Port-for-WebOS?style=flat-square)
   
+- [Sonic 3 - Angel Island Revisited](https://github.com/pustal/Sonic-3-A.I.R.-Knuckles-Web) - Sonic 3 - Angel Island Revisited for LG webOS TVs. Requires the user to own Sonic 3 and Knucles to provide the ROM file.
+![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Sonic-3-A.I.R.-Knuckles-Web?style=flat-square)
+
 - [Webmon](https://github.com/pustal/Webmon) - a Pokémon Gen1Recomp runner for WebOS. Root access and external USB drive highly recommended. Very important: read the README thoroughly.
   ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Webmon?style=flat-square)
-
-- [Hotaru](https://github.com/renjfk/hotaru-webos) - Native PlayStation Remote Play client for LG webOS TVs, built on chiaki-ng's libchiaki. Installs in Developer Mode or through the Homebrew Channel on a rooted TV; currently an early beta tested on webOS 6.
-![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/renjfk/hotaru-webos?style=flat-square)
 
 - [TurboRiviera](https://github.com/famcellini/TurboRiviera) - An original 90s-style arcade road racer for LG webOS TVs. ![Stars](https://img.shields.io/github/stars/famcellini/TurboRiviera?style=flat-square)
 
@@ -201,17 +201,17 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [PicCap](https://github.com/TBSniller/piccap) - Ambilight sender app that works with compatible Hyperion setups.
 ![Stars](https://img.shields.io/github/stars/TBSniller/piccap?style=flat-square)
 
-- [Piccap On/Off Remote](https://github.com/Bahoue/OnOff-Remote) - Remaps the Movies or Rakuten button to Pause/play PicCap. ![Stars](https://img.shields.io/github/stars/Bahoue/OnOff-Remote?style=flat-square)
-
 - [HyperHDR](https://github.com/webosbrew/hyperhdr-webos-loader) - HyperHDR (Fork of Hyperion.NG) ambient lighting service incl. frontend to start/stop/autostart the daemon. ![Stars](https://img.shields.io/github/stars/webosbrew/hyperhdr-webos-loader?style=flat-square)
-
-- [HyperDRM](https://gitea.adnau.de/matze19999/HyperDRM) - Ambient Light for webOS, Hyperion/HyperHDR and native ARM service that reads LG color histograms and sends spatial LED colors to a configurable Hyperion or HyperHDR receiver.
 
 - [lg-hue-sync](https://github.com/adeze/lg-hue-sync) - Native LG webOS ambient sync for Philips Hue Entertainment and Nanoleaf 4D.
 ![Stars](https://img.shields.io/github/stars/adeze/lg-hue-sync?style=flat-square)
 
 - [lg-hue-sync-fork](https://github.com/poiedk/lg-hue-sync) - Fork of lg-hue-sync, adds support for WLED, meaning you can do Ambilight with just a $5 ESP32 controller plus a LED strip instead of spendy Hue or Nanoleaf gear.
 ![Stars](https://img.shields.io/github/stars/poiedk/lg-hue-sync?style=flat-square)
+
+- [Piccap On/Off Remote](https://github.com/Bahoue/OnOff-Remote) - Remaps the Movies or Rakuten button to Pause/play PicCap. ![Stars](https://img.shields.io/github/stars/Bahoue/OnOff-Remote?style=flat-square)
+
+- [HyperDRM](https://gitea.adnau.de/matze19999/HyperDRM) - Ambient Light for webOS, Hyperion/HyperHDR and native ARM service that reads LG color histograms and sends spatial LED colors to a configurable Hyperion or HyperHDR receiver.
 
 ## Screensavers
 
@@ -225,66 +225,66 @@ To use the official Developer Mode, you need a free LG Developer account and the
 
 ## TV utilities
 
-- [VPN Client](https://github.com/sekrell/lgtv-vpn) - OpenVPN client with a control interface for webOS. ![Stars](https://img.shields.io/github/stars/sekrell/lgtv-vpn?style=flat-square)
-
-- [WireGuard VPN](https://github.com/RodriguezCF/webos-wireguard) - WireGuard VPN client for webOS. ![Stars](https://img.shields.io/github/stars/RodriguezCF/webos-wireguard?style=flat-square)
-
-- [VNCServer](https://github.com/Informatic/webos-vncserver) - VNC server for viewing and controlling the TV remotely. ![Stars](https://img.shields.io/github/stars/Informatic/webos-vncserver?style=flat-square)
-
-- [RustCouch](https://github.com/danzig666/webos-rustdesk-client) - RustDesk-compatible remote desktop client for controlling a Windows, Linux or macOS computer from the TV with the Magic Remote, on-screen keyboard or a USB/Bluetooth keyboard. Tested on an LG C3.
-![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/danzig666/webos-rustdesk-client?style=flat-square)
-
 - [LGTV Companion](https://github.com/JPersson77/LGTVCompanion) - Windows utility that automatically turns LG webOS TVs on and off with the PC, with command-line control and automation support.
 ![Stars](https://img.shields.io/github/stars/JPersson77/LGTVCompanion?style=flat-square)
-
-- [Open Service Menu](https://github.com/Kzuismee/Open-Service-Menu) - Opens the TV's hidden service menu. ![Stars](https://img.shields.io/github/stars/Kzuismee/Open-Service-Menu?style=flat-square)
-
-- [Sound Mode Fix](https://github.com/depau/webos-sound-mode-fix) - Fixes sound mode behavior on webOS TVs. ![Stars](https://img.shields.io/github/stars/depau/webos-sound-mode-fix?style=flat-square)
-
-- [Bluetooth Disabler](https://github.com/krzywro/webos-bluetooth-disabler) - Utility for disabling Bluetooth on the TV. ![Stars](https://img.shields.io/github/stars/krzywro/webos-bluetooth-disabler?style=flat-square)
-
-- [AmazOff Patcher](https://github.com/azoffshowy/AmazOff) - Patching utility available through the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/azoffshowy/AmazOff?style=flat-square)
-
-- [CCCBib](https://github.com/volkovmqx/cccbib) - Homebrew Channel app maintained under the webosbrew organization. ![Stars](https://img.shields.io/github/stars/volkovmqx/cccbib?style=flat-square)
-
-- [Auto Dev Token Refresh](https://github.com/LucifersCircle/WebOS-Token-Refresh-App/) - Refreshes the Developer Mode token on the TV. ![Stars](https://img.shields.io/github/stars/LucifersCircle/WebOS-Token-Refresh-App?style=flat-square)
 
 - [dts_restore_plus](https://github.com/josippapez/dts_restore_plus) - Restore DTS audio playback (and add Matroska Dolby Vision support) on rooted LG webOS TVs, where LG deliberately removed DTS decoding in firmware.
 ![Stars](https://img.shields.io/github/stars/josippapez/dts_restore_plus?style=flat-square)
 
-- [oscar-cam](https://github.com/larrysweb/oscar-cam) - A free, LAN-only camera grid for rooted LG webOS TVs. No account, no cloud, no telemetry. Camera credentials stay on the TV.
-![Stars](https://img.shields.io/github/stars/larrysweb/oscar-cam?style=flat-square)
-
-- [G5 System Monitor](https://github.com/Schrotty74/LG-G5-Apps/tree/main/apps/system-monitor) - Read-only system dashboard for rooted LG G5 TVs with webOS 25, showing CPU, RAM, storage, network and process data. ![Stars](https://img.shields.io/github/stars/Schrotty74/LG-G5-Apps?style=flat-square)
-
-- [solar-dash-tv](https://github.com/lockyt/solar-dash-tv) - FoxESS solar + battery dashboard and controls for LG webOS TVs, with Amber Electric prices and price notifications over any app.
-![Stars](https://img.shields.io/github/stars/lockyt/solar-dash-tv?style=flat-square)
+- [AmazOff Patcher](https://github.com/azoffshowy/AmazOff) - Patching utility available through the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/azoffshowy/AmazOff?style=flat-square)
 
 - [LG-USB-2-ETH0](https://github.com/ohmybahgosh/LG-USB-2-ETH0) - Make a USB Ethernet adapter the TV's eth0 on rooted LG webOS TVs, safely and at every boot. Developed with AI assistance, according to its README.
 ![Stars](https://img.shields.io/github/stars/ohmybahgosh/LG-USB-2-ETH0?style=flat-square)
 
+- [Auto Dev Token Refresh](https://github.com/LucifersCircle/WebOS-Token-Refresh-App/) - Refreshes the Developer Mode token on the TV. ![Stars](https://img.shields.io/github/stars/LucifersCircle/WebOS-Token-Refresh-App?style=flat-square)
+
+- [VNCServer](https://github.com/Informatic/webos-vncserver) - VNC server for viewing and controlling the TV remotely. ![Stars](https://img.shields.io/github/stars/Informatic/webos-vncserver?style=flat-square)
+
+- [lg-oled-screenshrink](https://github.com/joonkeat/lg-oled-screenshrink) - A workaround to mitigate LG OLED screen delamination by shrinking the active display area. ![Stars](https://img.shields.io/github/stars/joonkeat/lg-oled-screenshrink?style=flat-square)
+
+- [VPN Client](https://github.com/sekrell/lgtv-vpn) - OpenVPN client with a control interface for webOS. ![Stars](https://img.shields.io/github/stars/sekrell/lgtv-vpn?style=flat-square)
+
+- [CCCBib](https://github.com/volkovmqx/cccbib) - Homebrew Channel app maintained under the webosbrew organization. ![Stars](https://img.shields.io/github/stars/volkovmqx/cccbib?style=flat-square)
+
+- [WireGuard VPN](https://github.com/RodriguezCF/webos-wireguard) - WireGuard VPN client for webOS. ![Stars](https://img.shields.io/github/stars/RodriguezCF/webos-wireguard?style=flat-square)
+
+- [Sound Mode Fix](https://github.com/depau/webos-sound-mode-fix) - Fixes sound mode behavior on webOS TVs. ![Stars](https://img.shields.io/github/stars/depau/webos-sound-mode-fix?style=flat-square)
+
+- [Open Service Menu](https://github.com/Kzuismee/Open-Service-Menu) - Opens the TV's hidden service menu. ![Stars](https://img.shields.io/github/stars/Kzuismee/Open-Service-Menu?style=flat-square)
+
+- [Bluetooth Disabler](https://github.com/krzywro/webos-bluetooth-disabler) - Utility for disabling Bluetooth on the TV. ![Stars](https://img.shields.io/github/stars/krzywro/webos-bluetooth-disabler?style=flat-square)
+
 - [WebOS Entware Installer](https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER) - Installs Entware on rooted TVs with the Homebrew Channel, with a TV app for packages and add-ons. Developed with AI assistance, according to its README.
 ![Stars](https://img.shields.io/github/stars/ohmybahgosh/WEBOS-ENTWARE-INSTALLER?style=flat-square)
 
-- [Speedtest CLI](https://github.com/danzig666/webos-speedtest) - Runs the official Ookla Speedtest CLI on the TV and shows its live terminal output, followed by a results screen with download, upload, latency and throughput charts. Downloads the official CLI itself (SHA-256 pinned) and asks you to accept Ookla's terms in the app. Requires root and the Homebrew Channel. Tested on an LG C3 running webOS 10.2.2. Developed with AI assistance.
-![Stars](https://img.shields.io/github/stars/danzig666/webos-speedtest?style=flat-square)
-
 - [NightLight](https://github.com/evilbananas/nightlight-webos) - Turns Eye Comfort Mode (LG's blue light filter) on in the evening and off in the morning, following sunset and sunrise (with an optional offset) or fixed times. Requires root and the Homebrew Channel. Tested on webOS 10.3.1. ![Stars](https://img.shields.io/github/stars/evilbananas/nightlight-webos?style=flat-square)
+
+- [RustCouch](https://github.com/danzig666/webos-rustdesk-client) - RustDesk-compatible remote desktop client for controlling a Windows, Linux or macOS computer from the TV with the Magic Remote, on-screen keyboard or a USB/Bluetooth keyboard. Tested on an LG C3.
+![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/danzig666/webos-rustdesk-client?style=flat-square)
+
+- [WebSpace](https://github.com/pustal/WebSpace) - A small app for LG webOS TVs that lists the installed apps and the storage each one uses, so you can see what is filling the TV. Requires root access. ![Stars](https://img.shields.io/github/stars/pustal/WebSpace?style=flat-square)
+
+- [TranslateOS](https://github.com/emrah-aydin/TranslateOS) - Instant Turkish subtitles for PS5 games on LG TVs: real-time AI-powered translation for GTA 5 and GTA 6. No computer required—just the TV. ![Stars](https://img.shields.io/github/stars/emrah-aydin/TranslateOS?style=flat-square)
+
+- [oscar-cam](https://github.com/larrysweb/oscar-cam) - A free, LAN-only camera grid for rooted LG webOS TVs. No account, no cloud, no telemetry. Camera credentials stay on the TV.
+![Stars](https://img.shields.io/github/stars/larrysweb/oscar-cam?style=flat-square)
 
 - [BrewDash](https://github.com/sodasoba1/BrewDash) - Native dashboard for rooted LG webOS TVs, bringing SABnzbd, Radarr, Sonarr, Seerr and Pi-hole monitoring and controls together in a remote-friendly interface, with optional online media discovery. Requires root and the Homebrew Channel. Tested on webOS 24; compatibility with other versions is not yet confirmed. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/sodasoba1/BrewDash?style=flat-square)
 
 - [USB Audio](https://github.com/ohmybahgosh/WEBOS-USB-AUDIO) - Turns on LG's built-in USB sound output on rooted LG webOS TVs, for USB headsets, speakers and DACs. Developed with AI assistance, according to its README.
 ![Stars](https://img.shields.io/github/stars/ohmybahgosh/WEBOS-USB-AUDIO?style=flat-square)
 
-- [WebSpace](https://github.com/pustal/WebSpace) - A small app for LG webOS TVs that lists the installed apps and the storage each one uses, so you can see what is filling the TV. Requires root access. ![Stars](https://img.shields.io/github/stars/pustal/WebSpace?style=flat-square)
+- [G5 System Monitor](https://github.com/Schrotty74/LG-G5-Apps/tree/main/apps/system-monitor) - Read-only system dashboard for rooted LG G5 TVs with webOS 25, showing CPU, RAM, storage, network and process data. ![Stars](https://img.shields.io/github/stars/Schrotty74/LG-G5-Apps?style=flat-square)
+
+- [Speedtest CLI](https://github.com/danzig666/webos-speedtest) - Runs the official Ookla Speedtest CLI on the TV and shows its live terminal output, followed by a results screen with download, upload, latency and throughput charts. Downloads the official CLI itself (SHA-256 pinned) and asks you to accept Ookla's terms in the app. Requires root and the Homebrew Channel. Tested on an LG C3 running webOS 10.2.2. Developed with AI assistance.
+![Stars](https://img.shields.io/github/stars/danzig666/webos-speedtest?style=flat-square)
 
 - [SynergyWebOS](https://github.com/ryanspice/SynergyWebOS) - Native Synergy keyboard and mouse client for rooted LG webOS TVs, with separately provisioned input services. Its 0.4.1 candidate adds an optional Windows XInput bridge; physical controller validation is pending. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/ryanspice/SynergyWebOS?style=flat-square)
 
-- [TranslateOS](https://github.com/emrah-aydin/TranslateOS) - Instant Turkish subtitles for PS5 games on LG TVs: real-time AI-powered translation for GTA 5 and GTA 6. No computer required—just the TV. ![Stars](https://img.shields.io/github/stars/emrah-aydin/TranslateOS?style=flat-square)
-
 - [tos-subs](https://github.com/tolgakurtuluss/tos-subs) - Real-time subtitle translation on your LG webOS TV into any of 24 languages. No PC, camera or capture card needed — everything runs on the TV over HDMI (PS4/PS5, Xbox, Switch, PC). ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/tos-subs?style=flat-square)
 
-- [lg-oled-screenshrink](https://github.com/joonkeat/lg-oled-screenshrink) - A workaround to mitigate LG OLED screen delamination by shrinking the active display area. ![Stars](https://img.shields.io/github/stars/joonkeat/lg-oled-screenshrink?style=flat-square)
+- [solar-dash-tv](https://github.com/lockyt/solar-dash-tv) - FoxESS solar + battery dashboard and controls for LG webOS TVs, with Amber Electric prices and price notifications over any app.
+![Stars](https://img.shields.io/github/stars/lockyt/solar-dash-tv?style=flat-square)
 
 
 ## Privacy and debloating
@@ -294,33 +294,28 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [LG TV Blocklist](https://github.com/furkan-bayrak/lg-tv-blocklist) - DNS blocklists for filtering LG TV telemetry, ads, and phone-home traffic, with several filtering tiers.
 ![Stars](https://img.shields.io/github/stars/furkan-bayrak/lg-tv-blocklist?style=flat-square)
 
-- [LG App Update Blocker](https://github.com/dr0dr1dr2dr3/lgappupdateblocker) - Prevents LG from automatically updating installed apps. ![Stars](https://img.shields.io/github/stars/dr0dr1dr2dr3/lgappupdateblocker?style=flat-square)
-
 - [Life's Good Without Spying](https://github.com/lewisdoesstuff/lifesgoodwithoutspying) - A webOS homebrew app that switches off the surveillance stack on rooted LG TVs: ad delivery, Automatic Content Recognition, and always-on voice capture.
 ![Stars](https://img.shields.io/github/stars/lewisdoesstuff/lifesgoodwithoutspying?style=flat-square)
+
+- [LG App Update Blocker](https://github.com/dr0dr1dr2dr3/lgappupdateblocker) - Prevents LG from automatically updating installed apps. ![Stars](https://img.shields.io/github/stars/dr0dr1dr2dr3/lgappupdateblocker?style=flat-square)
 
 
 ## Launchers and home screens
 
+- [Free My TV](https://github.com/simbasjungles/free-my-tv) - A fast, ad-free home screen for Google TV, LG webOS and Samsung Tizen. One button to undo.
+![Stars](https://img.shields.io/github/stars/simbasjungles/free-my-tv?style=flat-square)
+
 - [Glasshouse](https://github.com/rorygallagher2024/glasshouse) - Rooted-TV dashboard with a home screen, app management, debloating, ad blocking, and custom screensavers.
 ![Stars](https://img.shields.io/github/stars/rorygallagher2024/glasshouse?style=flat-square)
 
-- [Native Tv](https://github.com/ihtisham1211/native-tv) - Dashboard, privacy controls and Home Assistant MQTT bridge for rooted TVs, with a native on-TV app and an experimental replacement home screen. A C++ server with no Node on the TV, grown out of Glasshouse. Requires root and the Homebrew Channel; webOS 4 and later. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/ihtisham1211/native-tv?style=flat-square)
-
-- [Hearth](https://github.com/rudra-avatar/Hearth) - Customizable home screen with a clock, weather, wallpapers, and app rows. Some features need root.
-![Stars](https://img.shields.io/github/stars/rudra-avatar/Hearth?style=flat-square)
-
-- [OpenLauncher](https://github.com/Shantil-K/OpenLauncher) - Home screen with video and photo wallpapers, folders, custom icons, and widgets. Root lets it replace the stock Home; without root, open it with Quick Access or a companion script on another device. webOS 6+, webOS 5 in beta.
-![Stars](https://img.shields.io/github/stars/Shantil-K/OpenLauncher?style=flat-square)
-
-- [webOS Custom Home](https://github.com/zzeppieri/webos-custom-home) - Ad-free custom home screen for rooted TVs with app and input discovery and widgets.
-![Stars](https://img.shields.io/github/stars/zzeppieri/webos-custom-home?style=flat-square)
+- [CleanYourTV](https://github.com/lasharor/cleanyourtv-WebOS) - A home screen that replaces LG's Home on rooted LG webOS TVs; requires root and the Homebrew Channel. Reported working on webOS 5, 6 and 23 to 26
+![Stars](https://img.shields.io/github/stars/lasharor/cleanyourtv-WebOS?style=flat-square)
 
 - [LG Luma](https://github.com/ecklf/lg-luma) - Alternative home-screen project for LG TVs.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/ecklf/lg-luma?style=flat-square)
 
-- [Free My TV](https://github.com/simbasjungles/free-my-tv) - A fast, ad-free home screen for Google TV, LG webOS and Samsung Tizen. One button to undo.
-![Stars](https://img.shields.io/github/stars/simbasjungles/free-my-tv?style=flat-square)
+- [Hearth](https://github.com/rudra-avatar/Hearth) - Customizable home screen with a clock, weather, wallpapers, and app rows. Some features need root.
+![Stars](https://img.shields.io/github/stars/rudra-avatar/Hearth?style=flat-square)
 
 - [Lumen webOS fork](https://github.com/ammar027/lumen-webos) - Lumen: a tvOS-style, GPU-light home screen for rooted LG webOS TVs (patches on partridgeworks/webos-launcher)
 ![Stars](https://img.shields.io/github/stars/ammar027/lumen-webos?style=flat-square)
@@ -328,21 +323,26 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [webos-homebar](https://github.com/rawinek/webos-homebar) - Homebar: the home screen as a bar over the picture, not a full-screen menu, for rooted LG webOS TVs.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/rawinek/webos-homebar?style=flat-square)
 
-- [rivera-interface-beta](https://github.com/mexicanninja250/rivera-interface-beta) - An Apple TV-inspired Home launcher for rooted LG webOS 10 TVs, built on Glasshouse. Scenic backgrounds, app previews, weather, and a smoother entrance.
-![Stars](https://img.shields.io/github/stars/mexicanninja250/rivera-interface-beta?style=flat-square)
+- [webOS Custom Home](https://github.com/zzeppieri/webos-custom-home) - Ad-free custom home screen for rooted TVs with app and input discovery and widgets.
+![Stars](https://img.shields.io/github/stars/zzeppieri/webos-custom-home?style=flat-square)
 
-- [CleanYourTV](https://github.com/lasharor/cleanyourtv-WebOS) - A home screen that replaces LG's Home on rooted LG webOS TVs; requires root and the Homebrew Channel. Reported working on webOS 5, 6 and 23 to 26
-![Stars](https://img.shields.io/github/stars/lasharor/cleanyourtv-WebOS?style=flat-square)
+- [Native Tv](https://github.com/ihtisham1211/native-tv) - Dashboard, privacy controls and Home Assistant MQTT bridge for rooted TVs, with a native on-TV app and an experimental replacement home screen. A C++ server with no Node on the TV, grown out of Glasshouse. Requires root and the Homebrew Channel; webOS 4 and later. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/ihtisham1211/native-tv?style=flat-square)
+
+- [Simple LG Launcher](https://github.com/fardroid/Simple-LG-launcher) - Quiet home screen with a clock, weather forecast, Google Calendar (iCal) agenda and a single app row over your own wallpaper, in 13 languages; a fork of Hearth. Full features and replacing LG Home need root and the Homebrew Channel; tested on webOS 25. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/fardroid/Simple-LG-launcher?style=flat-square)
 
 - [tvlauncher](https://github.com/Mokto/tvlauncher) - Native Rust and SDL2 home screen and media player for rooted LG TVs, with Jellyfin, Plex and live TV, drawn without a browser or WebView. Requires root and the Homebrew Channel. Tested on an LG C1 with webOS 6.5.3. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/Mokto/tvlauncher?style=flat-square)
+
+- [OpenLauncher](https://github.com/Shantil-K/OpenLauncher) - Home screen with video and photo wallpapers, folders, custom icons, and widgets. Root lets it replace the stock Home; without root, open it with Quick Access or a companion script on another device. webOS 6+, webOS 5 in beta.
+![Stars](https://img.shields.io/github/stars/Shantil-K/OpenLauncher?style=flat-square)
+
+- [ATLauncher](https://github.com/ratelimits/atlauncher) - Apple TV-inspired native (QML) home screen with a Liquid Glass Dock, App Store app icons, Top Shelf splashes and TMDB popular shows, for rooted TVs with the Homebrew Channel. Tested on webOS 25 (LG UR8000). ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/ratelimits/atlauncher?style=flat-square)
 
 - [WiiOS](https://github.com/KaykCaputo/WiiOS-webOS) - Wii-inspired home screen launcher for LG webOS TVs. ![Stars](https://img.shields.io/github/stars/KaykCaputo/WiiOS-webOS?style=flat-square)
 
 - [webOS Console Home](https://github.com/testtrader1993/webos-console-home) - Console-style home screen with large tiles for HDMI inputs, settings and screen off, installed through Developer Mode without root. Tested on webOS 6.5. ![Stars](https://img.shields.io/github/stars/testtrader1993/webos-console-home?style=flat-square)
 
-- [ATLauncher](https://github.com/ratelimits/atlauncher) - Apple TV-inspired native (QML) home screen with a Liquid Glass Dock, App Store app icons, Top Shelf splashes and TMDB popular shows, for rooted TVs with the Homebrew Channel. Tested on webOS 25 (LG UR8000). ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/ratelimits/atlauncher?style=flat-square)
-
-- [Simple LG Launcher](https://github.com/fardroid/Simple-LG-launcher) - Quiet home screen with a clock, weather forecast, Google Calendar (iCal) agenda and a single app row over your own wallpaper, in 13 languages; a fork of Hearth. Full features and replacing LG Home need root and the Homebrew Channel; tested on webOS 25. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/fardroid/Simple-LG-launcher?style=flat-square)
+- [rivera-interface-beta](https://github.com/mexicanninja250/rivera-interface-beta) - An Apple TV-inspired Home launcher for rooted LG webOS 10 TVs, built on Glasshouse. Scenic backgrounds, app previews, weather, and a smoother entrance.
+![Stars](https://img.shields.io/github/stars/mexicanninja250/rivera-interface-beta?style=flat-square)
 
 ## Browsers
 
@@ -360,8 +360,6 @@ To use the official Developer Mode, you need a free LG Developer account and the
 
 > ⚠️ **Caution:** Rooting methods are firmware-specific and may be patched. Verify current compatibility and recovery instructions before proceeding, and read [SAFETY.md](SAFETY.md) first.
 
-- [Can I Root My TV?](https://cani.rootmy.tv/) - Checks whether your TV model and firmware can be rooted.
-
 - [RootMyTV](https://github.com/RootMyTV/RootMyTV.github.io) - Rooting project for supported LG webOS TVs. Compatibility depends on model and firmware.
 ![Stars](https://img.shields.io/github/stars/RootMyTV/RootMyTV.github.io?style=flat-square)
 
@@ -370,14 +368,16 @@ To use the official Developer Mode, you need a free LG Developer account and the
 
 - [Faultmanager Autoroot](https://github.com/throwaway96/faultmanager-autoroot) - Rooting and Homebrew Channel setup tool for certain webOS 4.0 and newer TVs.
 ![Stars](https://img.shields.io/github/stars/throwaway96/faultmanager-autoroot?style=flat-square)
+
+- [own-your-glass](https://github.com/JulioFerrero/own-your-glass) - Harden a rooted LG webOS TV — kill the microphones, stop the screen-capture leak, block the ad/telemetry endpoints, and debloat the services you never asked for.
+![Stars](https://img.shields.io/github/stars/JulioFerrero/own-your-glass?style=flat-square)
  
 - [DangBro](https://github.com/azoffshowy/dangbro) - SSAP tooling for working with the webOS TV protocol.
 ![Stars](https://img.shields.io/github/stars/azoffshowy/dangbro?style=flat-square)
  
 - [webOS Terminal](https://github.com/gprot42/webos-terminal) - Native terminal for rooted TVs. Requires Homebrew Channel. ![Stars](https://img.shields.io/github/stars/gprot42/webos-terminal?style=flat-square)
 
-- [own-your-glass](https://github.com/JulioFerrero/own-your-glass) - Harden a rooted LG webOS TV — kill the microphones, stop the screen-capture leak, block the ad/telemetry endpoints, and debloat the services you never asked for.
-![Stars](https://img.shields.io/github/stars/JulioFerrero/own-your-glass?style=flat-square)
+- [Can I Root My TV?](https://cani.rootmy.tv/) - Checks whether your TV model and firmware can be rooted.
 
 
 ## Remote control
@@ -385,14 +385,14 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [LG Input Hook](https://github.com/Simon34545/lginputhook) - Remaps remote-control buttons on supported LG webOS TVs.
 ![Stars](https://img.shields.io/github/stars/Simon34545/lginputhook?style=flat-square)
 
-- [Magic Mapper](https://github.com/afonsojramos/magic-mapper-webos) - TV-native interface for [Magic Mapper](https://github.com/andrewfraley/magic_mapper) that disables, remaps, or redirects LG Magic Remote buttons without editing JSON over SSH. Requires root and the Homebrew Channel. Tested on an LG C3 running webOS 25.
-![Stars](https://img.shields.io/github/stars/afonsojramos/magic-mapper-webos?style=flat-square)
-
 - [LG Remote](https://github.com/heroslender/lg-remote) - Android app for controlling LG TVs over webOS network APIs.
 ![Stars](https://img.shields.io/github/stars/heroslender/lg-remote?style=flat-square)
 
 - [LGPower](https://github.com/Nicsilver/LGPower) - Android remote for LG webOS TVs, using the network API and the phone's IR blaster.
 ![Stars](https://img.shields.io/github/stars/Nicsilver/LGPower?style=flat-square)
+
+- [Magic Mapper](https://github.com/afonsojramos/magic-mapper-webos) - TV-native interface for [Magic Mapper](https://github.com/andrewfraley/magic_mapper) that disables, remaps, or redirects LG Magic Remote buttons without editing JSON over SSH. Requires root and the Homebrew Channel. Tested on an LG C3 running webOS 25.
+![Stars](https://img.shields.io/github/stars/afonsojramos/magic-mapper-webos?style=flat-square)
 
 - [Hearth](https://github.com/mutaaf/hearth) - Self-hosted web remote that finds LG webOS TVs (and Samsung, Roku, Google TV and Apple TV devices) on the home Wi-Fi and controls them from any phone browser over the network, with no accounts or cloud.
 ![Stars](https://img.shields.io/github/stars/mutaaf/hearth?style=flat-square)
