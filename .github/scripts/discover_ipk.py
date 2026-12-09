@@ -49,13 +49,15 @@ def parse_readme():
             name, url = ITEM.match(line).groups()
             m = BADGE.search("\n".join(block)) or LINK.search(url)
             repo = f"{m.group(1)}/{m.group(2)}" if m else None
-            entries.append({"category": cat, "name": name, "url": url, "repo": repo})
+            text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", " ".join(x.strip() for x in block))
+            desc = re.sub(r"^- \[[^\]]*\]\([^)]*\)\s*-?\s*", "", text).strip()
+            entries.append({"category": cat, "name": name, "url": url, "repo": repo, "desc": desc})
     return entries
  
  
 def ipk_assets(release):
     return [
-        {"name": a["name"], "id": a["id"], "size": a["size"], "url": a["browser_download_url"]}
+        {"name": a["name"], "id": a["id"], "size": a["size"], "digest": a.get("digest"), "url": a["browser_download_url"]}
         for a in release.get("assets", [])
         if a["name"].lower().endswith(".ipk")
     ]

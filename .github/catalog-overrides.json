@@ -1,0 +1,19 @@
+{
+  "exclude": [
+    "Alexesmm/stremcompat-lg-webos",
+    "Schrotty74/LG-G5-Apps"
+  ],
+  "asset": {
+    "iqui27/nuvio-native-legacy": "_arm\\.ipk$",
+    "sostk/cloudstream-webos-native": "^org\\.csweb\\.tv_[\\d.]+_arm\\.ipk$",
+    "andreswhr/octane-twitch": "_arm\\.ipk$",
+    "zzeppieri/webos-custom-home": "customhome_[\\d.]+_all\\.ipk$",
+    "mihai2mn/robin-webos": "robin_[\\d.]+_arm\\.ipk$"
+  },
+  "root": {
+    "evilbananas/nightlight-webos": true,
+    "danzig666/webos-speedtest": true,
+    "rudra-avatar/Hearth": "optional"
+  },
+  "allow_prerelease": []
+}
