@@ -1,16 +1,25 @@
-import os, re, sys, json, urllib.request, urllib.error
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
  
 README = "README.md"
 START = re.compile(r"^#{2,3}\s+Apps\s*$")
 END = re.compile(r"^#{2,3}\s+Community\s*$")
 HEADING = re.compile(r"^#{2,6}\s+")
 ITEM = re.compile(r"^- \[")
-REPO = re.compile(r"^- \[[^\]]*\]\(https://github\.com/([^/\s)]+)/([^/\s)#?]+)")
+NAME = re.compile(r"^- \[([^\]]*)\]")
+BADGE = re.compile(r"img\.shields\.io/github/stars/([^/\s)?]+)/([^/\s)?]+)")
+LINK = re.compile(r"^- \[[^\]]*\]\(https://github\.com/([^/\s)#?]+)/([^/\s)#?]+)")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 cache = {}
  
-def get_stars(line):
-    m = REPO.match(line)
+ 
+def stars_of(block):
+    text = "\n".join(block)
+    m = BADGE.search(text) or LINK.match(text)
     if not m:
         return -1
     owner, repo = m.group(1), m.group(2)
@@ -30,32 +39,70 @@ def get_stars(line):
             cache[key] = -1
         else:
             sys.exit(f"API hatası {e.code} ({key}), README değiştirilmedi")
+    except urllib.error.URLError as e:
+        sys.exit(f"Ağ hatası ({key}): {e}, README değiştirilmedi")
     return cache[key]
  
-with open(README, encoding="utf-8") as f:
-    lines = f.read().split("\n")
  
-slots = []
+def is_continuation(line):
+    s = line.strip()
+    return bool(s) and not ITEM.match(line) and not HEADING.match(line) and not s.startswith(">")
  
-def flush():
-    if len(slots) > 1:
-        items = sorted((lines[i] for i in slots), key=lambda l: -get_stars(l))  # stable sort
-        for i, l in zip(slots, items):
-            lines[i] = l
-    slots.clear()
  
-in_apps = False
-for i, line in enumerate(lines):
-    if START.match(line):
-        in_apps = True
-    elif in_apps and END.match(line):
-        flush()
-        in_apps = False
-    elif in_apps and HEADING.match(line):
-        flush()
-    elif in_apps and ITEM.match(line):
-        slots.append(i)
-flush()
+def sort_section(sec, title):
+    spans, i = [], 0
+    while i < len(sec):
+        if ITEM.match(sec[i]):
+            j = i + 1
+            while j < len(sec) and is_continuation(sec[j]):
+                j += 1
+            spans.append((i, j))
+            i = j
+        else:
+            i += 1
+    if len(spans) < 2:
+        return sec
  
-with open(README, "w", encoding="utf-8") as f:
-    f.write("\n".join(lines))
+    blocks = [sec[a:b] for a, b in spans]
+    ordered = sorted(blocks, key=lambda b: -stars_of(b))  # stable: eşitlikte sıra korunur
+ 
+    print(f"== {title}")
+    for blk in ordered:
+        name = NAME.match(blk[0]).group(1)
+        print(f"{stars_of(blk):>8}  {name}")
+ 
+    out, pos = [], 0
+    for (a, b), blk in zip(spans, ordered):
+        out.extend(sec[pos:a])
+        out.extend(blk)
+        pos = b
+    out.extend(sec[pos:])
+    return out
+ 
+ 
+with open(README, encoding="utf-8", newline="") as f:
+    original = f.read().split("\n")
+ 
+out, section, title, in_apps = [], [], "", False
+for line in original:
+    if START.match(line) or (in_apps and (END.match(line) or HEADING.match(line))):
+        out.extend(sort_section(section, title))
+        section = []
+        title = line.strip("# \r\n")
+        in_apps = not END.match(line)
+        out.append(line)
+    elif in_apps:
+        section.append(line)
+    else:
+        out.append(line)
+out.extend(sort_section(section, title))
+ 
+if sorted(original) != sorted(out):
+    sys.exit("Güvenlik kontrolü başarısız: satırlar değişti, README yazılmadı")
+ 
+if out != original:
+    with open(README, "w", encoding="utf-8", newline="") as f:
+        f.write("\n".join(out))
+    print("README güncellendi")
+else:
+    print("Değişiklik yok")
