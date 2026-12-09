@@ -1,0 +1,107 @@
+# App catalog
+
+Besides the curated list in the [README](README.md), this repository publishes a **Homebrew Channel-compatible app catalog** (`apps.json`). It is generated automatically from the list, so every app that meets the requirements below can be installed straight from the TV.
+
+> ⚠️ The catalog is unofficial and **not security-audited**. Apps in it can run with root access on your TV. Read [SAFETY.md](SAFETY.md) before installing anything.
+
+## Use the catalog
+
+Catalog URL:
+
+```
+https://tolgakurtuluss.github.io/awesome-webos/apps.json
+```
+
+Shortened Alternative Catalog URL:
+```
+https://tinyurl.com/awesomewebos
+```
+
+
+- **Homebrew Channel:** add the URL as a custom repository in the app's settings, then browse and install apps from it. Requires a rooted TV with the Homebrew Channel.
+- **Glasshouse:** add it as an additional catalog by address (Glasshouse 0.101.0 or later).
+
+Apps that are already in the official webosbrew repository (`repo.webosbrew.org`) stay in the README list, but are not duplicated in this catalog.
+
+## How it works
+
+1. Every Monday at 05:00 UTC, a GitHub Actions workflow reads the **Apps** section of the README. It can also be started manually.
+2. For every GitHub repository in the list, it looks up the latest release and its `.ipk` asset.
+3. It downloads the `.ipk`, reads the app `id`, version, title and icon from the `appinfo.json` inside, and calculates the SHA-256 hash.
+4. It writes `apps.json` and publishes it with GitHub Pages.
+
+The `.ipk` files are **not hosted here**. The catalog links to the release asset in each author's own repository, and Homebrew Channel verifies the hash before installing.
+
+## Add your app
+
+### 1. Prepare a GitHub release
+
+Your app is picked up automatically when all of these are true:
+
+- The repository is **public** on GitHub.
+- The **latest release** is a normal release (not a draft, not a pre-release).
+- The release has an **`.ipk` file attached** as a release asset. One `.ipk` per release is ideal.
+- The `.ipk` contains a valid `appinfo.json` with a unique reverse-domain `id` (for example `com.yourname.yourapp`), a `version` and a `title`. Add an icon if you can, it is shown in the catalog.
+- The `id` is not used by another app in the catalog or in the official webosbrew repository. Please avoid generic template ids such as `tld.my.*`.
+
+Build the package with the official `ares-package` tool from the [webOS TV CLI](https://webostv.developer.lge.com/), then attach the file to a GitHub release.
+
+### 2. Add your app to the README
+
+Add one entry to the matching category under **Apps** in [README.md](README.md). Keep each entry in a single block: the line itself, and optionally the badges on the line directly below, with **no blank line in between**.
+
+```markdown
+- [My App](https://github.com/you/my-app) - One sentence about what it does. Requires root and the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/you/my-app?style=flat-square)
+```
+
+- Link to the GitHub repository (`https://github.com/owner/repo`). Entries that do not link to GitHub stay in the list, but cannot be added to the catalog.
+- Mention clearly in the description if root, Developer Mode, or a minimum webOS version is required.
+- Native apps get the extra badge `![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square)`.
+- You do not need to place your entry in star order. A monthly workflow sorts every category by GitHub stars.
+
+Then open a pull request. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
+### 3. Wait for the next build
+
+After your pull request is merged, your app appears in the next weekly build. Maintainers can also run the workflow manually.
+
+To check, open `apps.json` and search for your app id.
+
+## Optional: catalog overrides
+
+Some cases need a small change in [`.github/catalog-overrides.json`](.github/catalog-overrides.json). Include it in your pull request, or ask in the pull request comments.
+
+```json
+{
+  "asset": { "you/my-app": "_arm\\.ipk$" },
+  "root": { "you/my-app": true },
+  "allow_prerelease": ["you/my-app"],
+  "exclude": []
+}
+```
+
+- `asset`: a regular expression that selects one file when your release has several `.ipk` files (for example different CPU or webOS variants).
+- `root`: `true`, `false` or `"optional"`, shown to users as the root requirement.
+- `allow_prerelease`: only if your app has no stable release yet. Maintainers may decline this.
+- `exclude`: keeps a repository out of the catalog, for example when you maintain your own catalog.
+
+## Why is my app not in the catalog?
+
+The workflow summary lists every skipped app with the reason. Common reasons:
+
+- **No release, or no `.ipk` in the latest release.** Attach the file to a published release.
+- **Several `.ipk` files and no override.** Add an `asset` override.
+- **Only a pre-release exists.** Publish a stable release.
+- **The id already exists** in the official repository or in another catalog entry. Use your own unique id.
+- **The hash does not match.** The asset was replaced after GitHub calculated its digest. Publish a new release instead of overwriting files.
+- **The repository is not on GitHub**, or is private.
+
+## Updates and removal
+
+- **New version:** publish a new GitHub release with the new `.ipk`. The next weekly build picks it up.
+- **Do not overwrite** the assets of an existing release, publish a new one.
+- **Removal:** open an issue or a pull request, and the repository will be added to `exclude`.
+
+## Safety
+
+Inclusion is not an endorsement or a security audit. Maintainers may exclude an app at any time, for example if it is abandoned, misleading, or unsafe. Only submit software you are allowed to distribute.
