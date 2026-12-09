@@ -8,6 +8,7 @@
 ## Contents
 
 - [Getting started](#getting-started)
+- [App catalog](#app-catalog)
 - [Apps](#apps)
     - [Media and streaming](#media-and-streaming)
     - [Games and game streaming](#games-and-game-streaming)
@@ -42,6 +43,22 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [webOS Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) - Unofficial app catalog and package manager for LG webOS TVs. ![Stars](https://img.shields.io/github/stars/webosbrew/webos-homebrew-channel?style=flat-square)
 - [webOS Device Manager](https://github.com/webosbrew/dev-manager-desktop) - Desktop app for managing webOS devices and Developer Mode. ![Stars](https://img.shields.io/github/stars/webosbrew/dev-manager-desktop?style=flat-square)
 - [Homebrew Channel Updater](https://github.com/webosbrew/homebrew-channel-safe-updater) - Keeps the Homebrew Channel up to date. ![Stars](https://img.shields.io/github/stars/webosbrew/homebrew-channel-safe-updater?style=flat-square)
+
+### App catalog
+
+Many apps in this list are also available as a ready-to-use **Homebrew Channel repository**, rebuilt every week from each project's latest GitHub release:
+
+```
+https://tolgakurtuluss.github.io/awesome-webos/apps.json
+```
+Shortened Alternative Catalog URL:
+```
+https://tinyurl.com/awesomewebos
+```
+
+Add the URL as a custom repository in Homebrew Channel on a rooted TV, or as an additional catalog in Glasshouse (0.101.0 or later). Apps that are already in the official webosbrew repository are not duplicated.
+
+Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements and steps. Like everything on this list, the catalog is unofficial and not audited, so read [SAFETY.md](SAFETY.md) first.
 
 
 ## Apps
