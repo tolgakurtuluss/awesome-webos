@@ -137,6 +137,8 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 - [Crunchyroll Stream](https://github.com/ediaz23/crunchyroll-webos-stream) - Unofficial Crunchyroll app for LG Smart TVs, allowing users to browse and stream anime directly on their TV. ![Stars](https://img.shields.io/github/stars/ediaz23/crunchyroll-webos-stream?style=flat-square)
 
+- [Couchtunes](https://github.com/CaptechOmar/Couchtunes) - A Navidrome Client for WebOS, Linux, and Windows with Apple Music Style for TV and console PCs. ![Stars](https://img.shields.io/github/stars/CaptechOmar/Couchtunes?style=flat-square)
+
 - [Sendspin Cinema](https://github.com/zonya/sendspin-cinema-webos) - Multimedia app available through the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/zonya/sendspin-cinema-webos?style=flat-square)
 
 - [Octane for Twitch](https://github.com/andreswhr/octane-twitch) - Native ad-free Twitch client for LG webOS TVs written in Rust with SDL2 and OpenGL ES (no browser or WebView), with live streams, live rewind, past broadcasts and clips, chat with third-party emotes, and channel points.
