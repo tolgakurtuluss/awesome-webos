@@ -4,7 +4,6 @@
 
 > ⚠️ **Before you install anything:** Most tools on this list are unofficial community projects. Read [SAFETY.md](SAFETY.md) first, because some of them require Developer Mode or root access and can affect your TV's security, stability, or support status.
 
-> 🌱 All contributions and PR's are welcome! You can support this repo by giving a star, too! ⭐
 ## Contents
 
 - [Getting started](#getting-started)
@@ -20,11 +19,11 @@
     - [Browsers](#browsers)
     - [Rooting and recovery](#rooting-and-recovery)
     - [Remote control](#remote-control)
-    - [Community](#community)
+- [Community](#community)
 
 ## Getting started
 
-### What is webOS?
+### About webOS
 
 webOS is a Linux-based operating system that runs apps built with web technologies. LG acquired it from HP in 2013 and uses it as the platform for its smart TVs. See [webOS on Wikipedia](https://en.wikipedia.org/wiki/WebOS) for the background.
 
@@ -44,7 +43,7 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [webOS Device Manager](https://github.com/webosbrew/dev-manager-desktop) - Desktop app for managing webOS devices and Developer Mode. ![Stars](https://img.shields.io/github/stars/webosbrew/dev-manager-desktop?style=flat-square)
 - [Homebrew Channel Updater](https://github.com/webosbrew/homebrew-channel-safe-updater) - Keeps the Homebrew Channel up to date. ![Stars](https://img.shields.io/github/stars/webosbrew/homebrew-channel-safe-updater?style=flat-square)
 
-### App catalog
+## App catalog
 
 Many apps in this list are also available as a ready-to-use **Homebrew Channel repository**, rebuilt every week from each project's latest GitHub release:
 
@@ -58,12 +57,12 @@ https://tinyurl.com/awesomewebos
 
 Add the URL as a custom repository in Homebrew Channel on a rooted TV, or as an additional catalog in Glasshouse (0.101.0 or later). Apps that are already in the official webosbrew repository are not duplicated.
 
-Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements and steps. Like everything on this list, the catalog is unofficial and not audited, so read [SAFETY.md](SAFETY.md) first.
+Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements and steps. Like everything on this list, the catalog is unofficial and not audited, so read the safety notes at the top of this page first.
 
 
 ## Apps
 
-## Media and streaming
+### Media and streaming
 
 - [Kodi](https://github.com/xbmc/xbmc) - Open-source media player and entertainment hub. The catalog lists webOS 4.0 or later as a requirement. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/xbmc/xbmc?style=flat-square)
 
@@ -102,7 +101,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [aurora-tv](https://github.com/GuiDev1994/aurora-tv) - Unofficial fork of Moonlight TV for LG webOS (C1–C5 and compatible sets), focused on high-quality streaming on OLED TVs with a remote- and gamepad-friendly UI.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/GuiDev1994/aurora-tv?style=flat-square)
 
-- [Crunchyroll](https://github.com/mateussouzaweb/crunchyroll-webos) - Crunchyroll client for webOS. ![Stars](https://img.shields.io/github/stars/mateussouzaweb/crunchyroll-webos?style=flat-square)
+- [Crunchyroll](https://github.com/mateussouzaweb/crunchyroll-webos) - Client for streaming anime on webOS. ![Stars](https://img.shields.io/github/stars/mateussouzaweb/crunchyroll-webos?style=flat-square)
 
 - [Twitch AdFree](https://github.com/adamff-dev/twitch-adfree-webos) - Twitch client for webOS TVs. ![Stars](https://img.shields.io/github/stars/adamff-dev/twitch-adfree-webos?style=flat-square)
   
@@ -166,14 +165,14 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 - [Gallery3D](https://github.com/mariotaku/Gallery3D) - The classic Android Froyo 3D photo gallery, for photos on a USB drive. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/Gallery3D?style=flat-square)
 
-## Games and game streaming
+### Games and game streaming
 
 - [Moonlight TV](https://github.com/mariotaku/moonlight-tv) - Lightweight NVIDIA GameStream client for streaming PC games to your TV. Supports up to four controllers.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/moonlight-tv?style=flat-square)
 
 - [IHSplay](https://github.com/mariotaku/ihsplay) - SDL2-based Steam Link client for webOS TV ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/ihsplay?style=flat-square)
 
-- [RetroArch](https://github.com/webosbrew/RetroArch) - RetroArch is a free, open-source frontend for emulators, game engines, and media players built on the libretro API. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/webosbrew/RetroArch?style=flat-square)
+- [RetroArch](https://github.com/webosbrew/RetroArch) - Free, open-source frontend for emulators, game engines, and media players built on the libretro API. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/webosbrew/RetroArch?style=flat-square)
 
 - [Punktfunk](https://github.com/punktfunk/client-webos/) - Low-latency desktop/game streaming client. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/punktfunk/client-webos?style=flat-square)
 
@@ -192,10 +191,10 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [SonicWebMania](https://github.com/pustal/SonicWebMania) - Sonic Mania + Sonic 1, 2, CD and Sonic Nexus for LG webOS TVs. Requires the user to own the game(s) to provide the assets.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/SonicWebMania?style=flat-square)
 
-- [Web Mario 64](https://github.com/pustal/Web-Mario-64) - uper Mario 64 for LG webOS TVs, built from Ghostship, HarbourMasters' PC port of the Super Mario 64 decompilation. Requires the user to own the game to provide the assets.
+- [Web Mario 64](https://github.com/pustal/Web-Mario-64) - Super Mario 64 for LG webOS TVs, built from Ghostship, HarbourMasters' PC port of the Super Mario 64 decompilation. Requires the user to own the game to provide the assets.
   ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Web-Mario-64?style=flat-square)
 
-- [OpenTTD](https://github.com/7coil/webos-openttd) - OpenTTD is an open source simulation game based on Transport Tycoon Deluxe. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/7coil/webos-openttd?style=flat-square)
+- [OpenTTD](https://github.com/7coil/webos-openttd) - Open-source simulation game based on Transport Tycoon Deluxe. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/7coil/webos-openttd?style=flat-square)
 
 - [Animal Crossing Port](https://github.com/pustal/Animal-Crossing-WebOS) - Animal Crossing (GameCube) for LG webOS TVs. Requires the user to own the game to provide the assets.
   ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Animal-Crossing-WebOS?style=flat-square)
@@ -205,20 +204,20 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 - [2048 Port](https://github.com/Kzuismee/2048-Port-for-WebOS) - The classic 2048 puzzle game, played with the remote. ![Stars](https://img.shields.io/github/stars/Kzuismee/2048-Port-for-WebOS?style=flat-square)
   
-- [Sonic 3 - Angel Island Revisited](https://github.com/pustal/Sonic-3-A.I.R.-Knuckles-Web) - Sonic 3 - Angel Island Revisited for LG webOS TVs. Requires the user to own Sonic 3 and Knucles to provide the ROM file.
+- [Sonic 3 - Angel Island Revisited](https://github.com/pustal/Sonic-3-A.I.R.-Knuckles-Web) - Port for LG webOS TVs. Requires the user to own Sonic 3 and Knuckles to provide the ROM file.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Sonic-3-A.I.R.-Knuckles-Web?style=flat-square)
 
-- [Webmon](https://github.com/pustal/Webmon) - a Pokémon Gen1Recomp runner for WebOS. Root access and external USB drive highly recommended. Very important: read the README thoroughly.
+- [Webmon](https://github.com/pustal/Webmon) - a Pokémon Gen 1 recompilation runner for webOS. Root access and external USB drive highly recommended. Very important: read the README thoroughly.
   ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Webmon?style=flat-square)
 
 - [TurboRiviera](https://github.com/famcellini/TurboRiviera) - An original 90s-style arcade road racer for LG webOS TVs. ![Stars](https://img.shields.io/github/stars/famcellini/TurboRiviera?style=flat-square)
 
-## Ambilight and lighting
+### Ambilight and lighting
 
 - [PicCap](https://github.com/TBSniller/piccap) - Ambilight sender app that works with compatible Hyperion setups.
 ![Stars](https://img.shields.io/github/stars/TBSniller/piccap?style=flat-square)
 
-- [HyperHDR](https://github.com/webosbrew/hyperhdr-webos-loader) - HyperHDR (Fork of Hyperion.NG) ambient lighting service incl. frontend to start/stop/autostart the daemon. ![Stars](https://img.shields.io/github/stars/webosbrew/hyperhdr-webos-loader?style=flat-square)
+- [HyperHDR](https://github.com/webosbrew/hyperhdr-webos-loader) - Ambient lighting service (fork of Hyperion.NG), including a frontend to start/stop/autostart the daemon. ![Stars](https://img.shields.io/github/stars/webosbrew/hyperhdr-webos-loader?style=flat-square)
 
 - [lg-hue-sync](https://github.com/adeze/lg-hue-sync) - Native LG webOS ambient sync for Philips Hue Entertainment and Nanoleaf 4D.
 ![Stars](https://img.shields.io/github/stars/adeze/lg-hue-sync?style=flat-square)
@@ -230,7 +229,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 - [HyperDRM](https://gitea.adnau.de/matze19999/HyperDRM) - Ambient Light for webOS, Hyperion/HyperHDR and native ARM service that reads LG color histograms and sends spatial LED colors to a configurable Hyperion or HyperHDR receiver.
 
-## Screensavers
+### Screensavers
 
 - [Aerial Screensaver](https://github.com/aabytt/custom-screensaver-aerial) - Aerial-style custom screensaver for webOS. ![Stars](https://img.shields.io/github/stars/aabytt/custom-screensaver-aerial?style=flat-square)
 
@@ -240,7 +239,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 - [Aerial webOS screensaver](https://github.com/rchalaaa/custom-screensaver) - Another aerial-style custom screensaver. ![Stars](https://img.shields.io/github/stars/rchalaaa/custom-screensaver?style=flat-square)
 
-## TV utilities
+### TV utilities
 
 - [LGTV Companion](https://github.com/JPersson77/LGTVCompanion) - Windows utility that automatically turns LG webOS TVs on and off with the PC, with command-line control and automation support.
 ![Stars](https://img.shields.io/github/stars/JPersson77/LGTVCompanion?style=flat-square)
@@ -263,7 +262,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 - [CCCBib](https://github.com/volkovmqx/cccbib) - Homebrew Channel app maintained under the webosbrew organization. ![Stars](https://img.shields.io/github/stars/volkovmqx/cccbib?style=flat-square)
 
-- [WireGuard VPN](https://github.com/RodriguezCF/webos-wireguard) - WireGuard VPN client for webOS. ![Stars](https://img.shields.io/github/stars/RodriguezCF/webos-wireguard?style=flat-square)
+- [WireGuard VPN](https://github.com/RodriguezCF/webos-wireguard) - Client for connecting the TV to a WireGuard VPN. ![Stars](https://img.shields.io/github/stars/RodriguezCF/webos-wireguard?style=flat-square)
 
 - [Sound Mode Fix](https://github.com/depau/webos-sound-mode-fix) - Fixes sound mode behavior on webOS TVs. ![Stars](https://img.shields.io/github/stars/depau/webos-sound-mode-fix?style=flat-square)
 
@@ -304,9 +303,9 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 ![Stars](https://img.shields.io/github/stars/lockyt/solar-dash-tv?style=flat-square)
 
 
-## Privacy and debloating
+### Privacy and debloating
 
-> ⚠️ **Note:** Blocking updates, telemetry, or network traffic can break apps and TV features. See [SAFETY.md](SAFETY.md) before applying these tools.
+> ⚠️ **Note:** Blocking updates, telemetry, or network traffic can break apps and TV features. See the safety notes at the top of this page before applying these tools.
 
 - [LG TV Blocklist](https://github.com/furkan-bayrak/lg-tv-blocklist) - DNS blocklists for filtering LG TV telemetry, ads, and phone-home traffic, with several filtering tiers.
 ![Stars](https://img.shields.io/github/stars/furkan-bayrak/lg-tv-blocklist?style=flat-square)
@@ -317,7 +316,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [LG App Update Blocker](https://github.com/dr0dr1dr2dr3/lgappupdateblocker) - Prevents LG from automatically updating installed apps. ![Stars](https://img.shields.io/github/stars/dr0dr1dr2dr3/lgappupdateblocker?style=flat-square)
 
 
-## Launchers and home screens
+### Launchers and home screens
 
 - [Free My TV](https://github.com/simbasjungles/free-my-tv) - A fast, ad-free home screen for Google TV, LG webOS and Samsung Tizen. One button to undo.
 ![Stars](https://img.shields.io/github/stars/simbasjungles/free-my-tv?style=flat-square)
@@ -361,7 +360,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [rivera-interface-beta](https://github.com/mexicanninja250/rivera-interface-beta) - An Apple TV-inspired Home launcher for rooted LG webOS 10 TVs, built on Glasshouse. Scenic backgrounds, app previews, weather, and a smoother entrance.
 ![Stars](https://img.shields.io/github/stars/mexicanninja250/rivera-interface-beta?style=flat-square)
 
-## Browsers
+### Browsers
 
 - [WebOS-Chromium Browser](https://github.com/sarahahzub/WebOS-Chromium) - Native Chromium Browser Port for LG webOS TVs, with GPU rendering and hardware video decoding. Tuned for TV memory and fast launch. Installs as a Developer Mode IPK, No Root Needed.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/sarahahzub/WebOS-Chromium?style=flat-square)
@@ -373,9 +372,9 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mihai2mn/robin-webos?style=flat-square)
 
 
-## Rooting and recovery
+### Rooting and recovery
 
-> ⚠️ **Caution:** Rooting methods are firmware-specific and may be patched. Verify current compatibility and recovery instructions before proceeding, and read [SAFETY.md](SAFETY.md) first.
+> ⚠️ **Caution:** Rooting methods are firmware-specific and may be patched. Verify current compatibility and recovery instructions before proceeding, and read the safety notes at the top of this page first.
 
 - [RootMyTV](https://github.com/RootMyTV/RootMyTV.github.io) - Rooting project for supported LG webOS TVs. Compatibility depends on model and firmware.
 ![Stars](https://img.shields.io/github/stars/RootMyTV/RootMyTV.github.io?style=flat-square)
@@ -397,7 +396,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Can I Root My TV?](https://cani.rootmy.tv/) - Checks whether your TV model and firmware can be rooted.
 
 
-## Remote control
+### Remote control
 
 - [LG Input Hook](https://github.com/Simon34545/lginputhook) - Remaps remote-control buttons on supported LG webOS TVs.
 ![Stars](https://img.shields.io/github/stars/Simon34545/lginputhook?style=flat-square)
