@@ -77,10 +77,10 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Jellyfin](https://github.com/jellyfin/jellyfin-webos) - Client for Jellyfin Server on webOS.
 ![Stars](https://img.shields.io/github/stars/jellyfin/jellyfin-webos?style=flat-square)
 
-- [SmartTwitchWebOSTV](https://github.com/fgl27/SmartTwitchTV) - Twitch client with a TV-focused experience. ![Stars](https://img.shields.io/github/stars/fgl27/SmartTwitchTV?style=flat-square)
-
 - [Nuvio Native Legacy](https://github.com/iqui27/nuvio-native-legacy) - An unofficial native Nuvio client app for LG webOS 3+ TVs.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/iqui27/nuvio-native-legacy?style=flat-square)
+
+- [SmartTwitchWebOSTV](https://github.com/fgl27/SmartTwitchTV) - Twitch client with a TV-focused experience. ![Stars](https://img.shields.io/github/stars/fgl27/SmartTwitchTV?style=flat-square)
 
 - [youtube-webos](https://github.com/NicholasBly/youtube-webos) - Unofficial YouTube app for webOS without ads.
 ![Stars](https://img.shields.io/github/stars/NicholasBly/youtube-webos?style=flat-square)
@@ -142,8 +142,9 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Octane for Twitch](https://github.com/andreswhr/octane-twitch) - Native ad-free Twitch client for LG webOS TVs written in Rust with SDL2 and OpenGL ES (no browser or WebView), with live streams, live rewind, past broadcasts and clips, chat with third-party emotes, and channel points.
 ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/andreswhr/octane-twitch?style=flat-square)
 
-- [HLS Stream Player](https://github.com/yavuzKomecoglu/hls-stream-player) - Open-source player for your own M3U/M3U8 playlists and Xtream Codes accounts that sorts content into Live TV, Movies and Series, with favorites, resume and a remote-friendly English/Turkish interface.
-![Stars](https://img.shields.io/github/stars/yavuzKomecoglu/hls-stream-player?style=flat-square)
+- [HLS Stream Player](https://github.com/yavuzKomecoglu/hls-stream-player) - Open-source player for your own M3U/M3U8 playlists and Xtream Codes accounts that sorts content into Live TV, Movies and Series, with favorites, resume and a remote-friendly English/Turkish interface. ![Stars](https://img.shields.io/github/stars/yavuzKomecoglu/hls-stream-player?style=flat-square)
+
+- [Nuvio Native](https://github.com/Rofocale11/nuvio-native) - Fast, unofficial Nuvio client for LG webOS TVs — native 60 fps UI, 4K HEVC/Dolby Vision, no Chromium or WebView. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/Rofocale11/nuvio-native?style=flat-square)
 
 - [Qoder IPTV Player](https://github.com/HCLGitHub/qoder-iptv) - IPTV player for webOS. ![Stars](https://img.shields.io/github/stars/HCLGitHub/qoder-iptv?style=flat-square)
 
