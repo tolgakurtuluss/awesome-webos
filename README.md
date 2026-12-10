@@ -244,6 +244,9 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [LGTV Companion](https://github.com/JPersson77/LGTVCompanion) - Windows utility that automatically turns LG webOS TVs on and off with the PC, with command-line control and automation support.
 ![Stars](https://img.shields.io/github/stars/JPersson77/LGTVCompanion?style=flat-square)
 
+- [WebOS-ATL](https://github.com/sarahahzub/WebOS-ATL) - Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine.
+![Stars](https://img.shields.io/github/stars/sarahahzub/WebOS-ATL?style=flat-square)
+
 - [dts_restore_plus](https://github.com/josippapez/dts_restore_plus) - Restore DTS audio playback (and add Matroska Dolby Vision support) on rooted LG webOS TVs, where LG deliberately removed DTS decoding in firmware.
 ![Stars](https://img.shields.io/github/stars/josippapez/dts_restore_plus?style=flat-square)
 
