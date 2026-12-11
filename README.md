@@ -37,12 +37,6 @@ All LG TVs released from 2015 onward, plus some 2014 models, run webOS. A few th
 
 To use the official Developer Mode, you need a free LG Developer account and the Developer Mode app installed on your TV. The older webOS IDE is no longer supported, so LG now recommends the webOS TV CLI and the webOS TV extension for VS Code.
 
-### Community resources
-
-- [webOS Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) - Unofficial app catalog and package manager for LG webOS TVs. ![Stars](https://img.shields.io/github/stars/webosbrew/webos-homebrew-channel?style=flat-square)
-- [webOS Device Manager](https://github.com/webosbrew/dev-manager-desktop) - Desktop app for managing webOS devices and Developer Mode. ![Stars](https://img.shields.io/github/stars/webosbrew/dev-manager-desktop?style=flat-square)
-- [Homebrew Channel Updater](https://github.com/webosbrew/homebrew-channel-safe-updater) - Keeps the Homebrew Channel up to date. ![Stars](https://img.shields.io/github/stars/webosbrew/homebrew-channel-safe-updater?style=flat-square)
-
 ## App catalog
 
 Many apps in this list are also available as a ready-to-use **Homebrew Channel repository**, rebuilt every week from each project's latest GitHub release:
@@ -306,6 +300,9 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [solar-dash-tv](https://github.com/lockyt/solar-dash-tv) - FoxESS solar + battery dashboard and controls for LG webOS TVs, with Amber Electric prices and price notifications over any app.
 ![Stars](https://img.shields.io/github/stars/lockyt/solar-dash-tv?style=flat-square)
 
+- [lg-devmode-forever](https://github.com/lennylxx/lg-devmode-forever) - LG Dev Mode Forever is a standalone webOS IPK that automatically resets the power-off counter with a controlled reboot and renews the official session — no root required.
+![Stars](https://img.shields.io/github/stars/lennylxx/lg-devmode-forever?style=flat-square)
+
 
 ### Privacy and debloating
 
@@ -363,7 +360,14 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [rivera-interface-beta](https://github.com/mexicanninja250/rivera-interface-beta) - An Apple TV-inspired Home launcher for rooted LG webOS 10 TVs, built on Glasshouse. Scenic backgrounds, app previews, weather, and a smoother entrance.
 ![Stars](https://img.shields.io/github/stars/mexicanninja250/rivera-interface-beta?style=flat-square)
 
-- [Home+](https://github.com/pbalazaar/home-plus) - A lightweight, performant tvOS-inspired home screen for rooted LG webOS TVs, native. It has a Top Shelf with Continue Watching for Jellyfin, Stremio, and Plex. It has a Control Center with all needed everyday settings within reach, displaying over other apps. No ads or telemetry. Tested on an LG C3 with webOS 23 (9.2.1), with owners' reports from webOS 6, 25 and 26. Developed with AI assistance, according to its README. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pbalazaar/home-plus?style=flat-square)
+- [Home+](https://github.com/pbalazaar/home-plus) - A lightweight, performant tvOS-inspired home screen for rooted LG webOS TVs, native. It has a Top Shelf with Continue Watching for Jellyfin, Stremio, and Plex. It has a Control Center with all needed everyday settings within reach, displaying over other apps. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pbalazaar/home-plus?style=flat-square)
+
+- [openhome-webos](https://github.com/devic021/openhome-webos) - A replacement home screen for rooted LG webOS TVs that also puts 100+ of the TV's own settings - the ones LG buries, and a few it never draws at all - into one place you can reach with the remote.
+![Stars](https://img.shields.io/github/stars/devic021/openhome-webos?style=flat-square)
+
+- [Ember](https://github.com/anned20/ember) - Ember A fullscreen home screen for rooted LG webOS TVs. Pick an app, switch inputs, and enjoy ambient background music — without the stock launcher clutter.
+![Stars](https://img.shields.io/github/stars/anned20/ember?style=flat-square)
+
 
 ### Browsers
 
@@ -426,6 +430,12 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 - [webOS Homebrew Project: Rooting guide](https://www.webosbrew.org/rooting) - Community guide to rooting supported TVs.
 
+- [webOS Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) - Unofficial app catalog and package manager for LG webOS TVs.
+
+- [webOS Device Manager](https://github.com/webosbrew/dev-manager-desktop) - Desktop app for managing webOS devices and Developer Mode.
+  
+- [Homebrew Channel Updater](https://github.com/webosbrew/homebrew-channel-safe-updater) - Keeps the Homebrew Channel up to date.
+
 - [cobuild: LG TVs](https://cobuild.sh/devices/lg-tvs) - Catalog of 40 open-source apps and tools for LG webOS TVs, grouped by what they do, with supported model years.
   
 - [How to Install and Set Up Ambilight on LG webOS](https://github.com/satgit62/How-to-Install-and-set-up-Ambilight-on-LG-webOS) - Setup guide for PicCap with Hyperion or HyperHDR.
@@ -436,6 +446,9 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 - [webOS Native App Kit](https://github.com/Native-Webos/webos-native-app-kit) - Guide for native (C++/SDL/OpenGL ES) applications development kit.
 
+- [Topic on Russian webOS forum](https://webos-forums.ru/awesome-webos-t9478.html) - This awesome-webos repository is shared on Russian webos forum, mentioned in issue [#46](https://github.com/tolgakurtuluss/awesome-webos/issues/46).
+
+- [fmhy.net / Smart TV](https://fmhy.net/video#smart-tv) - This awesome-webos repository is placed on fmhy.net smart tv category.
 
 ## Footnotes
 
