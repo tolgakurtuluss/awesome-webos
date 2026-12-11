@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Awesome webOS app catalog</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f2f6;--tile:#fff;--ink:#1d1826;--dim:#665f73;--line:#dcd9e3;--hot:#b0004a}
+@media(prefers-color-scheme:dark){:root{--bg:#17131f;--tile:#231d2f;--ink:#f2eef8;--dim:#aaa2b8;--line:#382f48;--hot:#ff5c93}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1100px;margin:auto;padding:24px 16px}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:0 0 8px;letter-spacing:-.03em}
+p{margin:0 0 12px;color:var(--dim)}
+a{color:var(--hot)}
+button,input,.btn{font:inherit;color:inherit;background:var(--tile);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+button,.btn{cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.url{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+code{overflow-wrap:anywhere}
+input{width:100%;margin-bottom:12px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px}
+nav button{white-space:nowrap}
+nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h2{margin:32px 0 12px;font-size:1.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.app{display:flex;gap:14px;text-align:left;padding:14px;border-radius:14px;align-items:flex-start}
+.app:hover{border-color:var(--hot)}
+.app img{width:64px;height:64px;object-fit:contain;border-radius:12px;flex:none}
+.app span{display:block;min-width:0}
+.app small{display:block;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:.8rem;color:var(--hot)}
+dialog{width:min(820px,94vw);height:86vh;padding:16px;background:var(--tile);color:var(--ink);border:1px solid var(--line);border-radius:14px}
+dialog[open]{display:flex;flex-direction:column;gap:12px}
+dialog h2{margin:0}
+iframe{flex:1;border:0;width:100%;background:#fff;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>Apps for your LG webOS TV</h1>
+<p id="count">Loading apps…</p>
+<p>Unofficial and not security-audited. Add this address in Homebrew Channel → Settings → Add repository.</p>
+<div class="url"><code id="url"></code><button id="copy">Copy address</button><a href="https://github.com/tolgakurtuluss/awesome-webos">View on GitHub</a></div>
+</header>
+<main>
+<input id="q" type="search" placeholder="Search apps" aria-label="Search apps">
+<nav id="cats" aria-label="Categories"></nav>
+<div id="list"></div>
+</main>
+<dialog id="dlg">
+<h2 id="dtitle"></h2>
+<div class="url" id="dlinks"></div>
+<iframe id="frame" sandbox="allow-popups allow-popups-to-escape-sandbox" title="App description"></iframe>
+<button id="close">Close</button>
+</dialog>
+<script>
+const NAMES={multimedia:"Multimedia",homemedia:"Home Media",streaming:"Streaming",game:"Games",amblight:"Ambient Light",screensaver:"Screensavers",launcher:"Launchers",utility:"Utilities",system:"System",internet:"Internet"};
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+let apps=[],cat="";
+const url=new URL("apps.json",location.href).href;
+$("url").textContent=url;
+$("copy").onclick=()=>navigator.clipboard.writeText(url).then(()=>$("copy").textContent="Copied");
+$("close").onclick=()=>$("dlg").close();
+$("q").oninput=render;
+
+async function open_(a){
+  const m=a.manifest;
+  $("dtitle").textContent=a.title;
+  $("dlinks").replaceChildren(
+    el("a",{className:"btn",href:m.ipkUrl,textContent:"Download .ipk"}),
+    el("a",{href:m.sourceUrl,target:"_blank",rel:"noopener",textContent:"Source code"}));
+  $("frame").srcdoc="";
+  $("dlg").showModal();
+  let body;
+  try{const r=await fetch("apps/"+encodeURIComponent(a.id)+"/full_description.html");if(!r.ok)throw 0;body=await r.text()}
+  catch{body="<p>Description could not be loaded. Open the source code link instead.</p>"}
+  if($("dtitle").textContent===a.title)$("frame").srcdoc='<base target="_blank"><style>body{font:15px/1.6 system-ui;padding:8px;overflow-wrap:anywhere}img{max-width:100%;height:auto}pre,table{display:block;overflow:auto}</style>'+body;
+}
+
+function card(a){
+  const m=a.manifest,root=m.rootRequired===true?", root required":m.rootRequired==="optional"?", root optional":"";
+  const b=el("button",{className:"app",onclick:()=>open_(a)},
+    el("img",{src:a.iconUri,alt:"",loading:"lazy"}),
+    el("span",{},el("strong",{textContent:a.title}),el("small",{textContent:a.shortDescription}),
+      el("span",{className:"meta",textContent:`v${m.version}, ${(m.ipkSize/1048576).toFixed(1)} MB${root}`})));
+  return b;
+}
+
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const found=apps.filter(a=>(!cat||a.category===cat)&&(a.title+" "+a.shortDescription).toLowerCase().includes(q));
+  $("list").replaceChildren(...Object.keys(NAMES).flatMap(c=>{
+    const g=found.filter(a=>a.category===c);
+    return g.length?[el("h2",{textContent:`${NAMES[c]} (${g.length})`}),el("div",{className:"grid"},...g.map(card))]:[];
+  }));
+  if(!found.length)$("list").append(el("p",{textContent:"No apps match. Try another word or category."}));
+  $("cats").replaceChildren(...["",...Object.keys(NAMES).filter(c=>apps.some(a=>a.category===c))].map(c=>
+    el("button",{textContent:NAMES[c]||"All",ariaPressed:String(c===cat),onclick:()=>{cat=c;render()}})));
+}
+
+fetch("apps.json").then(r=>r.json()).then(d=>{apps=d.packages;$("count").textContent=`${apps.length} apps, rebuilt weekly from each project’s GitHub releases.`;render()})
+  .catch(()=>$("count").textContent="The app list could not be loaded. Reload the page.");
+</script>
+</body>
+</html>
