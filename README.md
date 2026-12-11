@@ -212,6 +212,8 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 - [TurboRiviera](https://github.com/famcellini/TurboRiviera) - An original 90s-style arcade road racer for LG webOS TVs. ![Stars](https://img.shields.io/github/stars/famcellini/TurboRiviera?style=flat-square)
 
+- [CouchNite](https://github.com/gfooky/couchnite-webOS) - Browses and launches a Windows PC's Playnite library from the TV with the remote or a gamepad, then switches the TV to the PC's HDMI input or opens Moonlight. Requires the CouchNite extension in Playnite on the PC. ![Stars](https://img.shields.io/github/stars/gfooky/couchnite-webOS?style=flat-square)
+
 ### Ambilight and lighting
 
 - [PicCap](https://github.com/TBSniller/piccap) - Ambilight sender app that works with compatible Hyperion setups.
