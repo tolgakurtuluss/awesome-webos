@@ -289,6 +289,8 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 - [BrewDash](https://github.com/sodasoba1/BrewDash) - Native dashboard for rooted LG webOS TVs, bringing SABnzbd, Radarr, Sonarr, Seerr and Pi-hole monitoring and controls together in a remote-friendly interface, with optional online media discovery. Requires root and the Homebrew Channel. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/sodasoba1/BrewDash?style=flat-square)
 
+- [webos-usb-dac-audio](https://github.com/Quadry92/webos-usb-dac-audio) - Direct 16-bit and 24-bit (`S32_LE`) 48 kHz raw ALSA PCM audio output from rooted LG webOS TVs to USB DACs, 3.5mm AUX speakers, USB to Optical converters, and studio audio interfaces, with automatic hot-plug detection, simultaneous TV + external speaker playback, and zero webOS system config modifications. Installs as a lightweight Homebrew Channel `init.d` script; requires root and a kernel with `snd-usb-audio`, tested on LG 43UR8050PSB (Realtek `k8lpn`, webOS 25 / `10.3.1-3001`) and LG OLED42C6PUA (LX/Alpha `o26`, webOS 26 / `11.2.0`). ![Stars](https://img.shields.io/github/stars/Quadry92/webos-usb-dac-audio?style=flat-square)
+- 
 - [USB Audio](https://github.com/ohmybahgosh/WEBOS-USB-AUDIO) - Turns on LG's built-in USB sound output on rooted LG webOS TVs, for USB headsets, speakers and DACs.
 ![Stars](https://img.shields.io/github/stars/ohmybahgosh/WEBOS-USB-AUDIO?style=flat-square)
 
