@@ -361,6 +361,8 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [rivera-interface-beta](https://github.com/mexicanninja250/rivera-interface-beta) - An Apple TV-inspired Home launcher for rooted LG webOS 10 TVs, built on Glasshouse. Scenic backgrounds, app previews, weather, and a smoother entrance.
 ![Stars](https://img.shields.io/github/stars/mexicanninja250/rivera-interface-beta?style=flat-square)
 
+- [Home+](https://github.com/pbalazaar/home-plus) - A lightweight, performant tvOS-inspired home screen for rooted LG webOS TVs, native. It has a Top Shelf with Continue Watching for Jellyfin, Stremio, and Plex. It has a Control Center with all needed everyday settings within reach, displaying over other apps. No ads or telemetry. Tested on an LG C3 with webOS 23 (9.2.1), with owners' reports from webOS 6, 25 and 26. Developed with AI assistance, according to its README. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pbalazaar/home-plus?style=flat-square)
+
 ### Browsers
 
 - [WebOS-Chromium Browser](https://github.com/sarahahzub/WebOS-Chromium) - Native Chromium Browser Port for LG webOS TVs, with GPU rendering and hardware video decoding. Tuned for TV memory and fast launch. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/sarahahzub/WebOS-Chromium?style=flat-square)
