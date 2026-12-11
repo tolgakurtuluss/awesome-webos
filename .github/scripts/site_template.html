@@ -16,6 +16,16 @@ a{color:var(--hot)}
 button,input,.btn{font:inherit;color:inherit;background:var(--tile);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
 button,.btn{cursor:pointer;text-decoration:none}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.box{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.box p{margin:4px 0 10px}
+.btn{display:inline-block}
+.repo{border:2px solid var(--hot)}
+.repo .url{margin-top:12px}
+.repo span{width:100%;font-size:.85rem;color:var(--dim)}
+.repo code{font-size:clamp(.95rem,3.5vw,1.35rem);font-weight:700;min-width:0}
+.tags{display:flex!important;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.75rem}
+.tags span{padding:1px 8px;border-radius:99px;color:#fff}
+.ver{background:#2457c5}.size{background:#6b3fa0}.root{background:#b3261e}.opt{background:#8a5300}.noroot{background:#1d7a3e}
 .url{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 code{overflow-wrap:anywhere}
 input{width:100%;margin-bottom:12px}
@@ -29,7 +39,6 @@ h2{margin:32px 0 12px;font-size:1.25rem}
 .app img{width:64px;height:64px;object-fit:contain;border-radius:12px;flex:none}
 .app span{display:block;min-width:0}
 .app small{display:block;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta{font-size:.8rem;color:var(--hot)}
 dialog{width:min(820px,94vw);height:86vh;padding:16px;background:var(--tile);color:var(--ink);border:1px solid var(--line);border-radius:14px}
 dialog[open]{display:flex;flex-direction:column;gap:12px}
 dialog h2{margin:0}
@@ -40,8 +49,18 @@ iframe{flex:1;border:0;width:100%;background:#fff;border-radius:8px}
 <header>
 <h1>Apps for your LG webOS TV</h1>
 <p id="count">Loading apps…</p>
-<p>Unofficial and not security-audited. Add this address in Homebrew Channel → Settings → Add repository.</p>
-<div class="url"><code id="url"></code><button id="copy">Copy address</button><a href="https://github.com/tolgakurtuluss/awesome-webos">View on GitHub</a></div>
+<p>Unofficial and not security-audited.</p>
+<section class="box repo">
+<strong>Add to Homebrew Channel → Settings → Add repository</strong>
+<div class="url"><span>Short, easy to type on a TV</span><code>https://tinyurl.com/awesomewebos</code><button data-copy="https://tinyurl.com/awesomewebos">Copy</button></div>
+<div class="url"><span>Full address</span><code id="url"></code><button id="copy">Copy</button></div>
+</section>
+<aside class="box">
+<strong>Want your app in this catalog?</strong>
+<p>Publish a GitHub release with an .ipk, then add your app to the list.</p>
+<a class="btn" href="https://github.com/tolgakurtuluss/awesome-webos/blob/main/CATALOG.md">Read how to add your app</a>
+</aside>
+<p><a href="https://github.com/tolgakurtuluss/awesome-webos">View on GitHub</a></p>
 </header>
 <main>
 <input id="q" type="search" placeholder="Search apps" aria-label="Search apps">
@@ -61,7 +80,8 @@ const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(t
 let apps=[],cat="";
 const url=new URL("apps.json",location.href).href;
 $("url").textContent=url;
-$("copy").onclick=()=>navigator.clipboard.writeText(url).then(()=>$("copy").textContent="Copied");
+$("copy").dataset.copy=url;
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>b.textContent="Copied"));
 $("close").onclick=()=>$("dlg").close();
 $("q").oninput=render;
 
@@ -80,11 +100,12 @@ async function open_(a){
 }
 
 function card(a){
-  const m=a.manifest,root=m.rootRequired===true?", root required":m.rootRequired==="optional"?", root optional":"";
+  const m=a.manifest,tag=(c,t)=>el("span",{className:c,textContent:t});
+  const root={true:["root","Root required"],false:["noroot","No root needed"],optional:["opt","Root optional"]}[m.rootRequired];
   const b=el("button",{className:"app",onclick:()=>open_(a)},
     el("img",{src:a.iconUri,alt:"",loading:"lazy"}),
     el("span",{},el("strong",{textContent:a.title}),el("small",{textContent:a.shortDescription}),
-      el("span",{className:"meta",textContent:`v${m.version}, ${(m.ipkSize/1048576).toFixed(1)} MB${root}`})));
+      el("span",{className:"tags"},tag("ver","v"+m.version),tag("size",(m.ipkSize/1048576).toFixed(1)+" MB"),...(root?[tag(...root)]:[]))));
   return b;
 }
 
