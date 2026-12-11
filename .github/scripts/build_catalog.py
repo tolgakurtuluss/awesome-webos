@@ -1,4 +1,5 @@
 import hashlib
+import html
 import json
 import os
 import re
@@ -6,6 +7,7 @@ import shutil
 import sys
 import tarfile
 import tempfile
+import urllib.parse
 import urllib.request
  
 REPORT = "report.json"
@@ -94,6 +96,53 @@ def read_appinfo(ipk, icon_dir):
             return info, icon
  
  
+# README başlığı -> (webosbrew kategori slug'ı, görünen ad)
+CATEGORIES = {
+    "Media and streaming": ("multimedia", "Multimedia"),
+    "Games and game streaming": ("game", "Games"),
+    "Ambilight and lighting": ("amblight", "Ambient Light"),
+    "Screensavers": ("screensaver", "Screensavers"),
+    "TV utilities": ("utility", "Utilities"),
+    "Privacy and debloating": ("system", "System"),
+    "Launchers and home screens": ("launcher", "Launchers"),
+    "Browsers": ("internet", "Internet"),
+    "Rooting and recovery": ("system", "System"),
+    "Remote control": ("utility", "Utilities"),
+}
+TITLES = dict(CATEGORIES.values()) | {"homemedia": "Home Media", "streaming": "Streaming"}
+
+
+def readme_html(repo):
+    headers = {"Accept": "application/vnd.github.html", "User-Agent": "awesome-webos-catalog"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    try:
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/readme", headers=headers)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            body = r.read().decode("utf-8")
+    except Exception as ex:
+        print(f"WARN: {repo} README okunamadı: {ex}", file=sys.stderr)
+        return ""
+    body = re.sub(r"<svg\b.*?</svg>", "", body, flags=re.S)  # başlık çapa ikonları
+
+    def absolute(m):
+        attr, url = m.group(1), m.group(2)
+        if re.match(r"([a-z][a-z0-9+.-]*:|//|#)", url, re.I):
+            return m.group(0)
+        base = (f"https://raw.githubusercontent.com/{repo}/HEAD/" if attr == "src"
+                else f"https://github.com/{repo}/blob/HEAD/")
+        return f'{attr}="{urllib.parse.urljoin(base, url.lstrip("/"))}"'
+
+    return re.sub(r'\b(src|href)="([^"]*)"', absolute, body)
+
+
+def write_description(app_id, repo, category, desc):
+    os.makedirs(f"{SITE}/apps/{app_id}", exist_ok=True)
+    head = f"<p><strong>Category:</strong> {html.escape(TITLES.get(category, category))}</p>\n<hr>\n"
+    with open(f"{SITE}/apps/{app_id}/full_description.html", "w", encoding="utf-8") as f:
+        f.write(head + (readme_html(repo) or f"<p>{html.escape(desc)}</p>"))
+
+
 def official_ids():
     try:
         req = urllib.request.Request("https://repo.webosbrew.org/api/apps.json", headers={"User-Agent": "awesome-webos-catalog"})
@@ -111,6 +160,7 @@ ov = load(OVERRIDES, {})
 exclude = {x.lower() for x in ov.get("exclude", [])}
 pick = {k.lower(): v for k, v in ov.get("asset", {}).items()}
 root = {k.lower(): v for k, v in ov.get("root", {}).items()}
+cat_override = {k.lower(): v for k, v in ov.get("category", {}).items()}
 allow_pre = {x.lower() for x in ov.get("allow_prerelease", [])}
 state = load(f"{CACHE}/state.json", {})
 icon_cache = f"{CACHE}/icons"
@@ -176,9 +226,14 @@ for e in report:
     }
     if key in root:
         manifest["rootRequired"] = root[key]
+    category = cat_override.get(key) or CATEGORIES.get(e.get("category"), ("utility",))[0]
+    desc = e.get("desc") or e["name"]
+    write_description(app_id, repo, category, desc)
     packages.append({
+        "category": category,
+        "fullDescriptionUrl": f"{BASE}/apps/{app_id}/full_description.html",
         "id": app_id, "title": cached["title"], "iconUri": icon_uri,
-        "shortDescription": (e.get("desc") or e["name"])[:200], "manifest": manifest,
+        "shortDescription": desc[:200], "manifest": manifest,
     })
  
 for icon in used:
@@ -190,12 +245,9 @@ with open(f"{CACHE}/state.json", "w", encoding="utf-8") as f:
 with open(f"{SITE}/apps.json", "w", encoding="utf-8") as f:
     json.dump({"paging": {"page": 1, "count": len(packages), "maxPage": 1, "itemsTotal": len(packages)},
                "packages": packages}, f, indent=2, ensure_ascii=False)
-with open(f"{SITE}/index.html", "w", encoding="utf-8") as f:
-    f.write(f"<!doctype html><meta charset=utf-8><title>Awesome webOS catalog</title>"
-            f"<h1>Awesome webOS catalog</h1><p>{len(packages)} apps. Unofficial, not audited.</p>"
-            f"<p>Homebrew Channel → Settings → Add repository:</p><pre>{BASE}/apps.json</pre>"
-            f"<p><a href='https://github.com/tolgakurtuluss/awesome-webos'>awesome-webos</a></p>")
- 
+template = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site_template.html")
+shutil.copy(template, f"{SITE}/index.html")
+
 summary = [f"# Katalog: {len(packages)} uygulama", "", f"Atlananlar ({len(notes)}):", ""] + notes
 with open("catalog-report.md", "w", encoding="utf-8") as f:
     f.write("\n".join(summary))
