@@ -169,7 +169,9 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [G5 System Monitor](https://github.com/Schrotty74/LG-G5-Apps/tree/main/apps/system-monitor) - Read-only system dashboard for rooted LG G5 TVs with webOS 25, showing CPU, RAM, storage, network and process data. ![Stars](https://img.shields.io/github/stars/Schrotty74/LG-G5-Apps?style=flat-square)
 - [Speedtest CLI](https://github.com/danzig666/webos-speedtest) - Runs the official Ookla Speedtest CLI on the TV and shows its live terminal output, followed by a results screen with download, upload, latency and throughput charts. Requires root and the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/danzig666/webos-speedtest?style=flat-square)
 - [SynergyWebOS](https://github.com/ryanspice/SynergyWebOS) - Native Synergy keyboard and mouse client for rooted LG webOS TVs, with separately provisioned input services. Its 0.4.1 candidate adds an optional Windows XInput bridge; physical controller validation is pending. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/ryanspice/SynergyWebOS?style=flat-square)
+- [YEREL-webos](https://github.com/tolgakurtuluss/yerel-webos) - Run a small language model on your LG webOS TV and chat with it from the TV, from your phone, or from other apps on your network. Everything runs locally on TV, no cloud. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/yerel-webos?style=flat-square)
 - [solar-dash-tv](https://github.com/lockyt/solar-dash-tv) - FoxESS solar + battery dashboard and controls for LG webOS TVs, with Amber Electric prices and price notifications over any app. ![Stars](https://img.shields.io/github/stars/lockyt/solar-dash-tv?style=flat-square)
+
 
 ### Privacy and debloating
 
