@@ -310,8 +310,20 @@ with open(f"{CACHE}/state.json", "w", encoding="utf-8") as f:
 with open(f"{SITE}/apps.json", "w", encoding="utf-8") as f:
     json.dump({"paging": {"page": 1, "count": len(packages), "maxPage": 1, "itemsTotal": len(packages)},
                "packages": packages}, f, indent=2, ensure_ascii=False)
-template = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site_template.html")
-shutil.copy(template, f"{SITE}/index.html")
+# Web sitesi + PWA dosyaları (.github/site). sw.js içindeki __BUILD__ her derlemede değişir,
+# böylece kurulu PWA yeni sürümü alır.
+web = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
+build_id = hashlib.sha256()
+for name in sorted(os.listdir(web)):
+    shutil.copy(os.path.join(web, name), f"{SITE}/{name}")
+    with open(os.path.join(web, name), "rb") as f:
+        build_id.update(f.read())
+with open(f"{SITE}/apps.json", "rb") as f:
+    build_id.update(f.read())
+with open(f"{SITE}/sw.js", encoding="utf-8") as f:
+    sw = f.read().replace("__BUILD__", build_id.hexdigest()[:12])
+with open(f"{SITE}/sw.js", "w", encoding="utf-8") as f:
+    f.write(sw)
 
 summary = ([f"# Katalog: {len(packages)} uygulama", "", f"## Birden fazla .ipk olanlar ({len(multi)})", "",
             "Kalın yazılanlar katalogda. Diğerlerini eklemek için `catalog-overrides.json` → `asset` listesine ekle.", ""]

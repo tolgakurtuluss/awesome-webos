@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Awesome webOS catalog</title>
+<meta name="description" content="Community app catalog for LG webOS TVs, ready to add to Homebrew Channel.">
+<meta name="theme-color" content="#14171c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="pwa-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --bg:#14171c;--side:#191d23;--tile:#20252d;--tile-hi:#272d37;--line:#2c323c;
+  --ink:#eef1f5;--dim:#98a1ae;--faint:#6b7380;
+  --green:#7fe0a0;--green-bg:#1f3a2b;
+  --amber:#f1c36b;--amber-bg:#3b3020;
+  --blue:#8db7ff;--blue-bg:#1e2a40;
+  --violet:#c4a6ff;--violet-bg:#2c2440;
+  --teal:#6fd8d0;--teal-bg:#173634;
+  --red:#ff8f87;--red-bg:#3d2224;
+  --r:16px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.contents{display:contents}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Layout */
+.app-shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100%}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px;padding:28px 18px 18px;background:var(--side);border-right:1px solid var(--line);overflow-y:auto}
+main{padding:32px clamp(16px,3vw,40px) 48px;min-width:0}
+
+/* Brand */
+.brand{display:flex;gap:12px;align-items:center;padding:0 8px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:11px}
+.brand b{display:block;font-size:1.2rem;letter-spacing:-.01em}
+.brand small{display:block;color:var(--dim);font-size:.8rem}
+
+/* Search */
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--dim);pointer-events:none}
+.search input{width:100%;padding:11px 14px 11px 42px;border-radius:999px;border:1px solid transparent;background:var(--tile);outline:none}
+.search input:focus{border-color:var(--green)}
+.search input::placeholder{color:var(--faint)}
+
+/* Nav */
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav h2{margin:14px 12px 6px;font-size:.78rem;font-weight:600;color:var(--faint)}
+.nav button,.nav a{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 12px;border:0;border-radius:10px;background:none;text-align:left;text-decoration:none;color:var(--ink)}
+.nav button:hover,.nav a:hover{background:var(--tile)}
+.nav [aria-current=true]{background:var(--tile);box-shadow:inset 3px 0 var(--green)}
+.nav .n{color:var(--faint);font-size:.85rem;font-variant-numeric:tabular-nums}
+.side-foot{margin-top:auto;display:grid;gap:8px}
+.install{display:none;padding:10px 14px;border:0;border-radius:12px;background:var(--green-bg);color:var(--green);font-weight:600}
+.install.show{display:block}
+
+/* Header */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{margin:0;font-size:clamp(1.8rem,3.4vw,2.4rem);letter-spacing:-.02em;display:flex;align-items:baseline;gap:12px}
+.top h1 .count{font-size:1rem;font-weight:500;color:var(--faint)}
+.top p{margin:4px 0 0;color:var(--dim);font-size:.9rem}
+.status{color:var(--faint);font-size:.8rem;text-align:right}
+
+/* Catalog address + contribute */
+.strip{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:28px}
+.card{background:var(--tile);border-radius:var(--r);padding:18px 20px}
+.card h2{margin:0 0 4px;font-size:1rem}
+.card p{margin:0 0 12px;color:var(--dim);font-size:.88rem}
+.addr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.addr code{flex:1 1 220px;min-width:0;padding:10px 14px;border-radius:12px;background:var(--bg);font:600 clamp(1rem,2.2vw,1.3rem)/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--green);overflow-wrap:anywhere}
+.addr.full code{font-size:.85rem;font-weight:500;color:var(--dim)}
+.addr+.addr{margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;border:0;background:var(--tile-hi);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#313846}
+.btn.primary{background:var(--green-bg);color:var(--green)}
+.btn.primary:hover{background:#264a36}
+.card.contrib{display:flex;flex-direction:column;justify-content:space-between;border:1px dashed #3a4250;background:transparent}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;gap:10px;min-height:212px;padding:16px;border:2px solid transparent;border-radius:var(--r);background:var(--tile);text-align:left;transition:background .15s,border-color .15s}
+.tile:hover{background:var(--tile-hi)}
+.tile:focus-visible{outline:none;border-color:var(--green);background:var(--tile-hi)}
+.tile img{width:60px;height:60px;border-radius:14px;object-fit:contain;background:#2b313b}
+.tile b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .d{color:var(--dim);font-size:.82rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .tags{margin-top:auto}
+.tile .badge{position:absolute;top:12px;right:12px}
+
+/* Tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:2px 8px;border-radius:7px;font-size:.72rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-ver{background:var(--blue-bg);color:var(--blue)}
+.t-size{background:var(--violet-bg);color:var(--violet)}
+.t-var{background:var(--teal-bg);color:var(--teal)}
+.t-root{background:var(--amber-bg);color:var(--amber)}
+.t-noroot{background:var(--green-bg);color:var(--green)}
+.t-opt{background:var(--red-bg);color:var(--red)}
+
+.empty{padding:48px 0;color:var(--dim);text-align:center}
+.skel{min-height:212px;border-radius:var(--r);background:linear-gradient(90deg,var(--tile) 0,var(--tile-hi) 50%,var(--tile) 100%) 0 0/200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* Detail */
+dialog{width:min(860px,100vw - 24px);height:min(88vh,900px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--side);color:var(--ink)}
+dialog::backdrop{background:rgba(5,7,10,.7);backdrop-filter:blur(4px)}
+dialog[open]{display:flex;flex-direction:column}
+.dh{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dh img{width:72px;height:72px;border-radius:16px;object-fit:contain;background:#2b313b}
+.dh h2{margin:0 0 6px;font-size:1.35rem}
+.dh .close{width:40px;height:40px;border-radius:50%;border:0;background:var(--tile);font-size:1.3rem;line-height:1}
+.da{display:flex;gap:10px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line)}
+iframe{flex:1;width:100%;border:0;background:var(--side)}
+
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;padding:10px 18px;border-radius:999px;background:var(--green-bg);color:var(--green);font-weight:600;transition:.2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;translate:-50% 0}
+
+/* Phone and narrow screens */
+@media (max-width:820px){
+  .app-shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;padding:16px 16px 8px;border-right:0;gap:12px;overflow:visible}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav h2,.nav .links,.side-foot{display:none}
+  .nav button{width:auto;flex:none;gap:8px;padding:7px 14px;border-radius:999px;background:var(--tile)}
+  .nav [aria-current=true]{box-shadow:none;background:var(--green-bg);color:var(--green)}
+  main{padding:8px 16px 40px}
+  .strip{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .tile{min-height:196px;padding:14px}
+  .status{display:none}
+  .addr code{flex-basis:100%;font-size:clamp(.8rem,3.8vw,1.05rem)}
+  .addr .btn{flex:1}
+  .dh{padding:16px;gap:12px}
+  .dh img{width:56px;height:56px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="side">
+    <a class="brand" href="./">
+      <img src="favicon.svg" alt="">
+      <span><b>Awesome webOS</b><small>Homebrew app catalog</small></span>
+    </a>
+    <label class="search">
+      <span class="sr">Search apps</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search" autocomplete="off">
+    </label>
+    <nav class="nav" aria-label="Categories">
+      <div id="cats" class="contents"></div>
+      <div class="links contents">
+        <h2>Catalog</h2>
+        <a href="https://github.com/tolgakurtuluss/awesome-webos/blob/main/CATALOG.md">Add your app</a>
+        <a href="https://github.com/tolgakurtuluss/awesome-webos/blob/main/SAFETY.md">Safety notes</a>
+        <a href="https://github.com/tolgakurtuluss/awesome-webos">GitHub</a>
+      </div>
+    </nav>
+    <div class="side-foot">
+      <button class="install" id="install">Install as app</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div>
+        <h1><span id="title-text">All</span><span id="title-count" class="count"></span></h1>
+        <p>Unofficial and not security-audited. Read the safety notes before installing.</p>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+
+    <section class="strip" aria-label="Use this catalog">
+      <div class="card">
+        <h2>Add this catalog to your TV</h2>
+        <p>Homebrew Channel → Settings → Add repository. The short address is easiest to type with a remote.</p>
+        <div class="addr">
+          <code>https://tinyurl.com/awesomewebos</code>
+          <button class="btn primary" data-copy="https://tinyurl.com/awesomewebos">Copy</button>
+        </div>
+        <div class="addr full">
+          <code id="full-url"></code>
+          <button class="btn" id="copy-full">Copy</button>
+        </div>
+      </div>
+      <div class="card contrib">
+        <div>
+          <h2>Want your app here?</h2>
+          <p>Publish a GitHub release with an .ipk, then add your app to the list. It shows up in the next weekly build.</p>
+        </div>
+        <a class="btn" href="https://github.com/tolgakurtuluss/awesome-webos/blob/main/CATALOG.md">Read how to add your app</a>
+      </div>
+    </section>
+
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <div class="dh">
+    <img id="d-icon" alt="">
+    <div><h2 id="d-title"></h2><div class="tags" id="d-tags"></div></div>
+    <button class="close" id="d-close" aria-label="Close">×</button>
+  </div>
+  <div class="da" id="d-actions"></div>
+  <iframe id="d-frame" title="App description" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const NAMES={multimedia:"Multimedia",homemedia:"Home media",streaming:"Streaming",game:"Games",launcher:"Launchers",screensaver:"Screensavers",amblight:"Ambient light",utility:"Utilities",system:"System",internet:"Internet"};
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(Boolean));return n};
+const params=new URLSearchParams(location.search);
+let apps=[],cat=params.get("category")||"",fromCache=false;
+
+const catalogUrl=new URL("apps.json",location.href).href;
+$("full-url").textContent=catalogUrl;
+$("copy-full").dataset.copy=catalogUrl;
+
+function toast(t){const n=$("toast");n.textContent=t;n.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>n.classList.remove("show"),1800)}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy]");if(!b)return;
+  const txt=b.dataset.copy;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Address copied"),()=>{prompt("Copy this address",txt)});
+});
+
+const slugOf=a=>(a.fullDescriptionUrl||"").split("/apps/")[1]?.split("/")[0]||a.id;
+const mb=b=>b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+function tags(a,withRoot){
+  const m=a.manifest,out=[el("span",{className:"tag t-ver",textContent:"v"+m.version})];
+  if(a.variant)out.push(el("span",{className:"tag t-var",textContent:a.variant}));
+  if(m.ipkSize)out.push(el("span",{className:"tag t-size",textContent:mb(m.ipkSize)}));
+  if(withRoot){const r=root(m);if(r)out.push(r)}
+  return out;
+}
+function root(m){
+  const r={true:["t-root","Root"],false:["t-noroot","No root"],optional:["t-opt","Root optional"]}[m.rootRequired];
+  return r?el("span",{className:"tag "+r[0],textContent:r[1]}):null;
+}
+function icon(src){
+  const i=el("img",{src,alt:"",loading:"lazy",decoding:"async"});
+  i.onerror=()=>{i.onerror=null;i.src="favicon.svg"};
+  return i;
+}
+
+function tile(a){
+  const r=root(a.manifest);
+  if(r)r.classList.add("badge");
+  return el("button",{className:"tile",onclick:()=>openApp(a)},
+    r,icon(a.iconUri),
+    el("span",{},el("b",{textContent:a.title,title:a.title}),el("span",{className:"d",textContent:a.shortDescription||""})),
+    el("span",{className:"tags"},...tags(a,false)));
+}
+
+function filtered(){
+  const q=$("q").value.trim().toLowerCase();
+  return apps.filter(a=>(!cat||a.category===cat)&&(!q||(a.title+" "+(a.shortDescription||"")+" "+a.id).toLowerCase().includes(q)));
+}
+
+function renderNav(){
+  const counts={};apps.forEach(a=>counts[a.category]=(counts[a.category]||0)+1);
+  const item=(c,label,n)=>el("button",{ariaCurrent:String(c===cat),onclick:()=>{cat=c;sync();render()}},
+    el("span",{textContent:label}),el("span",{className:"n",textContent:n}));
+  $("cats").replaceChildren(item("","All",apps.length),el("h2",{textContent:"Categories"}),
+    ...Object.keys(NAMES).filter(c=>counts[c]).map(c=>item(c,NAMES[c],counts[c])));
+}
+
+function render(){
+  renderNav();
+  const list=filtered();
+  $("title-text").textContent=cat?NAMES[cat]||cat:"All";
+  $("title-count").textContent=list.length;
+  $("grid").replaceChildren(...(list.length?list.map(tile):[el("p",{className:"empty",textContent:$("q").value?"No apps match your search. Try another word or choose All.":"No apps in this category yet."})]));
+}
+
+function sync(){
+  const u=new URL(location.href);
+  cat?u.searchParams.set("category",cat):u.searchParams.delete("category");
+  history.replaceState(history.state,"",u);
+}
+
+async function openApp(a,push=true){
+  const m=a.manifest;
+  $("d-icon").src=a.iconUri;$("d-icon").onerror=e=>{e.target.onerror=null;e.target.src="favicon.svg"};
+  $("d-title").textContent=a.title;
+  $("d-tags").replaceChildren(...tags(a,true));
+  $("d-actions").replaceChildren(
+    el("a",{className:"btn primary",href:m.ipkUrl,textContent:"Download .ipk"}),
+    el("a",{className:"btn",href:m.sourceUrl,target:"_blank",rel:"noopener",textContent:"Source code"}));
+  $("d-frame").srcdoc="";
+  if(!$("dlg").open)$("dlg").showModal();
+  if(push)history.replaceState(null,"","#"+slugOf(a));
+  let body;
+  try{const r=await fetch(a.fullDescriptionUrl?new URL(a.fullDescriptionUrl).pathname.replace(/^.*\/apps\//,"apps/"):"x");if(!r.ok)throw 0;body=await r.text()}
+  catch{body="<p>The description could not be loaded. Open the source code link instead.</p>"}
+  if($("d-title").textContent!==a.title)return;
+  $("d-frame").srcdoc=`<base target="_blank"><style>
+    body{margin:0;padding:18px 22px 28px;background:#191d23;color:#dfe4ea;font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+    h3,h4{color:#eef1f5;margin:1.4em 0 .4em}strong{color:#eef1f5}p,li{color:#c3cad3}
+    hr{border:0;border-top:1px solid #2c323c;margin:16px 0}
+    code{background:#252b34;padding:1px 6px;border-radius:5px;font-size:.9em}
+    pre{background:#11151a;padding:12px 14px;border-radius:10px;overflow:auto}pre code{background:none;padding:0}
+    a{color:#7fe0a0}img{max-width:100%;height:auto}</style>`+body;
+}
+function closeApp(){$("dlg").close()}
+$("d-close").onclick=closeApp;
+$("dlg").addEventListener("close",()=>history.replaceState(null,"",location.pathname+location.search));
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))closeApp()});
+
+$("q").addEventListener("input",render);
+addEventListener("keydown",e=>{
+  if(e.key==="/"&&document.activeElement!==$("q")&&!$("dlg").open){e.preventDefault();$("q").focus();return}
+  // Arrow keys move between tiles, so a TV remote or keyboard can browse the grid.
+  const t=document.activeElement;
+  if(!t?.classList.contains("tile")||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
+  const tiles=[...document.querySelectorAll(".tile")],i=tiles.indexOf(t);
+  const cols=Math.max(1,tiles.filter(x=>x.offsetTop===tiles[0].offsetTop).length);
+  const j={ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i-cols,ArrowDown:i+cols}[e.key];
+  if(tiles[j]){e.preventDefault();tiles[j].focus();tiles[j].scrollIntoView({block:"nearest"})}
+});
+
+function skeleton(){$("grid").replaceChildren(...Array.from({length:10},()=>el("div",{className:"skel"})))}
+function setStatus(d){
+  const n=d.packages.length;
+  $("status").textContent=(navigator.onLine?"":"Offline, showing the saved list. ")+`${n} apps, rebuilt weekly`;
+}
+
+skeleton();
+fetch("apps.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  apps=d.packages.slice().sort((a,b)=>a.title.localeCompare(b.title,undefined,{sensitivity:"base"}));
+  if(cat&&!apps.some(a=>a.category===cat))cat="";
+  setStatus(d);render();
+  const want=decodeURIComponent(location.hash.slice(1));
+  const hit=want&&apps.find(a=>slugOf(a)===want);
+  if(hit)openApp(hit,false);
+}).catch(()=>{
+  $("grid").replaceChildren(el("p",{className:"empty",textContent:"The app list could not be loaded. Check your connection and reload the page."}));
+});
+
+// PWA: offline support and install button
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+let deferred;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("install").classList.add("show")});
+$("install").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("install").classList.remove("show")};
+addEventListener("appinstalled",()=>$("install").classList.remove("show"));
+addEventListener("online",()=>apps.length&&setStatus({packages:apps}));
+addEventListener("offline",()=>apps.length&&setStatus({packages:apps}));
+</script>
+</body>
+</html>
