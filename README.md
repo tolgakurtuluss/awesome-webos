@@ -368,6 +368,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Ember](https://github.com/anned20/ember) - Ember A fullscreen home screen for rooted LG webOS TVs. Pick an app, switch inputs, and enjoy ambient background music — without the stock launcher clutter.
 ![Stars](https://img.shields.io/github/stars/anned20/ember?style=flat-square)
 
+- [Clean Your TV (Razdva122)](https://github.com/Razdva122/clean-your-tv-lg-webos) - A customizable home screen with an app grid and dock. Install from a computer or Android device using LG Developer Mode without root, or use an existing root connection. ![Stars](https://img.shields.io/github/stars/Razdva122/clean-your-tv-lg-webos?style=flat-square)
 
 ### Browsers
 
