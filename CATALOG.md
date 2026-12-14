@@ -80,7 +80,10 @@ Some cases need a small change in [`.github/catalog-overrides.json`](.github/cat
 }
 ```
 
-- `asset`: a regular expression that selects one file when your release has several `.ipk` files (for example different CPU or webOS variants).
+- `asset`: selects which `.ipk` files to list when your release has several (for example different CPU variants). A release with exactly two `.ipk` files is listed automatically as two alternatives, labelled from the file name (for example `arm` and `arm64`). Use `asset` when there are more than two, or to choose and name them yourself:
+  - one regular expression: `"you/my-app": "_arm\\.ipk$"` lists one file.
+  - a list: `"you/my-app": ["_arm\\.ipk$", "_arm64\\.ipk$"]` lists each match as a separate entry.
+  - a map of expression to label: `"you/my-app": {"_arm\\.ipk$": "webOS 4-5", "_arm64\\.ipk$": "webOS 6+"}`.
 - `root`: `true`, `false` or `"optional"`, shown to users as the root requirement.
 - `allow_prerelease`: only if your app has no stable release yet. Maintainers may decline this.
 - `exclude`: keeps a repository out of the catalog, for example when you maintain your own catalog.
@@ -90,7 +93,7 @@ Some cases need a small change in [`.github/catalog-overrides.json`](.github/cat
 The workflow summary lists every skipped app with the reason. Common reasons:
 
 - **No release, or no `.ipk` in the latest release.** Attach the file to a published release.
-- **Several `.ipk` files and no override.** Add an `asset` override.
+- **More than two `.ipk` files and no override.** Add an `asset` override.
 - **Only a pre-release exists.** Publish a stable release.
 - **The id already exists** in the official repository or in another catalog entry. Use your own unique id.
 - **The hash does not match.** The asset was replaced after GitHub calculated its digest. Publish a new release instead of overwriting files.
