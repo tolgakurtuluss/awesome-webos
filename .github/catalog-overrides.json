@@ -25,6 +25,7 @@
     "danzig666/webos-speedtest": true,
     "rudra-avatar/Hearth": "optional",
     "braunglasrakete/lg-webos-arcrestore": true,
+    "tolgakurtuluss/yerel-webos": true,
     "braunglasrakete/lumen-webos": true
   },
   "allow_prerelease": []
