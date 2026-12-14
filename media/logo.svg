@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Awesome webOS logo">
+  <rect width="240" height="240" rx="56" fill="#222650"/>
+  <rect x="38" y="56" width="164" height="108" rx="20" fill="#10122a" stroke="#ffc65c" stroke-width="12"/>
+  <rect x="62" y="80" width="30" height="24" rx="6" fill="#ff5f8f"/>
+  <rect x="105" y="80" width="30" height="24" rx="6" fill="#3ecf6e"/>
+  <rect x="148" y="80" width="30" height="24" rx="6" fill="#3db8ff"/>
+  <rect x="62" y="116" width="30" height="24" rx="6" fill="#9b7bff"/>
+  <rect x="105" y="116" width="30" height="24" rx="6" fill="#ffc65c"/>
+  <rect x="148" y="116" width="30" height="24" rx="6" fill="#22c3b0"/>
+  <path d="M86 194h68" stroke="#ffc65c" stroke-width="12" stroke-linecap="round"/>
+</svg>
