@@ -237,6 +237,8 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 ### TV utilities
 
+- [ARC Restore](https://github.com/braunglasrakete/lg-webos-arcrestore) - Automatically restores the previous audio output after disconnecting a Bluetooth speaker. Requires root and the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/braunglasrakete/lg-webos-arcrestore?style=flat-square)
+
 - [LGTV Companion](https://github.com/JPersson77/LGTVCompanion) - Windows utility that automatically turns LG webOS TVs on and off with the PC, with command-line control and automation support.
 ![Stars](https://img.shields.io/github/stars/JPersson77/LGTVCompanion?style=flat-square)
 
@@ -319,6 +321,8 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 ### Launchers and home screens
 
+- [Lumen Mod](https://github.com/braunglasrakete/lumen-webos) - Lumen fork with smooth GPU-accelerated row transitions, weather location search, and additional translations. Requires root. ![Stars](https://img.shields.io/github/stars/braunglasrakete/lumen-webos?style=flat-square)
+
 - [Free My TV](https://github.com/simbasjungles/free-my-tv) - A fast, ad-free home screen for Google TV, LG webOS and Samsung Tizen. One button to undo.
 ![Stars](https://img.shields.io/github/stars/simbasjungles/free-my-tv?style=flat-square)
 
@@ -371,6 +375,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Islamic TV OS](https://github.com/Islamicdevcoder/islamic-tv-os) - Local Islamic home launcher and prayer-time dashboard for LG webOS TVs with a 604-page Mushaf, universal Adhan, customizable TV/radio/scholar streams, and an Android remote app; works with root/Glasshouse or as a no-root standalone web mode.
 ![Stars](https://img.shields.io/github/stars/Islamicdevcoder/islamic-tv-os?style=flat-square)
 
+- [Clean Your TV (Razdva122)](https://github.com/Razdva122/clean-your-tv-lg-webos) - A customizable home screen with an app grid and dock. Install from a computer or Android device using LG Developer Mode without root, or use an existing root connection. ![Stars](https://img.shields.io/github/stars/Razdva122/clean-your-tv-lg-webos?style=flat-square)
 
 ### Browsers
 
