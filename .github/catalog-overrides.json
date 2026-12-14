@@ -4,10 +4,20 @@
     "Schrotty74/LG-G5-Apps"
   ],
   "asset": {
-    "iqui27/nuvio-native-legacy": "_arm\\.ipk$",
-    "sostk/cloudstream-webos-native": "^org\\.csweb\\.tv_[\\d.]+_arm\\.ipk$",
+    "iqui27/nuvio-native-legacy": {
+      "_arm\\.ipk$": "standard",
+      "_arm-highcache\\.ipk$": "high cache"
+    },
+    "sostk/cloudstream-webos-native": {
+      "^org\\.csweb\\.tv_[\\d.]+_arm\\.ipk$": "standard",
+      "^org\\.csweb\\.tv_[\\d.]+_arm-slim\\.ipk$": "slim",
+      "^org\\.csweb\\.tv\\.legacy_[\\d.]+_arm\\.ipk$": "legacy"
+    },
     "andreswhr/octane-twitch": "_arm\\.ipk$",
-    "zzeppieri/webos-custom-home": "customhome_[\\d.]+_all\\.ipk$",
+    "zzeppieri/webos-custom-home": {
+      "customhome_[\\d.]+_all\\.ipk$": "standard",
+      "customhome_[\\d.]+_earc_all\\.ipk$": "eARC"
+    },
     "mihai2mn/robin-webos": "robin_[\\d.]+_arm\\.ipk$"
   },
   "root": {
