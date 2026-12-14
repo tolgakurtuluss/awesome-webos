@@ -165,14 +165,23 @@ def selectors(value):
     return list(value.items())
 
 
+VERSION = re.compile(r"v?\d+(\.\d+)*", re.I)
+
+
 def auto_labels(names):
-    """Dosya adlarından (arm, arm64 gibi) kısa etiket çıkarır."""
+    """Dosya adlarında farklı olan kısmı etiket yapar (arm/arm64, 1080p/720p, webOS22+).
+
+    Ortak parçalar ve sürüm numaraları atılır; böylece etiket yeni release'lerde değişmez.
+    """
+    parts = [re.split(r"[_\-\s]+", re.sub(r"\.ipk$", "", n, flags=re.I)) for n in names]
+    common = set(parts[0]).intersection(*parts[1:])
     labels = []
-    for n in names:
-        stem = re.sub(r"\.ipk$", "", n, flags=re.I)
-        tokens = [t for t in re.split(r"[_\-.]", stem) if ARCH.fullmatch(t)]
-        labels.append(tokens[-1].lower() if tokens else stem)
-    return labels if len(set(labels)) == len(labels) else [re.sub(r"\.ipk$", "", n, flags=re.I) for n in names]
+    for toks in parts:
+        rest = [t for t in toks if t not in common and not VERSION.fullmatch(t)]
+        labels.append("-".join(rest) or "standard")
+    if len(set(labels)) == len(labels):
+        return labels
+    return [re.sub(r"\.ipk$", "", n, flags=re.I) for n in names]
 
 
 def slugify(text):
@@ -204,7 +213,7 @@ os.makedirs(icon_cache, exist_ok=True)
 os.makedirs(f"{SITE}/icons", exist_ok=True)
 official = official_ids()
  
-packages, seen, notes, used, jobs = [], {}, [], set(), []
+packages, seen, notes, used, jobs, multi = [], {}, [], set(), [], []
 for e in report:
     if e.get("status") not in ("ok", "multiple"):
         continue
@@ -232,6 +241,9 @@ for e in report:
     if why:
         notes.append(f"- {e['name']} (`{repo}`): atlandı — {why}")
         continue
+    if len(assets) > 1:
+        multi.append(f"- {e['name']} (`{repo}`): " + ", ".join(
+            f"**{x['name']}**" if any(x is q[0] for q in picks) else x["name"] for x in assets))
     if len(picks) > 1:  # alternatif paketler: etiketle
         auto = auto_labels([x["name"] for x, _ in picks])
         picks = [(x, lab or auto[i]) for i, (x, lab) in enumerate(picks)]
@@ -301,10 +313,12 @@ with open(f"{SITE}/apps.json", "w", encoding="utf-8") as f:
 template = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site_template.html")
 shutil.copy(template, f"{SITE}/index.html")
 
-summary = [f"# Katalog: {len(packages)} uygulama", "", f"Atlananlar ({len(notes)}):", ""] + notes
+summary = ([f"# Katalog: {len(packages)} uygulama", "", f"## Birden fazla .ipk olanlar ({len(multi)})", "",
+            "Kalın yazılanlar katalogda. Diğerlerini eklemek için `catalog-overrides.json` → `asset` listesine ekle.", ""]
+           + multi + ["", f"## Atlananlar ({len(notes)})", ""] + notes)
 with open("catalog-report.md", "w", encoding="utf-8") as f:
     f.write("\n".join(summary))
 if os.environ.get("GITHUB_STEP_SUMMARY"):
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
         f.write("\n".join(summary))
-print("\n".join(summary[:30]))
+print("\n".join(summary))
