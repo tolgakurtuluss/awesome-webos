@@ -7,6 +7,7 @@ import shutil
 import sys
 import tarfile
 import tempfile
+import urllib.parse
 import urllib.request
 
 from tv_description import simplify
@@ -188,18 +189,40 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def official_ids():
+OFFICIAL_API = "https://repo.webosbrew.org/api/apps.json"
+
+
+def official_packages():
+    """Resmi webosbrew deposunun uygulamaları. Sitede isteğe bağlı gösterilir; apps.json'a girmez."""
     try:
-        req = urllib.request.Request("https://repo.webosbrew.org/api/apps.json", headers={"User-Agent": "awesome-webos-catalog"})
+        req = urllib.request.Request(OFFICIAL_API, headers={"User-Agent": "awesome-webos-catalog"})
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.load(r)
-        pk = data.get("packages", data) if isinstance(data, dict) else data
-        return {p["id"] for p in pk}
+        return data.get("packages", data) if isinstance(data, dict) else data
     except Exception as e:
-        print(f"WARN: resmi katalog id'leri okunamadı: {e}", file=sys.stderr)
-        return set()
- 
- 
+        print(f"WARN: resmi katalog okunamadı: {e}", file=sys.stderr)
+        return None
+
+
+def official_site_entry(p):
+    absu = lambda u: urllib.parse.urljoin(OFFICIAL_API, u) if u else None
+    m = p.get("manifest") or {}
+    entry = {
+        "id": p["id"], "title": p.get("title", p["id"]), "source": "official",
+        "category": p.get("category", "utility"),
+        "iconUri": absu(p.get("iconUri")),
+        "shortDescription": (p.get("shortDescription") or m.get("appDescription") or "")[:200],
+        "fullDescriptionUrl": absu(p.get("fullDescriptionUrl")),
+        "pageUrl": f"https://repo.webosbrew.org/apps/{p['id']}/",
+        "manifest": {k: m[k] for k in ("version", "ipkSize", "rootRequired", "sourceUrl") if k in m},
+    }
+    if m.get("ipkUrl"):
+        entry["manifest"]["ipkUrl"] = absu(m["ipkUrl"])
+    if (p.get("requirements") or {}).get("webosRelease"):
+        entry["webos"] = p["requirements"]["webosRelease"]
+    return entry
+
+
 report = load(REPORT, [])
 ov = load(OVERRIDES, {})
 exclude = {x.lower() for x in ov.get("exclude", [])}
@@ -211,7 +234,8 @@ state = load(f"{CACHE}/state.json", {})
 icon_cache = f"{CACHE}/icons"
 os.makedirs(icon_cache, exist_ok=True)
 os.makedirs(f"{SITE}/icons", exist_ok=True)
-official = official_ids()
+official_list = official_packages()
+official = {p["id"] for p in official_list or []}
  
 packages, seen, notes, used, jobs, multi = [], {}, [], set(), [], []
 for e in report:
@@ -310,6 +334,12 @@ with open(f"{CACHE}/state.json", "w", encoding="utf-8") as f:
 with open(f"{SITE}/apps.json", "w", encoding="utf-8") as f:
     json.dump({"paging": {"page": 1, "count": len(packages), "maxPage": 1, "itemsTotal": len(packages)},
                "packages": packages}, f, indent=2, ensure_ascii=False)
+# Sitede isteğe bağlı gösterilen resmi depo uygulamaları (Homebrew Channel bunu okumaz).
+with open(f"{SITE}/official.json", "w", encoding="utf-8") as f:
+    json.dump({"available": official_list is not None,
+               "packages": [official_site_entry(p) for p in official_list or [] if p.get("id")]},
+              f, ensure_ascii=False)
+
 # Web sitesi + PWA dosyaları (.github/site). sw.js içindeki __BUILD__ her derlemede değişir,
 # böylece kurulu PWA yeni sürümü alır.
 web = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
