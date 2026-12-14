@@ -25,7 +25,7 @@ button,.btn{cursor:pointer;text-decoration:none}
 .repo code{font-size:clamp(.95rem,3.5vw,1.35rem);font-weight:700;min-width:0}
 .tags{display:flex!important;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.75rem}
 .tags span{padding:1px 8px;border-radius:99px;color:#fff}
-.ver{background:#2457c5}.size{background:#6b3fa0}.root{background:#b3261e}.opt{background:#8a5300}.noroot{background:#1d7a3e}
+.var{background:#00796b}.ver{background:#2457c5}.size{background:#6b3fa0}.root{background:#b3261e}.opt{background:#8a5300}.noroot{background:#1d7a3e}
 .url{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 code{overflow-wrap:anywhere}
 input{width:100%;margin-bottom:12px}
@@ -94,7 +94,7 @@ async function open_(a){
   $("frame").srcdoc="";
   $("dlg").showModal();
   let body;
-  try{const r=await fetch("apps/"+encodeURIComponent(a.id)+"/full_description.html");if(!r.ok)throw 0;body=await r.text()}
+  try{const r=await fetch(a.fullDescriptionUrl);if(!r.ok)throw 0;body=await r.text()}
   catch{body="<p>Description could not be loaded. Open the source code link instead.</p>"}
   if($("dtitle").textContent===a.title)$("frame").srcdoc='<base target="_blank"><style>body{font:15px/1.6 system-ui;padding:8px;overflow-wrap:anywhere}img{max-width:100%;height:auto}pre,table{display:block;overflow:auto}</style>'+body;
 }
@@ -105,7 +105,7 @@ function card(a){
   const b=el("button",{className:"app",onclick:()=>open_(a)},
     el("img",{src:a.iconUri,alt:"",loading:"lazy"}),
     el("span",{},el("strong",{textContent:a.title}),el("small",{textContent:a.shortDescription}),
-      el("span",{className:"tags"},tag("ver","v"+m.version),tag("size",(m.ipkSize/1048576).toFixed(1)+" MB"),...(root?[tag(...root)]:[]))));
+      el("span",{className:"tags"},tag("ver","v"+m.version),...(a.variant?[tag("var",a.variant)]:[]),tag("size",(m.ipkSize/1048576).toFixed(1)+" MB"),...(root?[tag(...root)]:[]))));
   return b;
 }
 

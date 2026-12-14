@@ -7,8 +7,9 @@ import shutil
 import sys
 import tarfile
 import tempfile
-import urllib.parse
 import urllib.request
+
+from tv_description import simplify
  
 REPORT = "report.json"
 OVERRIDES = ".github/catalog-overrides.json"
@@ -112,7 +113,12 @@ CATEGORIES = {
 TITLES = dict(CATEGORIES.values()) | {"homemedia": "Home Media", "streaming": "Streaming"}
 
 
+_readme_cache = {}
+
+
 def readme_html(repo):
+    if repo in _readme_cache:
+        return _readme_cache[repo]
     headers = {"Accept": "application/vnd.github.html", "User-Agent": "awesome-webos-catalog"}
     if os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
@@ -122,25 +128,55 @@ def readme_html(repo):
             body = r.read().decode("utf-8")
     except Exception as ex:
         print(f"WARN: {repo} README okunamadı: {ex}", file=sys.stderr)
-        return ""
-    body = re.sub(r"<svg\b.*?</svg>", "", body, flags=re.S)  # başlık çapa ikonları
-
-    def absolute(m):
-        attr, url = m.group(1), m.group(2)
-        if re.match(r"([a-z][a-z0-9+.-]*:|//|#)", url, re.I):
-            return m.group(0)
-        base = (f"https://raw.githubusercontent.com/{repo}/HEAD/" if attr == "src"
-                else f"https://github.com/{repo}/blob/HEAD/")
-        return f'{attr}="{urllib.parse.urljoin(base, url.lstrip("/"))}"'
-
-    return re.sub(r'\b(src|href)="([^"]*)"', absolute, body)
+        body = ""
+    _readme_cache[repo] = body
+    return body
 
 
-def write_description(app_id, repo, category, desc):
-    os.makedirs(f"{SITE}/apps/{app_id}", exist_ok=True)
-    head = f"<p><strong>Category:</strong> {html.escape(TITLES.get(category, category))}</p>\n<hr>\n"
-    with open(f"{SITE}/apps/{app_id}/full_description.html", "w", encoding="utf-8") as f:
-        f.write(head + (readme_html(repo) or f"<p>{html.escape(desc)}</p>"))
+ROOT_TEXT = {True: "required", False: "not required", "optional": "optional"}
+
+
+def write_description(slug, repo, category, desc, asset, label, root_value):
+    os.makedirs(f"{SITE}/apps/{slug}", exist_ok=True)
+    head = [f"<p><strong>Category:</strong> {html.escape(TITLES.get(category, category))}</p>",
+            f"<p><strong>Package:</strong> {html.escape(asset)}" + (f" ({html.escape(label)})" if label else "") + "</p>"]
+    if root_value in ROOT_TEXT:
+        head.append(f"<p><strong>Root:</strong> {ROOT_TEXT[root_value]}</p>")
+    if label:
+        head.append("<p>This app has more than one package. The other one is listed separately.</p>")
+    body, cut = simplify(readme_html(repo))
+    if not body:
+        body = f"<p>{html.escape(desc)}</p>"
+    elif cut:
+        body += f"<p><em>Shortened. Full README: https://github.com/{html.escape(repo)}</em></p>"
+    with open(f"{SITE}/apps/{slug}/full_description.html", "w", encoding="utf-8") as f:
+        f.write("\n".join(head) + "\n<hr>\n" + body)
+
+
+ARCH = re.compile(r"aarch64|arm64|armv7\w*|armhf|arm|x86[_-]?64|amd64|x64|x86|i386|mips|all|noarch", re.I)
+
+
+def selectors(value):
+    """overrides.asset: regex | [regex, ...] | {regex: etiket}"""
+    if isinstance(value, str):
+        return [(value, None)]
+    if isinstance(value, list):
+        return [(x, None) for x in value]
+    return list(value.items())
+
+
+def auto_labels(names):
+    """Dosya adlarından (arm, arm64 gibi) kısa etiket çıkarır."""
+    labels = []
+    for n in names:
+        stem = re.sub(r"\.ipk$", "", n, flags=re.I)
+        tokens = [t for t in re.split(r"[_\-.]", stem) if ARCH.fullmatch(t)]
+        labels.append(tokens[-1].lower() if tokens else stem)
+    return labels if len(set(labels)) == len(labels) else [re.sub(r"\.ipk$", "", n, flags=re.I) for n in names]
+
+
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
 def official_ids():
@@ -168,7 +204,7 @@ os.makedirs(icon_cache, exist_ok=True)
 os.makedirs(f"{SITE}/icons", exist_ok=True)
 official = official_ids()
  
-packages, seen, notes, used = [], {}, [], set()
+packages, seen, notes, used, jobs = [], {}, [], set(), []
 for e in report:
     if e.get("status") not in ("ok", "multiple"):
         continue
@@ -180,18 +216,31 @@ for e in report:
         why = "resmi katalogda zaten var"
     elif e.get("prerelease") and key not in allow_pre:
         why = "sadece pre-release (allow_prerelease ile açılabilir)"
-    assets = e["ipks"]
-    if not why and len(assets) > 1:
-        if key not in pick:
-            why = "birden fazla .ipk, overrides.asset gerekli: " + ", ".join(a["name"] for a in assets)
-        else:
-            assets = [a for a in assets if re.search(pick[key], a["name"])]
-            if not assets:
+    assets, picks = e["ipks"], []
+    if not why:
+        if key in pick:
+            for pat, lab in selectors(pick[key]):
+                hit = next((x for x in assets if re.search(pat, x["name"]) and all(x is not q[0] for q in picks)), None)
+                if hit:
+                    picks.append((hit, lab))
+            if not picks:
                 why = "overrides.asset deseni hiçbir dosyayla eşleşmedi"
+        elif len(assets) <= 2:
+            picks = [(x, None) for x in assets]
+        else:
+            why = "2'den fazla .ipk, overrides.asset (liste) gerekli: " + ", ".join(x["name"] for x in assets)
     if why:
         notes.append(f"- {e['name']} (`{repo}`): atlandı — {why}")
         continue
-    a = assets[0]
+    if len(picks) > 1:  # alternatif paketler: etiketle
+        auto = auto_labels([x["name"] for x, _ in picks])
+        picks = [(x, lab or auto[i]) for i, (x, lab) in enumerate(picks)]
+    else:
+        picks = [(picks[0][0], None)]
+    jobs.extend((e, x, lab) for x, lab in picks)
+
+for e, a, label in jobs:
+    repo, key = e["repo"], e["repo"].lower()
     try:
         cached = state.get(str(a["id"]))
         if not cached or (cached.get("icon") and not os.path.exists(f"{icon_cache}/{cached['icon']}")):
@@ -212,10 +261,10 @@ for e in report:
     if app_id in official:
         notes.append(f"- {e['name']} (`{repo}`): atlandı — id `{app_id}` resmi katalogda var")
         continue
-    if app_id in seen:
-        notes.append(f"- {e['name']} (`{repo}`): atlandı — id `{app_id}` zaten **{seen[app_id]}** tarafından kullanılıyor")
+    if app_id in seen and seen[app_id] != repo:
+        notes.append(f"- {e['name']} (`{repo}`): atlandı — id `{app_id}` zaten `{seen[app_id]}` tarafından kullanılıyor")
         continue
-    seen[app_id] = e["name"]
+    seen[app_id] = repo
     icon_uri = f"{BASE}/icons/{cached['icon']}" if cached.get("icon") else f"https://github.com/{repo.split('/')[0]}.png"
     if cached.get("icon"):
         used.add(cached["icon"])
@@ -228,13 +277,17 @@ for e in report:
         manifest["rootRequired"] = root[key]
     category = cat_override.get(key) or CATEGORIES.get(e.get("category"), ("utility",))[0]
     desc = e.get("desc") or e["name"]
-    write_description(app_id, repo, category, desc)
-    packages.append({
+    slug = app_id + (f"-{slugify(label)}" if label else "")
+    write_description(slug, repo, category, desc, a["name"], label, root.get(key))
+    pkg = {
         "category": category,
-        "fullDescriptionUrl": f"{BASE}/apps/{app_id}/full_description.html",
-        "id": app_id, "title": cached["title"], "iconUri": icon_uri,
+        "fullDescriptionUrl": f"{BASE}/apps/{slug}/full_description.html",
+        "id": app_id, "title": cached["title"] + (f" ({label})" if label else ""), "iconUri": icon_uri,
         "shortDescription": desc[:200], "manifest": manifest,
-    })
+    }
+    if label:
+        pkg["variant"] = label
+    packages.append(pkg)
  
 for icon in used:
     shutil.copy(f"{icon_cache}/{icon}", f"{SITE}/icons/{icon}")
