@@ -161,12 +161,16 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .t-noroot{background:rgba(70,210,120,.16);color:#6fe29a}
 .t-opt{background:rgba(255,200,60,.16);color:#ffd36b}
 .t-os{background:rgba(160,170,200,.16);color:var(--dim)}
+.t-new{background:rgba(255,95,143,.18);color:#ff8fb1}
+.t-upd{background:rgba(79,134,255,.18);color:#8fb2ff}
 .t-off{margin-left:8px;background:var(--off-soft);color:var(--off);flex:none}
 :root[data-theme="light"] .t-ver{color:#3b4fc4}:root[data-theme="light"] .t-size{color:#7a3fc0}:root[data-theme="light"] .t-var{color:#0f7f72}
 :root[data-theme="light"] .t-root{color:#c2410c}:root[data-theme="light"] .t-noroot{color:#15803d}:root[data-theme="light"] .t-opt{color:#8a5b00}
+:root[data-theme="light"] .t-new{color:#c0265b}:root[data-theme="light"] .t-upd{color:#2b55c7}
 @media (prefers-color-scheme:light){
   :root:not([data-theme="dark"]) .t-ver{color:#3b4fc4}:root:not([data-theme="dark"]) .t-size{color:#7a3fc0}:root:not([data-theme="dark"]) .t-var{color:#0f7f72}
   :root:not([data-theme="dark"]) .t-root{color:#c2410c}:root:not([data-theme="dark"]) .t-noroot{color:#15803d}:root:not([data-theme="dark"]) .t-opt{color:#8a5b00}
+  :root:not([data-theme="dark"]) .t-new{color:#c0265b}:root:not([data-theme="dark"]) .t-upd{color:#2b55c7}
 }
 
 .empty{padding:40px 16px;border:1px dashed var(--line);border-radius:16px;color:var(--dim);text-align:center}
@@ -322,7 +326,8 @@ var ICONS = {
   launcher: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   utility: '<path d="M14.7 6.3a4.5 4.5 0 0 0 5.2 5.9l-8.4 8.4a2.1 2.1 0 0 1-3-3l8.4-8.4a4.5 4.5 0 0 1-2.2-2.9z"/>',
   system: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>',
-  internet: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+  internet: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  fresh: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5v4M17 17.5h4"/>'
 };
 // Category order, display names, colour (r,g,b) and a one-line description.
 var CATS = [
@@ -340,6 +345,7 @@ var CATS = [
 var CAT = {}; CATS.forEach(function (c) { CAT[c[0]] = { name: c[1], rgb: c[2], desc: c[3] }; });
 var ALL = { name: "All apps", rgb: "255,198,92", desc: "Everything in one list" };
 var SHELF_SIZE = 6;
+var FRESH_DAYS = 14; // how long an app stays on the "New and updated" shelf
 var TINY = "https://tinyurl.com/awesomewebos";
 
 function $(id) { return document.getElementById(id); }
@@ -405,6 +411,7 @@ function rootTag(m) {
 }
 function tags(a, full) {
   var m = a.manifest || {}, out = [];
+  if (a.fresh) out.push(el("span", { className: "tag " + (a.fresh === "new" ? "t-new" : "t-upd"), textContent: a.fresh === "new" ? "New" : "Updated" }));
   if (m.version) out.push(el("span", { className: "tag t-ver", textContent: "v" + m.version }));
   if (a.variant) out.push(el("span", { className: "tag t-var", textContent: a.variant }));
   if (m.ipkSize) out.push(el("span", { className: "tag t-size", textContent: mb(m.ipkSize) }));
@@ -509,14 +516,20 @@ function renderResults() {
     list.forEach(function (a) { (groups[a.category] = groups[a.category] || []).push(a); });
     var order = CATS.map(function (c) { return c[0]; }).filter(function (s) { return groups[s]; })
       .concat(Object.keys(groups).filter(function (s) { return !CAT[s]; }));
-    setKids(box, order.map(function (slug) {
+    // Recently added or updated apps come first, newest on top.
+    var fresh = list.filter(function (a) { return a.fresh; }).sort(function (a, b) { return a.freshDate < b.freshDate ? 1 : a.freshDate > b.freshDate ? -1 : 0; });
+    var freshShelf = fresh.length ? el("section", { className: "shelf", style: "--c:255,95,143" },
+      el("div", { className: "shelf-h" }, el("span", { className: "ic" }, icon("fresh")), el("h3", { textContent: "New and updated" }),
+        el("span", { textContent: "last " + FRESH_DAYS + " days" })),
+      el("div", { className: "grid" }, fresh.slice(0, SHELF_SIZE).map(card))) : null;
+    setKids(box, [freshShelf].concat(order.map(function (slug) {
       var c = catInfo(slug), items = groups[slug];
       return el("section", { className: "shelf", style: "--c:" + c.rgb },
         el("div", { className: "shelf-h" }, el("span", { className: "ic" }, icon(slug)), el("h3", { textContent: c.name }),
           el("span", { textContent: items.length + (items.length === 1 ? " app" : " apps") }),
           items.length > SHELF_SIZE ? el("button", { textContent: "See all " + items.length, onclick: function () { state.cat = slug; update(true); } }) : null),
         el("div", { className: "grid" }, items.slice(0, SHELF_SIZE).map(card)));
-    }));
+    })));
     return;
   }
   var grid = el("div", { className: "grid" });
@@ -613,9 +626,18 @@ setKids($("results"), [el("div", { className: "grid" })]);
 setKids($("results").firstChild, Array.apply(null, Array(9)).map(function () { return el("div", { className: "skel" }); }));
 Promise.all([
   fetch("apps.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }),
-  state.official ? loadOfficial() : Promise.resolve()
+  state.official ? loadOfficial() : Promise.resolve(),
+  // When each app was added or last updated. Optional: without it the page just has no "New" shelf.
+  fetch("history.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
 ]).then(function (res) {
-  awesome = res[0].packages.map(function (p) { p.source = "awesome"; return p; });
+  var hist = res[2] || {}, since = new Date(Date.now() - FRESH_DAYS * 864e5).toISOString().slice(0, 10);
+  awesome = res[0].packages.map(function (p) {
+    p.source = "awesome";
+    var h = hist[slugOf(p)];
+    if (h && h.added && h.added >= since) { p.fresh = "new"; p.freshDate = h.added; }
+    else if (h && h.updated && h.updated >= since) { p.fresh = "updated"; p.freshDate = h.updated; }
+    return p;
+  });
   renderFacts(); update();
   var want = decodeURIComponent(location.hash.slice(1));
   if (want) {

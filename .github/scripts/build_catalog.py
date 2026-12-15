@@ -9,6 +9,7 @@ import tarfile
 import tempfile
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 
 from tv_description import simplify
  
@@ -237,7 +238,7 @@ os.makedirs(f"{SITE}/icons", exist_ok=True)
 official_list = official_packages()
 official = {p["id"] for p in official_list or []}
  
-packages, seen, notes, used, jobs, multi = [], {}, [], set(), [], []
+packages, seen, notes, used, jobs, multi, built = [], {}, [], set(), [], [], []
 for e in report:
     if e.get("status") not in ("ok", "multiple"):
         continue
@@ -324,7 +325,52 @@ for e, a, label in jobs:
     if label:
         pkg["variant"] = label
     packages.append(pkg)
+    built.append((slug, cached["version"]))
  
+# "New and updated" shelf on the website: remember when each package first appeared and when
+# its version last changed. The previous history comes from the live site, or from the Actions
+# cache if the site can't be reached. Homebrew Channel never reads history.json.
+def fetch_json(url):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "awesome-webos-catalog"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except Exception:
+        return None
+
+
+def slug_from_url(url):
+    part = (url or "").split("/apps/", 1)
+    return part[1].split("/", 1)[0] if len(part) == 2 else None
+
+
+today = datetime.now(timezone.utc).date().isoformat()
+history = fetch_json(f"{BASE}/history.json") or load(f"{CACHE}/history.json", None)
+first_run = history is None
+if first_run:
+    # No history yet: what is already published counts as known, so the shelf only shows apps
+    # that are new in this build. If even that can't be read, nothing is marked new this time.
+    published = fetch_json(f"{BASE}/apps.json")
+    history = {}
+    for p in (published or {}).get("packages", []):
+        slug_p = slug_from_url(p.get("fullDescriptionUrl"))
+        if slug_p:
+            history[slug_p] = {"added": None, "updated": None, "version": p.get("manifest", {}).get("version")}
+    if published is None:
+        history = {slug_b: {"added": None, "updated": None, "version": ver} for slug_b, ver in built}
+fresh_new, fresh_upd = [], []
+for slug_b, ver in built:
+    h = history.get(slug_b)
+    if h is None:
+        history[slug_b] = {"added": today, "updated": today, "version": ver}
+        fresh_new.append(slug_b)
+    elif h.get("version") != ver:
+        history[slug_b] = dict(h, version=ver, updated=today)
+        fresh_upd.append(slug_b)
+for path in (f"{SITE}/history.json", f"{CACHE}/history.json"):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(history, f, indent=1, sort_keys=True)
+
 for icon in used:
     shutil.copy(f"{icon_cache}/{icon}", f"{SITE}/icons/{icon}")
 live = {str(a["id"]) for e in report for a in e.get("ipks", [])}
@@ -355,7 +401,9 @@ with open(f"{SITE}/sw.js", encoding="utf-8") as f:
 with open(f"{SITE}/sw.js", "w", encoding="utf-8") as f:
     f.write(sw)
 
-summary = ([f"# Katalog: {len(packages)} uygulama", "", f"## Birden fazla .ipk olanlar ({len(multi)})", "",
+summary = ([f"# Katalog: {len(packages)} uygulama", "",
+            f"Bu derlemede yeni: {len(fresh_new)}, güncellenen: {len(fresh_upd)}"
+            + (" (ilk geçmiş kaydı oluşturuldu)" if first_run else ""), "", f"## Birden fazla .ipk olanlar ({len(multi)})", "",
             "Kalın yazılanlar katalogda. Diğerlerini eklemek için `catalog-overrides.json` → `asset` listesine ekle.", ""]
            + multi + ["", f"## Atlananlar ({len(notes)})", ""] + notes)
 with open("catalog-report.md", "w", encoding="utf-8") as f:
