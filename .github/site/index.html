@@ -197,6 +197,8 @@ iframe{flex:1;width:100%;border:0;background:var(--surface)}
 .toast{position:fixed;left:50%;bottom:24px;z-index:9;padding:10px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;opacity:0;transform:translate(-50%,16px);transition:.2s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+.star .n{margin-left:8px;padding-left:8px;border-left:1px solid var(--line);font-variant-numeric:tabular-nums}
+
 @media (max-width:960px){
   .intro{grid-template-columns:minmax(0,1fr);padding-top:24px}
 }
@@ -206,6 +208,8 @@ iframe{flex:1;width:100%;border:0;background:var(--surface)}
   .bar .search kbd{display:none}
   .brand b{display:none}
   .switch .lbl-long{display:none}
+  .star .lbl{display:none}
+  .star svg{margin-right:0}
   .intro h1{font-size:2rem}
   .seg{flex-wrap:wrap}
   .setup{padding:18px}
@@ -238,6 +242,7 @@ iframe{flex:1;width:100%;border:0;background:var(--surface)}
     <span class="lbl-long">Official Homebrew apps</span><span class="lbl-short">Official</span>
   </label>
   <button class="iconbtn" id="theme" aria-label="Switch colour theme"></button>
+  <a class="btn star" id="star" href="https://github.com/tolgakurtuluss/awesome-webos" target="_blank" rel="noopener" title="Star Awesome webOS on GitHub"><svg class="i" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="lbl">Star on GitHub</span><span class="n" id="star-n" hidden></span></a>
   <button class="btn" id="install" hidden>Install app</button>
 </header>
 
@@ -624,6 +629,18 @@ Promise.all([
 }).catch(function () {
   setKids($("results"), [el("div", { className: "empty", textContent: "The app list could not be loaded. Check your connection and reload the page." })]);
 });
+
+/* GitHub star count on the Star button. Cached for six hours so the page stays light on
+   GitHub's API limits; offline or on error the button still works without a number. */
+(function () {
+  var n = $("star-n"), saved = (store("stars") || "").split("|");
+  function show(c) { n.textContent = c >= 1000 ? (c / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(c); n.hidden = false; }
+  if (saved[0]) show(+saved[0]);
+  if (Date.now() - (+saved[1] || 0) < 6 * 3600e3 || !window.fetch) return;
+  fetch("https://api.github.com/repos/tolgakurtuluss/awesome-webos").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (d && typeof d.stargazers_count === "number") { store("stars", d.stargazers_count + "|" + Date.now()); show(d.stargazers_count); }
+  }).catch(function () {});
+})();
 
 /* PWA: offline support and install */
 if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
