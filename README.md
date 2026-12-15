@@ -43,7 +43,7 @@ To use the official Developer Mode, you need a free LG Developer account and the
 
 ## App catalog
 
-Many apps in this list are also available as a ready-to-use **Homebrew Channel repository**, rebuilt every week from each project's latest GitHub release. You can [browse it on the web](https://tolgakurtuluss.github.io/awesome-webos/), with categories, filters and the official webosbrew apps as an option.
+Many apps in this list are also available as a ready-to-use **Homebrew Channel repository**, rebuilt every week from each project's latest GitHub release. You can also browse it on the catalog website linked at the top of this page, with categories, filters and the official webosbrew apps as an option.
 
 To install from your TV, add this address as a custom repository in Homebrew Channel on a rooted TV, or as an additional catalog in Glasshouse (0.101.0 or later):
 
