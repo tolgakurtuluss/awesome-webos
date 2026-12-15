@@ -67,6 +67,16 @@ After your pull request is merged, your app appears in the next weekly build. Ma
 
 To check, open `apps.json` and search for your app id.
 
+### 4. Add the badge to your README (optional)
+
+Once your app is in the catalog, you can show this badge in your README. It tells your users that they can install the app from the catalog, and it helps them find other webOS apps.
+
+[![Available on Awesome webOS](https://img.shields.io/badge/Available_on-Awesome_webOS-fc60a8?style=flat-square&logo=awesomelists&logoColor=white)](https://tolgakurtuluss.github.io/awesome-webos/)
+
+```markdown
+[![Available on Awesome webOS](https://img.shields.io/badge/Available_on-Awesome_webOS-fc60a8?style=flat-square&logo=awesomelists&logoColor=white)](https://tolgakurtuluss.github.io/awesome-webos/)
+```
+
 ## Optional: catalog overrides
 
 Some cases need a small change in [`.github/catalog-overrides.json`](.github/catalog-overrides.json). Include it in your pull request, or ask in the pull request comments.
