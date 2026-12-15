@@ -1,4 +1,4 @@
-# Awesome webOS [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+<h1>Awesome webOS <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a></h1>
 
 <a href="https://tolgakurtuluss.github.io/awesome-webos/"><img src="media/logo.svg" align="right" width="120" alt="Open the Awesome webOS app catalog"></a>
 
@@ -204,7 +204,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [rivera-interface-beta](https://github.com/mexicanninja250/rivera-interface-beta) - An Apple TV-inspired Home launcher for rooted LG webOS 10 TVs, built on Glasshouse. Scenic backgrounds, app previews, weather, and a smoother entrance. ![Stars](https://img.shields.io/github/stars/mexicanninja250/rivera-interface-beta?style=flat-square)
 - [openhome-webos](https://github.com/devic021/openhome-webos) - A replacement home screen for rooted LG webOS TVs that also puts 100+ of the TV's own settings - the ones LG buries, and a few it never draws at all - into one place you can reach with the remote. ![Stars](https://img.shields.io/github/stars/devic021/openhome-webos?style=flat-square)
 - [Islamic TV OS](https://github.com/Islamicdevcoder/islamic-tv-os) - Local Islamic home launcher and prayer-time dashboard for LG webOS TVs with a 604-page Mushaf, universal Adhan, customizable TV/radio/scholar streams, and an Android remote app; works with root/Glasshouse or as a no-root standalone web mode. ![Stars](https://img.shields.io/github/stars/Islamicdevcoder/islamic-tv-os?style=flat-square)
-- [Ember](https://github.com/anned20/ember) - Ember A fullscreen home screen for rooted LG webOS TVs. Pick an app, switch inputs, and enjoy ambient background music — without the stock launcher clutter. ![Stars](https://img.shields.io/github/stars/anned20/ember?style=flat-square)
+- [Ember](https://github.com/anned20/ember) - Fullscreen home screen for rooted LG webOS TVs. Pick an app, switch inputs, and enjoy ambient background music — without the stock launcher clutter. ![Stars](https://img.shields.io/github/stars/anned20/ember?style=flat-square)
 
 ### Browsers
 
