@@ -100,6 +100,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [DecoTV](https://github.com/CheerChen/decotv-webos) - Media app available through the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/CheerChen/decotv-webos?style=flat-square)
 - [StashWebOS](https://github.com/pustal/StashWebOS) - An unofficial Stash client for LG webOS TVs, made for the remote and careful with the TV's small storage. ![Stars](https://img.shields.io/github/stars/pustal/StashWebOS?style=flat-square)
 - [Gallery3D](https://github.com/mariotaku/Gallery3D) - The classic Android Froyo 3D photo gallery, for photos on a USB drive. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/Gallery3D?style=flat-square)
+- [Teledrome](https://github.com/TheoGal/teledrome) - Navidrome music client made for the TV's D-pad and Magic Remote, with synced lyrics, internet radio, saved filtered collections and support for several servers. Needs Navidrome 0.65.0 or newer and installs in Developer Mode without root. ![Stars](https://img.shields.io/github/stars/TheoGal/teledrome?style=flat-square)
 
 ### Games and game streaming
 
@@ -171,6 +172,8 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [SynergyWebOS](https://github.com/ryanspice/SynergyWebOS) - Native Synergy keyboard and mouse client for rooted LG webOS TVs, with separately provisioned input services. Its 0.4.1 candidate adds an optional Windows XInput bridge; physical controller validation is pending. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/ryanspice/SynergyWebOS?style=flat-square)
 - [YEREL-webos](https://github.com/tolgakurtuluss/yerel-webos) - Run a small language model on your LG webOS TV and chat with it from the TV, from your phone, or from other apps on your network. Everything runs locally on TV, no cloud. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/yerel-webos?style=flat-square)
 - [solar-dash-tv](https://github.com/lockyt/solar-dash-tv) - FoxESS solar + battery dashboard and controls for LG webOS TVs, with Amber Electric prices and price notifications over any app. ![Stars](https://img.shields.io/github/stars/lockyt/solar-dash-tv?style=flat-square)
+- [USB DAC Audio](https://github.com/Quadry92/webos-usb-dac-audio) - Shell script that sends the TV's internal audio as uncompressed PCM to a USB DAC or other USB audio device, starting and stopping by itself when it is plugged in or out. Requires root and the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/Quadry92/webos-usb-dac-audio?style=flat-square)
+- [Homecraft](https://github.com/mbenitez343/homecraft) - Homebrew app catalog for rooted TVs that runs on top of the Homebrew Channel, with categories, pinned apps, update-all and optional automatic updates, and adding repositories by QR code. The source code is not public. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mbenitez343/homecraft?style=flat-square)
 
 
 ### Privacy and debloating
@@ -211,6 +214,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [WebOS-Chromium Browser](https://github.com/sarahahzub/WebOS-Chromium) - Native Chromium Browser Port for LG webOS TVs, with GPU rendering and hardware video decoding. Tuned for TV memory and fast launch. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/sarahahzub/WebOS-Chromium?style=flat-square)
 - [Wren Browser](https://github.com/sostk/webos-wpe-browser) - A native web browser for LG TVs: WPE WebKit 2.50 with a JavaScript JIT, GPU drawing, hardware video through LG's own media pipeline and Widevine DRM on the TV's built-in CDM. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/sostk/webos-wpe-browser?style=flat-square)
 - [Robin Browser](https://github.com/mihai2mn/robin-webos) - Robin: a web browser for rooted LG webOS TVs, driven with the remote. Based on Wren by sostk. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mihai2mn/robin-webos?style=flat-square)
+- [Firefox for webOS TV](https://github.com/gprot42/webos-firefox) - Unofficial native build of Firefox ESR for LG webOS TVs, with GPU rendering and software video decoding through the TV's own FFmpeg. So far used on rooted TVs; Developer Mode has not been tried yet. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/gprot42/webos-firefox?style=flat-square)
 
 ### Rooting and recovery
 
