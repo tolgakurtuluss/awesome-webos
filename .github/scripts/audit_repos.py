@@ -94,4 +94,8 @@ text = "\n".join(md)
 open("audit-report.md", "w", encoding="utf-8").write(text)
 if os.environ.get("GITHUB_STEP_SUMMARY"):
     open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(text)
+# Archived, missing and moved repos need a fix in the README; the workflow opens an issue for them.
+if os.environ.get("GITHUB_OUTPUT"):
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+        f.write(f"actionable={len(archived) + len(missing) + len(renamed)}\n")
 print(text[:1500])
