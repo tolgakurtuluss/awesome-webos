@@ -26,7 +26,8 @@
     "rudra-avatar/Hearth": "optional",
     "braunglasrakete/lg-webos-arcrestore": true,
     "tolgakurtuluss/yerel-webos": true,
-    "braunglasrakete/lumen-webos": true
+    "braunglasrakete/lumen-webos": true,
+    "braunglasrakete/Leaf-LG-webos-epub-reader": true
   },
   "allow_prerelease": []
 }
