@@ -73,4 +73,10 @@ Where evidence is available, mention the specific TV model, webOS version, firmw
 - Do not add tracking parameters to URLs.
 - Prefer a short description that explains why the resource is useful.
 
+## Opening an issue
+
+Use one of the [issue forms](https://github.com/tolgakurtuluss/awesome-webos/issues/new/choose): suggest an app, report a problem with a listed app, report a catalog problem, or share an idea for the list or the site. If an app looks harmful or hijacked, please report it privately as described in [SECURITY.md](SECURITY.md).
+
+Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 Thank you for contributing!

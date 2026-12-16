@@ -1,0 +1,42 @@
+name: Problem with a listed app
+description: A link is broken, a project moved or was archived, or the description, category, root or Native information is wrong.
+title: "[Listed app]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for problems with an entry in the list. For a bug inside the app itself, please open an issue in that project's own repository.
+
+        If the app looks harmful or hijacked, do not use this form. [Report it privately](https://github.com/tolgakurtuluss/awesome-webos/security/advisories/new) instead.
+  - type: input
+    id: app
+    attributes:
+      label: App name in the list
+      placeholder: Moonlight TV
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      multiple: true
+      options:
+        - The link is broken
+        - The project moved or was renamed
+        - The project is archived or no longer maintained
+        - The description is wrong or out of date
+        - It is in the wrong category
+        - The root requirement is wrong
+        - The Native badge is wrong or missing
+        - It is listed twice
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and suggested fix
+      description: What should the entry say instead? Link to the source that shows it, such as the project's README or release notes.
+    validations:
+      required: true

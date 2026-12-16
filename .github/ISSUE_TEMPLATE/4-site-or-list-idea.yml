@@ -1,0 +1,33 @@
+name: Idea or bug for the list or the catalog site
+description: Suggest an improvement to the README, the catalog website or the automation, or report a bug in them.
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - README and list structure
+        - Catalog website
+        - Catalog build and automation
+        - Contributing guide or safety notes
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Idea or improvement
+        - Bug
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Description
+      description: What would you like to change, or what went wrong? For a website bug, include your browser or device and a screenshot.
+    validations:
+      required: true
