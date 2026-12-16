@@ -1,0 +1,67 @@
+name: Problem with the app catalog
+description: An app from the Homebrew Channel catalog won't install or run, is missing, or shows the wrong information.
+title: "[Catalog]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The catalog is built every week from each project's latest GitHub release. Many install problems come from the app itself, so please check the project's own issues first.
+
+        If an app looks harmful or hijacked, do not use this form. [Report it privately](https://github.com/tolgakurtuluss/awesome-webos/security/advisories/new) instead.
+  - type: input
+    id: app
+    attributes:
+      label: App name
+      placeholder: Moonlight TV
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What happens?
+      options:
+        - It won't install
+        - It installs but won't open or crashes
+        - It is in the README but missing from the catalog
+        - The version is older than the project's latest release
+        - The category, description, icon or root information is wrong
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Where did you install it from?
+      options:
+        - Homebrew Channel
+        - Glasshouse
+        - The catalog website
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: tv
+    attributes:
+      label: TV model and webOS version
+      description: You can find these in Settings > General > About This TV.
+      placeholder: OLED55C1, webOS 6.0, firmware 03.40.95
+    validations:
+      required: true
+  - type: dropdown
+    id: rooted
+    attributes:
+      label: Is the TV rooted?
+      options:
+        - "Yes"
+        - "No, Developer Mode"
+        - "I don't know"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you do and what did you see?
+      description: Steps, the error message, and a screenshot if you have one.
+    validations:
+      required: true

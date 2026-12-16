@@ -1,0 +1,109 @@
+name: Suggest an app or resource
+description: Propose a webOS TV app, tool, guide or other resource for the list.
+title: "[Suggestion]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion! This list is a curation, not a collection, so please read the [contributing guide](https://github.com/tolgakurtuluss/awesome-webos/blob/main/CONTRIBUTING.md) first. You can also open a pull request yourself.
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+      placeholder: Moonlight TV
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      description: The project's own repository or documentation, not a mirror or a download link.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Media and streaming
+        - Games and game streaming
+        - Ambilight and lighting
+        - Screensavers
+        - TV utilities
+        - Privacy and debloating
+        - Launchers and home screens
+        - Browsers
+        - Rooting and recovery
+        - Remote control
+        - Community and guides
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it do?
+      description: One or two plain sentences. This may become the description in the list.
+    validations:
+      required: true
+  - type: dropdown
+    id: root
+    attributes:
+      label: Does it need root?
+      options:
+        - "No, Developer Mode is enough"
+        - "Yes, it needs a rooted TV with the Homebrew Channel"
+        - "Optional, root adds extra features"
+        - "Not a TV app (phone, PC or web tool)"
+        - "I don't know"
+    validations:
+      required: true
+  - type: dropdown
+    id: app-type
+    attributes:
+      label: Is the TV app native?
+      description: Native means compiled code (C, C++, Rust, QML, SDL) rather than a web app or WebView.
+      options:
+        - "Web app"
+        - "Native"
+        - "Not a TV app"
+        - "I don't know"
+    validations:
+      required: true
+  - type: dropdown
+    id: release
+    attributes:
+      label: Does it have a GitHub release with an .ipk file?
+      description: Apps with an .ipk in their latest release are added to the Homebrew Channel catalog automatically.
+      options:
+        - "Yes"
+        - "No"
+        - "I don't know"
+  - type: textarea
+    id: tested
+    attributes:
+      label: Where was it tested?
+      description: TV model, webOS version and install method, if you know them.
+      placeholder: LG C1, webOS 6, installed through the Homebrew Channel
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Your relation to the project
+      options:
+        - "I made it"
+        - "I contribute to it"
+        - "I use it"
+        - "I found it"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the README and open issues, and this is not already listed or suggested.
+          required: true
+        - label: The project is relevant to LG webOS TVs and is not archived or abandoned.
+          required: true

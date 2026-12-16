@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a malicious or hijacked app privately
+    url: https://github.com/tolgakurtuluss/awesome-webos/security/advisories/new
+    about: If an app in the list or the catalog looks harmful, report it here instead of in a public issue.
+  - name: Browse the app catalog
+    url: https://tolgakurtuluss.github.io/awesome-webos/
+    about: Search the apps, see their root requirements and install them from your TV.
+  - name: Contributing guide
+    url: https://github.com/tolgakurtuluss/awesome-webos/blob/main/CONTRIBUTING.md
+    about: You can also add an app yourself with a pull request. The guide shows the entry format.
