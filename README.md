@@ -138,6 +138,9 @@ To use the official Developer Mode, you need a free LG Developer account and the
 - [aurora-tv](https://github.com/GuiDev1994/aurora-tv) - Unofficial fork of Moonlight TV for LG webOS (C1–C5 and compatible sets), focused on high-quality streaming on OLED TVs with a remote- and gamepad-friendly UI.
 ![Stars](https://img.shields.io/github/stars/GuiDev1994/aurora-tv?style=flat-square)
 
+- [PeerTube for webOS](https://github.com/pustal/Peertube-for-WebOS) - An unofficial PeerTube client for LG webOS TVs, made for the remote and careful with the TV's small storage.
+  ![Stars](https://img.shields.io/github/stars/pustal/Peertube-for-WebOS?style=flat-square)
+
 - [StashWebOS](https://github.com/pustal/StashWebOS) - An unofficial Stash client for LG webOS TVs, made for the remote and careful with the TV's small storage.
 ![Stars](https://img.shields.io/github/stars/pustal/StashWebOS?style=flat-square)
 
