@@ -27,13 +27,59 @@ concurrency:
   cancel-in-progress: false
  
 jobs:
+  # Re-sort the Apps sections by stars first and commit the result straight to main,
+  # so the README stays sorted and the catalog is built from the sorted list.
+  # A push made with GITHUB_TOKEN does not start this workflow again.
+  sort:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sort README by stars
+        id: sort
+        # If the GitHub API fails, the script leaves the README as it is; the catalog still builds.
+        continue-on-error: true
+        run: python .github/scripts/sort_by_stars.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit sorted README
+        id: commit
+        run: |
+          if ! git diff --quiet -- README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: re-sort apps by stars" -- README.md
+            pushed=no
+            for i in 1 2 3; do
+              if git pull --rebase origin main && git push origin HEAD:main; then pushed=yes; break; fi
+              sleep $((i * 5))
+            done
+            # If the push did not go through, build from main as it is instead.
+            if [ "$pushed" = no ]; then
+              git rebase --abort 2>/dev/null || true
+              git fetch origin main && git reset --hard origin/main
+            fi
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: sort
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.sort.outputs.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
