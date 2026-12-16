@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Awesome webOS catalog</title>
+<meta name="description" content="Community app catalog for LG webOS TVs, ready to add to Homebrew Channel.">
+<meta name="theme-color" content="#10122a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="pwa-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+// Apply the saved theme before the page paints, so it never flashes the wrong colours.
+try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#10122a;--surface:#191c3a;--surface-2:#222650;--line:#2e3366;
+  --ink:#f1f2ff;--dim:#abaed8;--faint:#7b7fae;
+  --pri:#ffc65c;--pri-ink:#2a1d00;--pri-soft:rgba(255,198,92,.14);
+  --off:#67c7ff;--off-soft:rgba(103,199,255,.14);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f5f4fb;--surface:#ffffff;--surface-2:#eeedf7;--line:#e1dfef;
+  --ink:#17183a;--dim:#51567f;--faint:#8b8eb0;
+  --pri:#a45f00;--pri-ink:#ffffff;--pri-soft:rgba(234,150,20,.14);
+  --off:#0a6fb0;--off-soft:rgba(10,111,176,.10);
+  --shadow:0 10px 30px rgba(30,30,80,.12);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#f5f4fb;--surface:#ffffff;--surface-2:#eeedf7;--line:#e1dfef;
+    --ink:#17183a;--dim:#51567f;--faint:#8b8eb0;
+    --pri:#a45f00;--pri-ink:#ffffff;--pri-soft:rgba(234,150,20,.14);
+    --off:#0a6fb0;--off-soft:rgba(10,111,176,.10);
+    --shadow:0 10px 30px rgba(30,30,80,.12);
+    color-scheme:light;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;padding:12px clamp(16px,3vw,32px);background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>*+*{margin-left:14px}
+.brand{display:flex;align-items:center;text-decoration:none;flex:none}
+.brand img{width:36px;height:36px;border-radius:10px;margin-right:10px}
+.brand b{font-size:1.05rem;letter-spacing:-.01em}
+.search{position:relative;flex:1;max-width:520px}
+.search svg{position:absolute;left:14px;top:50%;margin-top:-10px;color:var(--faint);pointer-events:none}
+.search input{width:100%;padding:10px 14px 10px 42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);outline:none}
+.search input:focus{border-color:var(--pri)}
+.search kbd{position:absolute;right:10px;top:50%;margin-top:-11px;padding:1px 7px;border:1px solid var(--line);border-radius:6px;color:var(--faint);font:12px/20px system-ui}
+.bar .spacer{flex:1}
+.switch{display:flex;align-items:center;cursor:pointer;user-select:none;white-space:nowrap;color:var(--dim);font-size:.9rem}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{position:relative;width:40px;height:24px;margin-right:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);transition:background .2s}
+.switch .track:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--faint);transition:transform .2s,background .2s}
+.switch input:checked+.track{background:var(--off-soft);border-color:var(--off)}
+.switch input:checked+.track:after{transform:translateX(16px);background:var(--off)}
+.switch input:focus-visible+.track{outline:3px solid var(--pri);outline-offset:2px}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.iconbtn:hover{border-color:var(--faint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--faint)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn svg{margin-right:8px}
+
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,32px) 56px}
+
+/* Intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-gap:28px;align-items:start;padding:36px 0 28px}
+.intro h1{margin:0 0 10px;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+.intro .lead{margin:0 0 18px;max-width:52ch;color:var(--dim);font-size:1.02rem}
+.facts{display:flex;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}
+.facts li{margin:0 22px 8px 0}
+.facts b{display:block;font-size:1.6rem;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.facts span{color:var(--faint);font-size:.85rem}
+.contrib{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border:1px dashed var(--line);border-radius:14px}
+.contrib p{margin:0 12px 0 0;color:var(--dim);font-size:.9rem}
+.contrib strong{color:var(--ink)}
+
+.setup{padding:22px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.setup h2{margin:0 0 4px;font-size:1.1rem}
+.setup>p{margin:0 0 16px;color:var(--dim);font-size:.9rem}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 14px 40px;counter-increment:s;color:var(--dim)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--pri-soft);color:var(--pri);font-weight:700;font-size:.85rem;text-align:center;line-height:26px}
+.steps li strong{color:var(--ink)}
+.addr{display:flex;align-items:stretch;margin-top:10px}
+.addr code{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--bg);color:var(--pri);font:700 clamp(.85rem,2vw,1.15rem)/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addr .btn{border-radius:0 12px 12px 0}
+.full{margin:10px 0 0;font-size:.82rem;color:var(--faint)}
+.full button{padding:0;border:0;background:none;color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+
+/* Section heads */
+.head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin:8px 0 14px}
+.head h2{margin:0;font-size:1.35rem;letter-spacing:-.02em}
+.head p{margin:2px 0 0;color:var(--faint);font-size:.9rem}
+
+/* Category cards */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));grid-gap:12px;margin-bottom:34px}
+.cat{position:relative;display:flex;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-align:left;transition:border-color .15s,transform .15s}
+.cat:hover{border-color:rgba(var(--c),.6)}
+.cat[aria-pressed="true"]{border-color:rgb(var(--c));box-shadow:inset 0 0 0 1px rgb(var(--c)),var(--shadow)}
+.cat .ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:12px;border-radius:12px;background:rgba(var(--c),.16);color:rgb(var(--c));flex:none}
+.cat b{display:block;font-size:.98rem}
+.cat small{display:block;color:var(--faint);font-size:.8rem;line-height:1.35}
+.cat .n{position:absolute;top:12px;right:14px;color:var(--dim);font-weight:700;font-variant-numeric:tabular-nums}
+.cat[disabled]{opacity:.45;cursor:default}
+
+/* Toolbar */
+.tools{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 18px;padding:10px;border-radius:14px;background:var(--surface)}
+.tools .grp{display:flex;align-items:center;margin:4px 14px 4px 4px}
+.tools label.t{margin-right:8px;color:var(--faint);font-size:.85rem}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--bg)}
+.seg button{padding:5px 12px;border:0;border-radius:8px;background:none;color:var(--dim);font-size:.88rem;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);font-weight:600}
+.tools select{padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.tools .clear{margin-left:auto}
+
+/* Shelves and grid */
+.shelf{margin-bottom:30px}
+.shelf-h{display:flex;align-items:center;margin-bottom:12px}
+.shelf-h .ic{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin-right:10px;border-radius:10px;background:rgba(var(--c),.16);color:rgb(var(--c))}
+.shelf-h h3{margin:0;font-size:1.1rem}
+.shelf-h span{margin-left:10px;color:var(--faint);font-size:.9rem}
+.shelf-h button{margin-left:auto;padding:6px 12px;border:0;border-radius:10px;background:none;color:rgb(var(--c));font-weight:600}
+.shelf-h button:hover{background:rgba(var(--c),.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-gap:12px}
+
+.app{position:relative;display:flex;align-items:flex-start;width:100%;padding:14px 14px 14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-align:left;overflow:hidden;transition:border-color .15s,background .15s}
+.app:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:rgb(var(--c))}
+.app:hover{border-color:var(--faint)}
+.app:focus-visible{outline:none;border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
+.app img{width:56px;height:56px;margin-right:14px;border-radius:14px;object-fit:contain;background:var(--surface-2);flex:none}
+.app .body{flex:1;min-width:0}
+.app .t{display:flex;align-items:center}
+.app b{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app .d{margin:2px 0 8px;color:var(--dim);font-size:.84rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+
+.tags{display:flex;flex-wrap:wrap}
+.tag{margin:0 6px 6px 0;padding:2px 8px;border-radius:7px;font-size:.72rem;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t-ver{background:rgba(120,140,255,.16);color:#9fb0ff}
+.t-size{background:rgba(190,130,255,.16);color:#cfa8ff}
+.t-var{background:rgba(40,200,180,.16);color:#5ee0cf}
+.t-root{background:rgba(255,120,90,.16);color:#ff9a80}
+.t-noroot{background:rgba(70,210,120,.16);color:#6fe29a}
+.t-opt{background:rgba(255,200,60,.16);color:#ffd36b}
+.t-os{background:rgba(160,170,200,.16);color:var(--dim)}
+.t-new{background:rgba(255,95,143,.18);color:#ff8fb1}
+.t-upd{background:rgba(79,134,255,.18);color:#8fb2ff}
+.t-off{margin-left:8px;background:var(--off-soft);color:var(--off);flex:none}
+:root[data-theme="light"] .t-ver{color:#3b4fc4}:root[data-theme="light"] .t-size{color:#7a3fc0}:root[data-theme="light"] .t-var{color:#0f7f72}
+:root[data-theme="light"] .t-root{color:#c2410c}:root[data-theme="light"] .t-noroot{color:#15803d}:root[data-theme="light"] .t-opt{color:#8a5b00}
+:root[data-theme="light"] .t-new{color:#c0265b}:root[data-theme="light"] .t-upd{color:#2b55c7}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .t-ver{color:#3b4fc4}:root:not([data-theme="dark"]) .t-size{color:#7a3fc0}:root:not([data-theme="dark"]) .t-var{color:#0f7f72}
+  :root:not([data-theme="dark"]) .t-root{color:#c2410c}:root:not([data-theme="dark"]) .t-noroot{color:#15803d}:root:not([data-theme="dark"]) .t-opt{color:#8a5b00}
+  :root:not([data-theme="dark"]) .t-new{color:#c0265b}:root:not([data-theme="dark"]) .t-upd{color:#2b55c7}
+}
+
+.empty{padding:40px 16px;border:1px dashed var(--line);border-radius:16px;color:var(--dim);text-align:center}
+.empty button{margin-top:12px}
+.skel{height:112px;border-radius:16px;background:var(--surface);animation:pulse 1.3s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:.88rem}
+footer nav a{margin-left:18px}
+footer nav a:first-child{margin-left:0}
+
+/* Detail drawer */
+dialog{margin:0 0 0 auto;width:min(600px,100vw);height:100%;max-height:none;max-width:none;padding:0;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(6,7,20,.6)}
+dialog[open]{display:flex;flex-direction:column;animation:slide .22s ease-out}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.dh{display:flex;align-items:center;padding:22px 22px 16px}
+.dh img{width:76px;height:76px;margin-right:16px;border-radius:18px;object-fit:contain;background:var(--surface-2);flex:none}
+.dh .meta{flex:1;min-width:0}
+.dh .kicker{display:flex;align-items:center;margin-bottom:4px;color:rgb(var(--c));font-size:.85rem;font-weight:600}
+.dh .kicker svg{width:16px;height:16px;margin-right:6px}
+.dh h2{margin:0 0 8px;font-size:1.45rem;line-height:1.15;letter-spacing:-.02em}
+.dh .close{align-self:flex-start}
+.da{display:flex;flex-wrap:wrap;padding:0 22px 16px;border-bottom:1px solid var(--line)}
+.da>*{margin:0 10px 6px 0}
+iframe{flex:1;width:100%;border:0;background:var(--surface)}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:9;padding:10px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;opacity:0;transform:translate(-50%,16px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.star .n{margin-left:8px;padding-left:8px;border-left:1px solid var(--line);font-variant-numeric:tabular-nums}
+
+@media (max-width:960px){
+  .intro{grid-template-columns:minmax(0,1fr);padding-top:24px}
+}
+@media (max-width:760px){
+  .bar{flex-wrap:wrap;padding:10px 16px}
+  .bar .search{order:5;flex-basis:100%;max-width:none;margin:10px 0 0}
+  .bar .search kbd{display:none}
+  .brand b{display:none}
+  .switch .lbl-long{display:none}
+  .star .lbl{display:none}
+  .star svg{margin-right:0}
+  .intro h1{font-size:2rem}
+  .seg{flex-wrap:wrap}
+  .setup{padding:18px}
+  .steps li{padding-left:36px}
+  .cats{display:flex;overflow-x:auto;margin:0 -16px 26px;padding:2px 16px 6px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:none;width:200px;margin-right:10px}
+  .grid{grid-template-columns:1fr}
+  .tools .grp{margin-right:8px}
+  footer nav{margin-top:8px}
+  dialog{width:100vw;border-left:0}
+}
+@media (min-width:761px){.switch .lbl-short{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./"><img src="favicon.svg" alt=""><b>Awesome webOS</b></a>
+  <label class="search">
+    <span class="sr">Search apps</span>
+    <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search apps" autocomplete="off">
+    <kbd>/</kbd>
+  </label>
+  <span class="spacer"></span>
+  <label class="switch" title="Also show apps from the official Homebrew Channel repository">
+    <input type="checkbox" id="official">
+    <span class="track"></span>
+    <span class="lbl-long">Official Homebrew apps</span><span class="lbl-short">Official</span>
+  </label>
+  <button class="iconbtn" id="theme" aria-label="Switch colour theme"></button>
+  <a class="btn star" id="star" href="https://github.com/tolgakurtuluss/awesome-webos" target="_blank" rel="noopener" title="Star Awesome webOS on GitHub"><svg class="i" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="lbl">Star on GitHub</span><span class="n" id="star-n" hidden></span></a>
+  <button class="btn" id="install" hidden>Install app</button>
+</header>
+
+<div class="wrap">
+  <section class="intro">
+    <div>
+      <h1>Apps for your LG&nbsp;webOS&nbsp;TV</h1>
+      <p class="lead">Community apps collected from the Awesome webOS list and rebuilt every week from each project's own GitHub release. Turn on official Homebrew apps to browse both catalogs in one place.</p>
+      <ul class="facts" id="facts"></ul>
+      <div class="contrib">
+        <p><strong>Want your app here?</strong> Publish a release with an .ipk and add it to the list.</p>
+        <a class="btn" href="https://github.com/tolgakurtuluss/awesome-webos/blob/main/CATALOG.md">How to add your app</a>
+      </div>
+    </div>
+    <aside class="setup" aria-labelledby="setup-h">
+      <h2 id="setup-h">Add this catalog to Homebrew Channel</h2>
+      <p>Needs a rooted TV with Homebrew Channel installed.</p>
+      <ol class="steps">
+        <li>Open <strong>Homebrew Channel</strong> and go to <strong>Settings</strong>.</li>
+        <li>Choose <strong>Add repository</strong>.</li>
+        <li>Enter this address. It is short on purpose, so it is easy to type with a remote.
+          <div class="addr"><code>https://tinyurl.com/awesomewebos</code><button class="btn pri" data-copy="https://tinyurl.com/awesomewebos">Copy</button></div>
+          <p class="full">Or use the full address: <button id="copy-full"></button></p>
+        </li>
+      </ol>
+    </aside>
+  </section>
+
+  <section aria-labelledby="cats-h">
+    <div class="head"><div><h2 id="cats-h">Browse by category</h2><p id="cats-sub">Pick a category to see every app in it.</p></div></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section aria-labelledby="view-h">
+    <div class="head"><div><h2 id="view-h">All apps</h2><p id="view-sub"></p></div></div>
+    <div class="tools" role="group" aria-label="Filters">
+      <div class="grp"><label class="t">Root</label><div class="seg" id="f-root"></div></div>
+      <div class="grp" id="src-grp" hidden><label class="t">Source</label><div class="seg" id="f-src"></div></div>
+      <div class="grp"><label class="t" for="f-sort">Sort</label>
+        <select id="f-sort"><option value="name">Name</option><option value="size-asc">Smallest first</option><option value="size-desc">Largest first</option></select></div>
+      <button class="btn clear" id="clear" hidden>Clear filters</button>
+    </div>
+    <div id="results" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <span>Unofficial and not security-audited. Read the safety notes before you install anything.</span>
+    <nav>
+      <a href="https://github.com/tolgakurtuluss/awesome-webos/blob/main/SAFETY.md">Safety notes</a>
+      <a href="https://github.com/tolgakurtuluss/awesome-webos/blob/main/CATALOG.md">Add your app</a>
+      <a href="https://github.com/tolgakurtuluss/awesome-webos">GitHub</a>
+    </nav>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <div class="dh">
+    <img id="d-icon" alt="">
+    <div class="meta"><div class="kicker" id="d-kicker"></div><h2 id="d-title"></h2><div class="tags" id="d-tags"></div></div>
+    <button class="iconbtn close" id="d-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="da" id="d-actions"></div>
+  <iframe id="d-frame" title="App description" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// Written for older TV browsers too: no optional chaining, no replaceChildren.
+var ICONS = {
+  all: '<path d="M4 5h16M4 12h16M4 19h10"/>',
+  multimedia: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+  homemedia: '<path d="M3 11 12 4l9 7v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19z"/><path d="M10 12.5v4.5l4-2.25z"/>',
+  streaming: '<path d="M4.5 12a7.5 7.5 0 0 1 15 0"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="16.5" r="1.5"/>',
+  game: '<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="14" r=".9"/>',
+  amblight: '<rect x="7" y="8" width="10" height="8" rx="1.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/>',
+  screensaver: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  launcher: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  utility: '<path d="M14.7 6.3a4.5 4.5 0 0 0 5.2 5.9l-8.4 8.4a2.1 2.1 0 0 1-3-3l8.4-8.4a4.5 4.5 0 0 1-2.2-2.9z"/>',
+  system: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>',
+  internet: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  fresh: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5v4M17 17.5h4"/>'
+};
+// Category order, display names, colour (r,g,b) and a one-line description.
+var CATS = [
+  ["multimedia","Multimedia","255,95,143","Players, video and music apps"],
+  ["homemedia","Home media","255,150,70","Jellyfin, Plex, Immich and other servers"],
+  ["streaming","Streaming","245,180,0","Live TV, IPTV and online services"],
+  ["game","Games","62,207,110","Games, emulators and game streaming"],
+  ["launcher","Launchers","155,123,255","Home screens and launchers"],
+  ["screensaver","Screensavers","61,184,255","Idle screens and screen savers"],
+  ["amblight","Ambient light","229,196,0","Ambilight and bias lighting"],
+  ["utility","Utilities","34,195,176","Everyday tools and remotes"],
+  ["system","System","138,148,184","Root, privacy and system tweaks"],
+  ["internet","Internet","79,134,255","Browsers and web tools"]
+];
+var CAT = {}; CATS.forEach(function (c) { CAT[c[0]] = { name: c[1], rgb: c[2], desc: c[3] }; });
+var ALL = { name: "All apps", rgb: "255,198,92", desc: "Everything in one list" };
+var SHELF_SIZE = 6;
+var FRESH_DAYS = 14; // how long an app stays on the "New and updated" shelf
+var TINY = "https://tinyurl.com/awesomewebos";
+
+function $(id) { return document.getElementById(id); }
+function el(tag, props) {
+  var n = document.createElement(tag), k;
+  for (k in props || {}) {
+    if (k === "style") n.style.cssText = props[k];
+    else if (k.indexOf("aria") === 0 || k.indexOf("data-") === 0) n.setAttribute(k.replace(/^aria([A-Z])/, function (m, c) { return "aria-" + c.toLowerCase(); }), props[k]);
+    else n[k] = props[k];
+  }
+  var add = function (c) { if (Array.isArray(c)) c.forEach(add); else if (c != null && c !== false && c !== "") n.append(c); };
+  for (var i = 2; i < arguments.length; i++) add(arguments[i]);
+  return n;
+}
+function setKids(node, kids) { while (node.firstChild) node.removeChild(node.firstChild); kids.forEach(function (k) { if (k) node.appendChild(k); }); }
+function icon(name) { var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "i"); s.innerHTML = ICONS[name] || ICONS.utility; return s; }
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+function catInfo(slug) { return CAT[slug] || { name: slug ? slug.charAt(0).toUpperCase() + slug.slice(1) : "Other", rgb: "138,148,184", desc: "" }; }
+
+/* State */
+var params = new URLSearchParams(location.search);
+var state = {
+  cat: params.get("category") || "",
+  q: params.get("q") || "",
+  root: params.get("root") || "any",
+  src: params.get("source") || "all",
+  sort: params.get("sort") || "name",
+  official: params.has("official") ? params.get("official") === "1" : store("official") === "1"
+};
+var awesome = [], official = [], officialLoaded = false, officialAvailable = true;
+
+/* Copy buttons */
+var catalogUrl = new URL("apps.json", location.href).href;
+$("copy-full").textContent = catalogUrl;
+$("copy-full").setAttribute("data-copy", catalogUrl);
+function toast(t) { var n = $("toast"); n.textContent = t; n.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { n.classList.remove("show"); }, 1800); }
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("[data-copy]"); if (!b) return;
+  var txt = b.getAttribute("data-copy");
+  var done = function () { toast("Address copied"); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () { prompt("Copy this address", txt); });
+  else prompt("Copy this address", txt);
+});
+
+/* Theme */
+function currentTheme() { var t = document.documentElement.getAttribute("data-theme"); return t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); }
+function paintThemeBtn() {
+  var light = currentTheme() === "light", b = $("theme");
+  b.innerHTML = light ? '<svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'
+                      : '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+  b.setAttribute("aria-label", light ? "Use dark theme" : "Use light theme");
+  var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = light ? "#f5f4fb" : "#10122a";
+}
+$("theme").onclick = function () { var t = currentTheme() === "light" ? "dark" : "light"; document.documentElement.setAttribute("data-theme", t); store("theme", t); paintThemeBtn(); };
+paintThemeBtn();
+
+/* Helpers for app data */
+function slugOf(a) { var u = a.fullDescriptionUrl || "", i = u.indexOf("/apps/"); return a.source === "official" ? "official-" + a.id : (i >= 0 ? u.slice(i + 6).split("/")[0] : a.id); }
+function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+function rootTag(m) {
+  var r = { "true": ["t-root", "Root"], "false": ["t-noroot", "No root"], "optional": ["t-opt", "Root optional"] }[String(m.rootRequired)];
+  return r ? el("span", { className: "tag " + r[0], textContent: r[1] }) : null;
+}
+function tags(a, full) {
+  var m = a.manifest || {}, out = [];
+  if (a.fresh) out.push(el("span", { className: "tag " + (a.fresh === "new" ? "t-new" : "t-upd"), textContent: a.fresh === "new" ? "New" : "Updated" }));
+  if (m.version) out.push(el("span", { className: "tag t-ver", textContent: "v" + m.version }));
+  if (a.variant) out.push(el("span", { className: "tag t-var", textContent: a.variant }));
+  if (m.ipkSize) out.push(el("span", { className: "tag t-size", textContent: mb(m.ipkSize) }));
+  out.push(rootTag(m));
+  if (full && a.webos) out.push(el("span", { className: "tag t-os", textContent: "webOS " + a.webos }));
+  return out.filter(Boolean);
+}
+function img(src) {
+  var i = el("img", { alt: "", loading: "lazy", decoding: "async" });
+  i.onerror = function () { i.onerror = null; i.src = "favicon.svg"; };
+  i.src = src || "favicon.svg";
+  return i;
+}
+function pool() {
+  var list = awesome.slice();
+  if (state.official && officialLoaded) list = list.concat(official);
+  return list;
+}
+function matches(a, ignoreCat) {
+  var m = a.manifest || {};
+  if (!ignoreCat && state.cat && a.category !== state.cat) return false;
+  if (state.official && state.src === "awesome" && a.source === "official") return false;
+  if (state.official && state.src === "official" && a.source !== "official") return false;
+  if (state.root === "root" && m.rootRequired !== true && m.rootRequired !== "optional") return false;
+  if (state.root === "noroot" && m.rootRequired === true) return false;
+  if (state.q) {
+    var hay = (a.title + " " + (a.shortDescription || "") + " " + a.id + " " + catInfo(a.category).name).toLowerCase();
+    if (hay.indexOf(state.q.toLowerCase()) < 0) return false;
+  }
+  return true;
+}
+function sorted(list) {
+  var s = state.sort, size = function (a) { return (a.manifest && a.manifest.ipkSize) || 0; };
+  return list.slice().sort(function (a, b) {
+    if (s === "size-asc") return size(a) - size(b);
+    if (s === "size-desc") return size(b) - size(a);
+    return a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
+  });
+}
+
+/* Rendering */
+function card(a) {
+  var c = catInfo(a.category);
+  var b = el("button", { className: "app", style: "--c:" + c.rgb, onclick: function () { openApp(a, true); } },
+    img(a.iconUri),
+    el("span", { className: "body" },
+      el("span", { className: "t" }, el("b", { textContent: a.title, title: a.title }),
+        a.source === "official" ? el("span", { className: "tag t-off", textContent: "Official" }) : null),
+      el("span", { className: "d", textContent: a.shortDescription || "" }),
+      el("span", { className: "tags" }, tags(a, false))));
+  return b;
+}
+function renderCats() {
+  var counts = {}, total = 0;
+  pool().forEach(function (a) { if (matches(a, true)) { counts[a.category] = (counts[a.category] || 0) + 1; total++; } });
+  var slugs = CATS.map(function (c) { return c[0]; });
+  Object.keys(counts).forEach(function (k) { if (slugs.indexOf(k) < 0) slugs.push(k); });
+  var make = function (slug, info, n, iconName) {
+    return el("button", { className: "cat", style: "--c:" + info.rgb, ariaPressed: String(state.cat === slug), disabled: !n && state.cat !== slug,
+                          onclick: function () { state.cat = state.cat === slug ? "" : slug; update(true); } },
+      el("span", { className: "ic" }, icon(iconName)),
+      el("span", {}, el("b", { textContent: info.name }), el("small", { textContent: info.desc })),
+      el("span", { className: "n", textContent: n }));
+  };
+  setKids($("cats"), [make("", ALL, total, "all")].concat(slugs.map(function (s) { return make(s, catInfo(s), counts[s] || 0, s); })));
+}
+function renderFacts() {
+  var cats = {};
+  awesome.forEach(function (a) { cats[a.category] = 1; });
+  var f = [[awesome.length, "community apps"], [Object.keys(cats).length, "categories"]];
+  if (officialLoaded) f.push([official.length, "official apps, optional"]);
+  setKids($("facts"), f.map(function (x) { return el("li", {}, el("b", { textContent: x[0] }), el("span", { textContent: x[1] })); }));
+}
+function renderTools() {
+  var seg = function (id, key, opts) {
+    setKids($(id), opts.map(function (o) {
+      return el("button", { textContent: o[1], ariaPressed: String(state[key] === o[0]), onclick: function () { state[key] = o[0]; update(); } });
+    }));
+  };
+  seg("f-root", "root", [["any", "Any"], ["noroot", "Works without root"], ["root", "Needs root"]]);
+  seg("f-src", "src", [["all", "Both"], ["awesome", "Awesome webOS"], ["official", "Official"]]);
+  $("src-grp").hidden = !(state.official && officialLoaded);
+  $("f-sort").value = state.sort;
+  var dirty = state.root !== "any" || state.sort !== "name" || state.q || state.cat || (state.official && state.src !== "all");
+  $("clear").hidden = !dirty;
+}
+function renderResults() {
+  var list = sorted(pool().filter(function (a) { return matches(a); }));
+  var info = state.cat ? catInfo(state.cat) : ALL;
+  $("view-h").textContent = state.q ? "Results for “" + state.q + "”" : info.name;
+  $("view-sub").textContent = list.length === 1 ? "1 app" : list.length + " apps";
+  var box = $("results");
+  if (!list.length) {
+    setKids(box, [el("div", { className: "empty" },
+      el("div", { textContent: state.q ? "No apps match your search with these filters." : "No apps match these filters." }),
+      el("button", { className: "btn", textContent: "Clear filters", onclick: clearAll }))]);
+    return;
+  }
+  // "All apps" without a search is grouped into shelves, one per category.
+  if (!state.cat && !state.q) {
+    var groups = {};
+    list.forEach(function (a) { (groups[a.category] = groups[a.category] || []).push(a); });
+    var order = CATS.map(function (c) { return c[0]; }).filter(function (s) { return groups[s]; })
+      .concat(Object.keys(groups).filter(function (s) { return !CAT[s]; }));
+    // Recently added or updated apps come first, newest on top.
+    var fresh = list.filter(function (a) { return a.fresh; }).sort(function (a, b) { return a.freshDate < b.freshDate ? 1 : a.freshDate > b.freshDate ? -1 : 0; });
+    var freshShelf = fresh.length ? el("section", { className: "shelf", style: "--c:255,95,143" },
+      el("div", { className: "shelf-h" }, el("span", { className: "ic" }, icon("fresh")), el("h3", { textContent: "New and updated" }),
+        el("span", { textContent: "last " + FRESH_DAYS + " days" })),
+      el("div", { className: "grid" }, fresh.slice(0, SHELF_SIZE).map(card))) : null;
+    setKids(box, [freshShelf].concat(order.map(function (slug) {
+      var c = catInfo(slug), items = groups[slug];
+      return el("section", { className: "shelf", style: "--c:" + c.rgb },
+        el("div", { className: "shelf-h" }, el("span", { className: "ic" }, icon(slug)), el("h3", { textContent: c.name }),
+          el("span", { textContent: items.length + (items.length === 1 ? " app" : " apps") }),
+          items.length > SHELF_SIZE ? el("button", { textContent: "See all " + items.length, onclick: function () { state.cat = slug; update(true); } }) : null),
+        el("div", { className: "grid" }, items.slice(0, SHELF_SIZE).map(card)));
+    })));
+    return;
+  }
+  var grid = el("div", { className: "grid" });
+  setKids(grid, list.map(card));
+  setKids(box, [grid]);
+}
+function syncUrl() {
+  var u = new URL(location.href), p = u.searchParams;
+  var set = function (k, v, d) { if (v && v !== d) p.set(k, v); else p.delete(k); };
+  set("category", state.cat); set("q", state.q); set("root", state.root, "any"); set("sort", state.sort, "name");
+  set("source", state.official ? state.src : "", "all"); set("official", state.official ? "1" : "");
+  history.replaceState(history.state, "", u);
+}
+function update(scrollToResults) {
+  renderCats(); renderTools(); renderResults(); syncUrl();
+  if (scrollToResults) { var h = $("view-h"); if (h.getBoundingClientRect().top < 0 || h.getBoundingClientRect().top > innerHeight * .6) h.scrollIntoView({ behavior: "smooth", block: "start" }); }
+}
+function clearAll() { state.cat = ""; state.q = ""; state.root = "any"; state.sort = "name"; state.src = "all"; $("q").value = ""; update(); }
+$("clear").onclick = clearAll;
+$("f-sort").onchange = function () { state.sort = this.value; update(); };
+$("q").value = state.q;
+$("q").addEventListener("input", function () { state.q = this.value.trim(); update(); });
+
+/* Official Homebrew Channel apps (optional) */
+function loadOfficial() {
+  if (officialLoaded) return Promise.resolve();
+  return fetch("official.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    officialAvailable = d.available !== false && d.packages.length > 0;
+    official = d.packages || []; officialLoaded = true;
+    if (!officialAvailable) toast("Official apps are not available right now");
+  }).catch(function () { officialAvailable = false; toast("Official apps could not be loaded"); });
+}
+$("official").checked = state.official;
+$("official").onchange = function () {
+  state.official = this.checked; store("official", this.checked ? "1" : "0");
+  if (!state.official) state.src = "all";
+  (state.official ? loadOfficial() : Promise.resolve()).then(function () { renderFacts(); update(); });
+};
+
+/* Detail drawer */
+function openApp(a, push) {
+  var m = a.manifest || {}, c = catInfo(a.category), d = $("dlg");
+  d.style.setProperty("--c", c.rgb);
+  var ic = $("d-icon"); ic.onerror = function () { ic.onerror = null; ic.src = "favicon.svg"; }; ic.src = a.iconUri || "favicon.svg";
+  setKids($("d-kicker"), [icon(a.category), document.createTextNode(c.name + (a.source === "official" ? ", official repository" : ""))]);
+  $("d-title").textContent = a.title;
+  setKids($("d-tags"), tags(a, true));
+  var actions = [];
+  if (m.ipkUrl) actions.push(el("a", { className: "btn pri", href: m.ipkUrl, textContent: "Download .ipk" }));
+  if (m.sourceUrl) actions.push(el("a", { className: "btn", href: m.sourceUrl, target: "_blank", rel: "noopener", textContent: "Source code" }));
+  if (a.pageUrl) actions.push(el("a", { className: "btn", href: a.pageUrl, target: "_blank", rel: "noopener", textContent: "View on repo.webosbrew.org" }));
+  setKids($("d-actions"), actions);
+  $("d-frame").srcdoc = "";
+  if (!d.open) d.showModal();
+  if (push) history.replaceState(history.state, "", location.pathname + location.search + "#" + slugOf(a));
+  var url = a.source === "official" ? a.fullDescriptionUrl : (a.fullDescriptionUrl ? "apps/" + a.fullDescriptionUrl.split("/apps/")[1] : null);
+  var p = url ? fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }) : Promise.reject();
+  p.catch(function () {
+    var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
+    return "<p>" + esc(a.shortDescription) + "</p>" + (a.pageUrl ? '<p><a href="' + esc(a.pageUrl) + '">Read more on repo.webosbrew.org</a></p>' : "");
+  }).then(function (body) {
+    if ($("d-title").textContent !== a.title) return;
+    var cs = getComputedStyle(document.documentElement);
+    var v = function (n) { return cs.getPropertyValue(n).trim(); };
+    $("d-frame").srcdoc = '<base target="_blank"><style>body{margin:0;padding:18px 22px 32px;background:' + v("--surface") + ";color:" + v("--dim") +
+      ";font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}h1,h2,h3,h4,strong{color:" + v("--ink") + "}h1,h2,h3,h4{margin:1.3em 0 .4em;line-height:1.25}" +
+      "hr{border:0;border-top:1px solid " + v("--line") + ";margin:16px 0}code{background:" + v("--surface-2") + ";padding:1px 6px;border-radius:5px;font-size:.9em}" +
+      "pre{background:" + v("--bg") + ";padding:12px 14px;border-radius:10px;overflow:auto}pre code{background:none;padding:0}a{color:" + v("--pri") + "}img{max-width:100%;height:auto}</style>" + body;
+  });
+}
+$("d-close").onclick = function () { $("dlg").close(); };
+$("dlg").addEventListener("close", function () { history.replaceState(history.state, "", location.pathname + location.search); });
+$("dlg").addEventListener("click", function (e) { if (e.target === $("dlg")) $("dlg").close(); });
+
+/* Keyboard and TV remote: "/" to search, arrow keys move to the nearest card */
+addEventListener("keydown", function (e) {
+  if (e.key === "/" && document.activeElement !== $("q") && !$("dlg").open) { e.preventDefault(); $("q").focus(); return; }
+  var t = document.activeElement, dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!dir || !t || !t.classList || !(t.classList.contains("app") || t.classList.contains("cat"))) return;
+  var r0 = t.getBoundingClientRect(), x0 = r0.left + r0.width / 2, y0 = r0.top + r0.height / 2, best = null, bestD = 1e9;
+  document.querySelectorAll(".app,.cat:not([disabled])").forEach(function (n) {
+    if (n === t) return;
+    var r = n.getBoundingClientRect(), dx = r.left + r.width / 2 - x0, dy = r.top + r.height / 2 - y0;
+    if (dir[0] && Math.sign(dx) !== dir[0] || dir[0] && Math.abs(dy) > r0.height / 2) return;
+    if (dir[1] && (Math.sign(dy) !== dir[1] || Math.abs(dy) < 4)) return;
+    var dist = Math.abs(dx) * (dir[1] ? 2 : 1) + Math.abs(dy) * (dir[0] ? 2 : 1);
+    if (dist < bestD) { bestD = dist; best = n; }
+  });
+  if (best) { e.preventDefault(); best.focus(); best.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+});
+
+/* Load */
+setKids($("results"), [el("div", { className: "grid" })]);
+setKids($("results").firstChild, Array.apply(null, Array(9)).map(function () { return el("div", { className: "skel" }); }));
+Promise.all([
+  fetch("apps.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }),
+  state.official ? loadOfficial() : Promise.resolve(),
+  // When each app was added or last updated. Optional: without it the page just has no "New" shelf.
+  fetch("history.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+]).then(function (res) {
+  var hist = res[2] || {}, since = new Date(Date.now() - FRESH_DAYS * 864e5).toISOString().slice(0, 10);
+  awesome = res[0].packages.map(function (p) {
+    p.source = "awesome";
+    var h = hist[slugOf(p)];
+    if (h && h.added && h.added >= since) { p.fresh = "new"; p.freshDate = h.added; }
+    else if (h && h.updated && h.updated >= since) { p.fresh = "updated"; p.freshDate = h.updated; }
+    return p;
+  });
+  renderFacts(); update();
+  var want = decodeURIComponent(location.hash.slice(1));
+  if (want) {
+    if (want.indexOf("official-") === 0 && !state.official) {
+      state.official = true; $("official").checked = true;
+      loadOfficial().then(function () { renderFacts(); update(); var hit = official.filter(function (a) { return slugOf(a) === want; })[0]; if (hit) openApp(hit, false); });
+    } else {
+      var hit = pool().filter(function (a) { return slugOf(a) === want; })[0]; if (hit) openApp(hit, false);
+    }
+  }
+}).catch(function () {
+  setKids($("results"), [el("div", { className: "empty", textContent: "The app list could not be loaded. Check your connection and reload the page." })]);
+});
+
+/* GitHub star count on the Star button. Cached for six hours so the page stays light on
+   GitHub's API limits; offline or on error the button still works without a number. */
+(function () {
+  var n = $("star-n"), saved = (store("stars") || "").split("|");
+  function show(c) { n.textContent = c >= 1000 ? (c / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(c); n.hidden = false; }
+  if (saved[0]) show(+saved[0]);
+  if (Date.now() - (+saved[1] || 0) < 6 * 3600e3 || !window.fetch) return;
+  fetch("https://api.github.com/repos/tolgakurtuluss/awesome-webos").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (d && typeof d.stargazers_count === "number") { store("stars", d.stargazers_count + "|" + Date.now()); show(d.stargazers_count); }
+  }).catch(function () {});
+})();
+
+/* PWA: offline support and install */
+if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+var deferred;
+addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; $("install").hidden = false; });
+$("install").onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; $("install").hidden = true; }); };
+addEventListener("appinstalled", function () { $("install").hidden = true; });
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+name: Audit repos
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # every month on the 1st at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit listed repositories
+        id: audit
+        run: python .github/scripts/audit_repos.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # One open issue holds the latest report. It is opened only when something needs a fix
+      # (archived, missing or moved repos) and is updated on later runs instead of opening another.
+      - name: Open or update the audit issue
+        if: steps.audit.outputs.actionable != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: Monthly repo health check
+        run: |
+          num=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+                --jq "map(select(.title == env.TITLE)) | .[0].number // empty")
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file audit-report.md
+            gh issue comment "$num" --body "Report updated on $(date -u +%F): ${{ steps.audit.outputs.actionable }} entries need a fix."
+          else
+            gh issue create --title "$TITLE" --body-file audit-report.md
+          fi

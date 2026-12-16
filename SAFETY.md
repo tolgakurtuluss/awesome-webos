@@ -6,7 +6,7 @@ Awesome WebOS is a community-curated directory. Inclusion does not mean that a p
 
 Apps installed outside the LG Content Store are unsigned and unreviewed by LG, so you are responsible for what you run on your TV. Please keep these points in mind:
 
-- **Read [safety.md](safety.md) before installing anything.** It covers installation steps, risks, and recovery notes for the projects on this list.
+- **Read each project's own documentation before installing.** It covers the installation steps, risks, and recovery notes for that project.
 - **Developer Mode is temporary.** It has a time limit of 1000 hours, after which apps installed through it are removed unless you reset the timer in the Developer Mode app. You can also be logged in on only one TV per developer account at a time.
 - **Install only from sources you trust.** Prefer the official Homebrew catalog or the project's own repository, and avoid IPK files shared through unknown links.
 - **Check requirements first.** Many tools need Developer Mode, Homebrew Channel, or root access, and support varies by webOS version.
