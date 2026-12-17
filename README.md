@@ -125,6 +125,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [2048](https://github.com/Kzuismee/2048-Port-for-WebOS) - The classic 2048 puzzle game, played with the remote. ![Stars](https://img.shields.io/github/stars/Kzuismee/2048-Port-for-WebOS?style=flat-square)
 - [Webmon](https://github.com/pustal/Webmon) - A Pokémon Gen 1 recompilation runner for webOS. Root access and external USB drive highly recommended. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Webmon?style=flat-square)
 - [TurboRiviera](https://github.com/famcellini/TurboRiviera) - An original 90s-style arcade road racer for LG webOS TVs. ![Stars](https://img.shields.io/github/stars/famcellini/TurboRiviera?style=flat-square)
+- [OpenXCloud](https://github.com/batjeciftci/openxcloud) - Native C++17 Xbox Cloud Gaming and Remote Play client for LG webOS 4.x through 11.x without Chromium or a browser runtime. Includes Bluetooth controller pairing on legacy webOS 4; installs through Homebrew Channel (Developer Mode, or a rooted legacy TV) and the IPK itself does not require root. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/batjeciftci/openxcloud?style=flat-square)
 
 ### Ambilight and lighting
 
