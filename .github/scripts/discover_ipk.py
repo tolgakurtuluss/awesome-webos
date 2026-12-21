@@ -77,6 +77,19 @@ def inspect(repo):
     return "no_release", None
  
  
+def ipk_downloads(repo):
+    """Total downloads of every .ipk in every release, as GitHub counts them (all sources)."""
+    total, page = 0, 1
+    while page <= 5:
+        rels = http_json(f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}") or []
+        for r in rels:
+            total += sum(a.get("download_count", 0) for a in r.get("assets", []) if a["name"].lower().endswith(".ipk"))
+        if len(rels) < 100:
+            break
+        page += 1
+    return total
+
+
 def official_repos():
     try:
         data = http_json("https://repo.webosbrew.org/api/apps.json")
@@ -93,7 +106,7 @@ def official_repos():
  
 entries = parse_readme()
 official = official_repos()
-cache, count = {}, 0
+cache, count, downloads = {}, 0, {}
 for e in entries:
     if not e["repo"]:
         e["status"] = "not_github"
@@ -116,6 +129,10 @@ for e in entries:
     e["source"] = source
     e["ipks"] = assets
     e["status"] = "no_ipk" if not assets else ("ok" if len(assets) == 1 else "multiple")
+    if assets:
+        if key not in downloads:
+            downloads[key] = ipk_downloads(e["repo"])
+        e["downloads"] = downloads[key]
  
 order = ["ok", "multiple", "no_ipk", "no_release", "not_github", "skipped"]
 titles = {

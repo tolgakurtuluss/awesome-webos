@@ -156,6 +156,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .tag{margin:0 6px 6px 0;padding:2px 8px;border-radius:7px;font-size:.72rem;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
 .t-ver{background:rgba(120,140,255,.16);color:#9fb0ff}
 .t-size{background:rgba(190,130,255,.16);color:#cfa8ff}
+.t-dl{background:rgba(90,200,150,.16);color:#8fe0b8}
 .t-var{background:rgba(40,200,180,.16);color:#5ee0cf}
 .t-root{background:rgba(255,120,90,.16);color:#ff9a80}
 .t-noroot{background:rgba(70,210,120,.16);color:#6fe29a}
@@ -164,11 +165,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .t-new{background:rgba(255,95,143,.18);color:#ff8fb1}
 .t-upd{background:rgba(79,134,255,.18);color:#8fb2ff}
 .t-off{margin-left:8px;background:var(--off-soft);color:var(--off);flex:none}
-:root[data-theme="light"] .t-ver{color:#3b4fc4}:root[data-theme="light"] .t-size{color:#7a3fc0}:root[data-theme="light"] .t-var{color:#0f7f72}
+:root[data-theme="light"] .t-ver{color:#3b4fc4}:root[data-theme="light"] .t-size{color:#7a3fc0}:root[data-theme="light"] .t-dl{color:#147a4c}:root[data-theme="light"] .t-var{color:#0f7f72}
 :root[data-theme="light"] .t-root{color:#c2410c}:root[data-theme="light"] .t-noroot{color:#15803d}:root[data-theme="light"] .t-opt{color:#8a5b00}
 :root[data-theme="light"] .t-new{color:#c0265b}:root[data-theme="light"] .t-upd{color:#2b55c7}
 @media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]) .t-ver{color:#3b4fc4}:root:not([data-theme="dark"]) .t-size{color:#7a3fc0}:root:not([data-theme="dark"]) .t-var{color:#0f7f72}
+  :root:not([data-theme="dark"]) .t-ver{color:#3b4fc4}:root:not([data-theme="dark"]) .t-size{color:#7a3fc0}:root:not([data-theme="dark"]) .t-dl{color:#147a4c}:root:not([data-theme="dark"]) .t-var{color:#0f7f72}
   :root:not([data-theme="dark"]) .t-root{color:#c2410c}:root:not([data-theme="dark"]) .t-noroot{color:#15803d}:root:not([data-theme="dark"]) .t-opt{color:#8a5b00}
   :root:not([data-theme="dark"]) .t-new{color:#c0265b}:root:not([data-theme="dark"]) .t-upd{color:#2b55c7}
 }
@@ -286,7 +287,7 @@ iframe{flex:1;width:100%;border:0;background:var(--surface)}
       <div class="grp"><label class="t">Root</label><div class="seg" id="f-root"></div></div>
       <div class="grp" id="src-grp" hidden><label class="t">Source</label><div class="seg" id="f-src"></div></div>
       <div class="grp"><label class="t" for="f-sort">Sort</label>
-        <select id="f-sort"><option value="name">Name</option><option value="size-asc">Smallest first</option><option value="size-desc">Largest first</option></select></div>
+        <select id="f-sort"><option value="name">Name</option><option value="size-asc">Smallest first</option><option value="size-desc">Largest first</option><option value="downloads">Most downloaded</option></select></div>
       <button class="btn clear" id="clear" hidden>Clear filters</button>
     </div>
     <div id="results" aria-live="polite"></div>
@@ -367,6 +368,7 @@ function catInfo(slug) { return CAT[slug] || { name: slug ? slug.charAt(0).toUpp
 
 /* State */
 var params = new URLSearchParams(location.search);
+var stats = {};
 var state = {
   cat: params.get("category") || "",
   q: params.get("q") || "",
@@ -404,6 +406,7 @@ paintThemeBtn();
 
 /* Helpers for app data */
 function slugOf(a) { var u = a.fullDescriptionUrl || "", i = u.indexOf("/apps/"); return a.source === "official" ? "official-" + a.id : (i >= 0 ? u.slice(i + 6).split("/")[0] : a.id); }
+function count(n) { return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k" : String(n); }
 function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
 function rootTag(m) {
   var r = { "true": ["t-root", "Root"], "false": ["t-noroot", "No root"], "optional": ["t-opt", "Root optional"] }[String(m.rootRequired)];
@@ -415,6 +418,8 @@ function tags(a, full) {
   if (m.version) out.push(el("span", { className: "tag t-ver", textContent: "v" + m.version }));
   if (a.variant) out.push(el("span", { className: "tag t-var", textContent: a.variant }));
   if (m.ipkSize) out.push(el("span", { className: "tag t-size", textContent: mb(m.ipkSize) }));
+  if (typeof a.downloads === "number") out.push(el("span", { className: "tag t-dl", title: "Downloads of this project's .ipk files on GitHub, from every source",
+                                                             textContent: full ? a.downloads.toLocaleString() + " downloads" : "\u2193 " + count(a.downloads) }));
   out.push(rootTag(m));
   if (full && a.webos) out.push(el("span", { className: "tag t-os", textContent: "webOS " + a.webos }));
   return out.filter(Boolean);
@@ -448,6 +453,7 @@ function sorted(list) {
   return list.slice().sort(function (a, b) {
     if (s === "size-asc") return size(a) - size(b);
     if (s === "size-desc") return size(b) - size(a);
+    if (s === "downloads") return (b.downloads || 0) - (a.downloads || 0) || a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
     return a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
   });
 }
@@ -482,6 +488,7 @@ function renderFacts() {
   var cats = {};
   awesome.forEach(function (a) { cats[a.category] = 1; });
   var f = [[awesome.length, "community apps"], [Object.keys(cats).length, "categories"]];
+  if (typeof stats.total === "number") f.push([count(stats.total), "downloads on GitHub"]);
   if (officialLoaded) f.push([official.length, "official apps, optional"]);
   setKids($("facts"), f.map(function (x) { return el("li", {}, el("b", { textContent: x[0] }), el("span", { textContent: x[1] })); }));
 }
@@ -628,11 +635,16 @@ Promise.all([
   fetch("apps.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }),
   state.official ? loadOfficial() : Promise.resolve(),
   // When each app was added or last updated. Optional: without it the page just has no "New" shelf.
-  fetch("history.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  fetch("history.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+  // GitHub's download counts for each app's .ipk files. Optional: without it no counts are shown.
+  fetch("stats.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
 ]).then(function (res) {
+  stats = res[3] || {};
+  var dl = stats.apps || {};
   var hist = res[2] || {}, since = new Date(Date.now() - FRESH_DAYS * 864e5).toISOString().slice(0, 10);
   awesome = res[0].packages.map(function (p) {
     p.source = "awesome";
+    if (typeof dl[slugOf(p)] === "number") p.downloads = dl[slugOf(p)];
     var h = hist[slugOf(p)];
     if (h && h.added && h.added >= since) { p.fresh = "new"; p.freshDate = h.added; }
     else if (h && h.updated && h.updated >= since) { p.fresh = "updated"; p.freshDate = h.updated; }
