@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Awesome webOS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="brand"><img src="icon80.png" alt=""><div><b>Awesome webOS</b><span id="count">Loading…</span></div></div>
+    <nav id="cats"></nav>
+    <div class="keys">
+      <div><i class="k red"></i>Root filter</div>
+      <div><i class="k green"></i>Sort</div>
+      <div><i class="k yellow"></i>Search</div>
+      <div><i class="k blue"></i>Add catalog to Homebrew Channel</div>
+    </div>
+  </aside>
+  <main id="main">
+    <section id="hbc" class="banner">
+      <div>
+        <b>Install these apps with Homebrew Channel</b>
+        <span>Add this catalog to Homebrew Channel once. After that every app here shows up in its list.</span>
+      </div>
+      <button class="btn pri nav" id="add-repo">Add catalog to Homebrew Channel</button>
+      <button class="btn nav" id="open-hbc">Open Homebrew Channel</button>
+    </section>
+    <section id="tools">
+      <input id="q" class="nav" type="search" placeholder="Search apps" autocomplete="off">
+      <button class="btn nav" id="f-root"></button>
+      <button class="btn nav" id="f-sort"></button>
+      <span id="shown"></span>
+    </section>
+    <section id="grid"></section>
+  </main>
+</div>
+
+<div id="detail" hidden>
+  <div class="panel">
+    <div class="dh">
+      <img id="d-icon" alt="">
+      <div class="meta"><div id="d-cat" class="kicker"></div><h2 id="d-title"></h2><div id="d-tags" class="tags"></div></div>
+    </div>
+    <div class="da">
+      <button class="btn pri nav" id="d-install">Install with Homebrew Channel</button>
+      <button class="btn nav" id="d-source">Open project page</button>
+      <button class="btn nav" id="d-close">Back</button>
+    </div>
+    <p id="d-hint" class="hint"></p>
+    <div id="d-body" class="body"></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
