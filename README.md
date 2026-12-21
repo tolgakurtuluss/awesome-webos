@@ -58,6 +58,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 ## Apps
 
 ### Media and streaming
+- [Nexora Radio](https://github.com/nexoraDV/nexora-radio) - Internet radio from the worldwide Radio Browser directory, with song titles, album covers, eight interface styles and a screen-off mode. Works in Developer Mode without root; public beta. ![Stars](https://img.shields.io/github/stars/nexoraDV/nexora-radio?style=flat-square)
 
 - [Kodi](https://github.com/xbmc/xbmc) - Open-source media player and entertainment hub. The catalog lists webOS 4.0 or later as a requirement. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/xbmc/xbmc?style=flat-square)
 - [YouTube AdFree](https://github.com/webosbrew/youtube-webos) - YouTube TV app with ad blocking and SponsorBlock integration. Uninstall the official YouTube app before installing it. ![Stars](https://img.shields.io/github/stars/webosbrew/youtube-webos?style=flat-square)
@@ -105,6 +106,9 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Gallery3D](https://github.com/mariotaku/Gallery3D) - The classic Android Froyo 3D photo gallery, for photos on a USB drive. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/Gallery3D?style=flat-square)
 
 ### Games and game streaming
+- [OpenArena for webOS](https://github.com/tolgakurtuluss/openarena-webos) - Port of OpenArena, the free Quake III-style arena shooter, built on ioquake3 for the TV's ARM chip. Plays on public OpenArena servers, against bots or on a LAN. The package is about 400 MB. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/openarena-webos?style=flat-square)
+- [sm64coopdx for webOS](https://github.com/tolgakurtuluss/sm64coopdx-webos) - Port of sm64coopdx, the online co-op Super Mario 64 PC port, with mods and a phone page for uploading the ROM. No game data is included, so you need your own US ROM. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/sm64coopdx-webos?style=flat-square)
+- [HUDtv](https://github.com/tolgakurtuluss/hudtv) - Game HUD over a console on HDMI: crosshair, speedrun timer and live Twitch or YouTube chat, with a phone remote. Plays the HDMI input inside the app, so no root is needed. ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/hudtv?style=flat-square)
 
 - [Moonlight TV](https://github.com/mariotaku/moonlight-tv) - Lightweight NVIDIA GameStream client for streaming PC games to your TV. Supports up to four controllers. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/moonlight-tv?style=flat-square)
 - [IHSplay](https://github.com/mariotaku/ihsplay) - SDL2-based Steam Link client for webOS TV. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/ihsplay?style=flat-square)
@@ -144,6 +148,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Aerial webOS screensaver](https://github.com/rchalaaa/custom-screensaver) - Another aerial-style custom screensaver. ![Stars](https://img.shields.io/github/stars/rchalaaa/custom-screensaver?style=flat-square)
 
 ### TV utilities
+- [NetBird for webOS](https://github.com/Valnjes/LG-WebOS-NetBird) - Unofficial package that runs the official NetBird VPN client on rooted TVs, started over SSH. Experimental, with no autostart. ![Stars](https://img.shields.io/github/stars/Valnjes/LG-WebOS-NetBird?style=flat-square)
 
 - [LGTV Companion](https://github.com/JPersson77/LGTVCompanion) - Windows utility that automatically turns LG webOS TVs on and off with the PC, with command-line control and automation support. ![Stars](https://img.shields.io/github/stars/JPersson77/LGTVCompanion?style=flat-square)
 - [WebOS-ATL](https://github.com/sarahahzub/WebOS-ATL) - Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine. ![Stars](https://img.shields.io/github/stars/sarahahzub/WebOS-ATL?style=flat-square)
@@ -189,6 +194,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [LG App Update Blocker](https://github.com/dr0dr1dr2dr3/lgappupdateblocker) - Prevents LG from automatically updating installed apps. ![Stars](https://img.shields.io/github/stars/dr0dr1dr2dr3/lgappupdateblocker?style=flat-square)
 
 ### Launchers and home screens
+- [WebOS NXE](https://github.com/lewisdoesstuff/webos-nxe) - Home screen for rooted TVs on webOS 23 or later, modeled on the 2008 Xbox 360 dashboard, with HDMI input previews and a Steam friends list. Not affiliated with Microsoft. ![Stars](https://img.shields.io/github/stars/lewisdoesstuff/webos-nxe?style=flat-square)
 
 - [Free My TV](https://github.com/simbasjungles/free-my-tv) - A fast, ad-free home screen for Google TV, LG webOS and Samsung Tizen. One button to undo. ![Stars](https://img.shields.io/github/stars/simbasjungles/free-my-tv?style=flat-square)
 - [Glasshouse](https://github.com/rorygallagher2024/glasshouse) - Rooted-TV dashboard with a home screen, app management, debloating, ad blocking, and custom screensavers. ![Stars](https://img.shields.io/github/stars/rorygallagher2024/glasshouse?style=flat-square)
