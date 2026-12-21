@@ -21,6 +21,12 @@
     "mihai2mn/robin-webos": "robin_[\\d.]+_arm\\.ipk$"
   },
   "root": {
+    "Valnjes/LG-WebOS-NetBird": true,
+    "lewisdoesstuff/webos-nxe": true,
+    "nexoraDV/nexora-radio": false,
+    "tolgakurtuluss/openarena-webos": false,
+    "tolgakurtuluss/sm64coopdx-webos": false,
+    "tolgakurtuluss/hudtv": false,
     "batjeciftci/openxcloud": false,
     "evilbananas/nightlight-webos": true,
     "danzig666/webos-speedtest": true,
