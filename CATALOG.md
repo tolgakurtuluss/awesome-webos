@@ -1,6 +1,10 @@
 # App catalog
 
+[![App downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Ftolgakurtuluss.github.io%2Fawesome-webos%2Fdownloads-badge.json&style=flat-square)](https://tolgakurtuluss.github.io/awesome-webos/)
+
 Besides the curated list in the [README](README.md), this repository publishes a **Homebrew Channel-compatible app catalog** (`apps.json`). It is generated automatically from the list, so every app that meets the requirements below can be installed straight from the TV.
+
+The download badge adds up how many times the `.ipk` files of the catalog's apps were downloaded on GitHub, from every source, not only through this catalog. Each build refreshes it, and the catalog website shows the count for every app.
 
 > ⚠️ The catalog is unofficial and **not security-audited**. Apps in it can run with root access on your TV. Read [SAFETY.md](SAFETY.md) before installing anything.
 

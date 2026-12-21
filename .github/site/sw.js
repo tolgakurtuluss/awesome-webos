@@ -9,7 +9,7 @@ self.addEventListener("install", e => {
   e.waitUntil(Promise.all([
     caches.open(SHELL).then(c => c.addAll(ASSETS)),
     // Save the app list at install time too, so the first offline visit already has it.
-    caches.open(DATA).then(c => c.addAll(["apps.json", "official.json", "history.json"])).catch(() => {}),
+    caches.open(DATA).then(c => c.addAll(["apps.json", "official.json", "history.json", "stats.json"])).catch(() => {}),
   ]).then(() => self.skipWaiting()));
 });
 
@@ -45,7 +45,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (req.mode === "navigate") return e.respondWith(networkFirst(req, SHELL));
-  if (url.origin === location.origin && /\/(apps|official|history)\.json$/.test(url.pathname)) return e.respondWith(networkFirst(req, DATA));
+  if (url.origin === location.origin && /\/(apps|official|history|stats)\.json$/.test(url.pathname)) return e.respondWith(networkFirst(req, DATA));
   if (req.destination === "image" || url.pathname.includes("/apps/")) return e.respondWith(staleWhileRevalidate(req));
   if (url.origin === location.origin) e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
 });

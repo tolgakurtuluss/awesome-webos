@@ -239,6 +239,7 @@ official_list = official_packages()
 official = {p["id"] for p in official_list or []}
  
 packages, seen, notes, used, jobs, multi, built = [], {}, [], set(), [], [], []
+counts, repo_counts = {}, {}  # GitHub's .ipk download counts (all sources, not only this catalog)
 for e in report:
     if e.get("status") not in ("ok", "multiple"):
         continue
@@ -326,6 +327,9 @@ for e, a, label in jobs:
         pkg["variant"] = label
     packages.append(pkg)
     built.append((slug, cached["version"]))
+    if isinstance(e.get("downloads"), int):
+        counts[slug] = e["downloads"]
+        repo_counts[key] = e["downloads"]
  
 # "New and updated" shelf on the website: remember when each package first appeared and when
 # its version last changed. The previous history comes from the live site, or from the Actions
@@ -380,6 +384,23 @@ with open(f"{CACHE}/state.json", "w", encoding="utf-8") as f:
 with open(f"{SITE}/apps.json", "w", encoding="utf-8") as f:
     json.dump({"paging": {"page": 1, "count": len(packages), "maxPage": 1, "itemsTotal": len(packages)},
                "packages": packages}, f, indent=2, ensure_ascii=False)
+# Download counts for the website and the CATALOG.md badge. GitHub counts every download of a
+# release file, wherever it came from, so these are totals, not catalog-only installs.
+# Homebrew Channel never reads stats.json.
+total = sum(repo_counts.values())
+with open(f"{SITE}/stats.json", "w", encoding="utf-8") as f:
+    json.dump({"updated": today, "total": total, "apps": counts}, f, indent=1, sort_keys=True)
+
+
+def short(n):
+    for div, unit in ((1_000_000, "M"), (1_000, "k")):
+        if n >= div:
+            return f"{n / div:.1f}".rstrip("0").rstrip(".") + unit
+    return str(n)
+
+
+with open(f"{SITE}/downloads-badge.json", "w", encoding="utf-8") as f:
+    json.dump({"schemaVersion": 1, "label": "app downloads", "message": short(total), "color": "blueviolet"}, f)
 # Sitede isteğe bağlı gösterilen resmi depo uygulamaları (Homebrew Channel bunu okumaz).
 with open(f"{SITE}/official.json", "w", encoding="utf-8") as f:
     json.dump({"available": official_list is not None,
@@ -401,7 +422,7 @@ with open(f"{SITE}/sw.js", encoding="utf-8") as f:
 with open(f"{SITE}/sw.js", "w", encoding="utf-8") as f:
     f.write(sw)
 
-summary = ([f"# Katalog: {len(packages)} uygulama", "",
+summary = ([f"# Katalog: {len(packages)} uygulama", "", f"GitHub'daki toplam .ipk indirmesi: {total}", "",
             f"Bu derlemede yeni: {len(fresh_new)}, güncellenen: {len(fresh_upd)}"
             + (" (ilk geçmiş kaydı oluşturuldu)" if first_run else ""), "", f"## Birden fazla .ipk olanlar ({len(multi)})", "",
             "Kalın yazılanlar katalogda. Diğerlerini eklemek için `catalog-overrides.json` → `asset` listesine ekle.", ""]
