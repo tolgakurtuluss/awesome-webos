@@ -245,6 +245,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [LGPower](https://github.com/Nicsilver/LGPower) - Android remote for LG webOS TVs, using the network API and the phone's IR blaster. ![Stars](https://img.shields.io/github/stars/Nicsilver/LGPower?style=flat-square)
 - [Magic Mapper](https://github.com/afonsojramos/magic-mapper-webos) - TV-native interface for [Magic Mapper](https://github.com/andrewfraley/magic_mapper) that disables, remaps, or redirects LG Magic Remote buttons without editing JSON over SSH. Requires root and the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/afonsojramos/magic-mapper-webos?style=flat-square)
 - [Hearth](https://github.com/mutaaf/hearth) - Self-hosted web remote that finds LG webOS TVs (and Samsung, Roku, Google TV and Apple TV devices) on the home Wi-Fi and controls them from any phone browser over the network, with no accounts or cloud. ![Stars](https://img.shields.io/github/stars/mutaaf/hearth?style=flat-square)
+- [Smart LG Remote](https://github.com/tr33k/smart-lg-remote) - Open-source Android remote for LG webOS TVs with a touchpad and voice commands, connecting directly over the local network with no account. No root required; tested on a 32LM565BPTA running webOS 4.1. ![Stars](https://img.shields.io/github/stars/tr33k/smart-lg-remote?style=flat-square)
 
 ## Community
 
