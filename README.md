@@ -43,7 +43,7 @@ To use the official Developer Mode, you need a free LG Developer account and the
 
 ### Developer tools
 
-- [VibeView](https://vibeview.io) - Cloud service for testing webOS apps on real LG TVs from a browser: install an .ipk, use the TV with an on-screen remote and read the logs. Real LG TVs need a paid Team plan.
+- [VibeView](https://vibeview.io) - Real LG TVs in the cloud that you or an AI coding agent (over MCP) can drive: install an .ipk, press remote buttons, read the screen and the logs. Real LG TVs need a paid Team plan.
 
 ## App catalog
 
