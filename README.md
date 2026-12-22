@@ -41,6 +41,10 @@ All LG TVs released from 2015 onward, plus some 2014 models, run webOS. A few th
 
 To use the official Developer Mode, you need a free LG Developer account and the Developer Mode app installed on your TV. The older webOS IDE is no longer supported, so LG now recommends the webOS TV CLI and the webOS TV extension for VS Code.
 
+### Developer tools
+
+- [VibeView](https://vibeview.io) - Cloud service for testing webOS apps on real LG TVs from a browser: install an .ipk, use the TV with an on-screen remote and read the logs. Real LG TVs need a paid Team plan.
+
 ## App catalog
 
 Many apps in this list are also available as a ready-to-use **Homebrew Channel repository**, rebuilt every week from each project's latest GitHub release. You can also browse it on the catalog website linked at the top of this page, with categories, filters and the official webosbrew apps as an option.
