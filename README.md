@@ -148,6 +148,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Aerial webOS screensaver](https://github.com/rchalaaa/custom-screensaver) - Another aerial-style custom screensaver. ![Stars](https://img.shields.io/github/stars/rchalaaa/custom-screensaver?style=flat-square)
 
 ### TV utilities
+- [Herald](https://github.com/iwinties/herald) - Displays Home Assistant notifications and live camera views over other apps on webOS TV 22 and later (preview). ![Stars](https://img.shields.io/github/stars/iwinties/herald?style=flat-square)
 - [LGTV Companion](https://github.com/JPersson77/LGTVCompanion) - Windows utility that automatically turns LG webOS TVs on and off with the PC, with command-line control and automation support. ![Stars](https://img.shields.io/github/stars/JPersson77/LGTVCompanion?style=flat-square)
 
 - [WebOS-ATL](https://github.com/sarahahzub/WebOS-ATL) - Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine. ![Stars](https://img.shields.io/github/stars/sarahahzub/WebOS-ATL?style=flat-square)
