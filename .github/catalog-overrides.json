@@ -4,6 +4,22 @@
     "Razdva122/clean-your-tv-lg-webos"
   ],
   "asset": {
+    "NuvioMedia/NuvioTVSmart": {
+      "^NuvioTV-webOS-[\\d.]+\\.ipk$": "4K/8K",
+      "^NuvioTV-webOS-FullHD-[\\d.]+\\.ipk$": "Full HD"
+    },
+    "StremCompat/webos": {
+      "^StremCompat-v[\\d.]+-1080p\\.ipk$": "1080p",
+      "^StremCompat-v[\\d.]+-720p\\.ipk$": "720p"
+    },
+    "CaptechOmar/Couchtunes": {
+      "^com\\.cadence\\.navidrome_[\\d.]+_all\\.ipk$": "web",
+      "^tv\\.captechomar\\.couchtunes_[\\d.]+_arm\\.ipk$": "native"
+    },
+    "RF1705/youtube-webos-cobalt-adfree": {
+      "^youtube\\.leanback\\.v4_[\\d.]+_arm\\.ipk$": "TV",
+      "^youtube\\.leanback\\.v4-pjtr_[\\d.]+_arm\\.ipk$": "projector"
+    },
     "iqui27/nuvio-native-legacy": {
       "_arm\\.ipk$": "standard",
       "_arm-highcache\\.ipk$": "high cache"
