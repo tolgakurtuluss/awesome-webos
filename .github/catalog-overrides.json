@@ -1,7 +1,7 @@
 {
   "exclude": [
-    "Alexesmm/stremcompat-lg-webos",
-    "Schrotty74/LG-G5-Apps"
+    "Schrotty74/LG-G5-Apps",
+    "Razdva122/clean-your-tv-lg-webos"
   ],
   "asset": {
     "iqui27/nuvio-native-legacy": {
@@ -21,6 +21,8 @@
     "mihai2mn/robin-webos": "robin_[\\d.]+_arm\\.ipk$"
   },
   "root": {
+    "ohmybahgosh/TiviBro": "optional",
+    "sodasoba1/BrewDash": true,
     "tr33k/smart-lg-remote": true,
     "Valnjes/LG-WebOS-NetBird": true,
     "lewisdoesstuff/webos-nxe": true,
@@ -61,5 +63,8 @@
     "Islamicdevcoder/islamic-tv-os": "optional",
     "GuiDev1994/aurora-tv": "optional"
   },
-  "allow_prerelease": []
+  "allow_prerelease": [
+    "ohmybahgosh/TiviBro",
+    "sodasoba1/BrewDash"
+  ]
 }
