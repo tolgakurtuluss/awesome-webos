@@ -21,6 +21,7 @@
     "mihai2mn/robin-webos": "robin_[\\d.]+_arm\\.ipk$"
   },
   "root": {
+    "tr33k/smart-lg-remote": true,
     "Valnjes/LG-WebOS-NetBird": true,
     "lewisdoesstuff/webos-nxe": true,
     "nexoraDV/nexora-radio": false,
