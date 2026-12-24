@@ -1,0 +1,59 @@
+name: Build TV app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tv-app/**"
+      - ".github/workflows/tv-app.yml"
+  pull_request:
+    paths:
+      - "tv-app/**"
+      - ".github/workflows/tv-app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check that app.js is plain ES5
+        run: npx --yes acorn@8 --ecma5 --silent tv-app/app/app.js
+      - name: Package
+        id: pkg
+        run: |
+          npm install -g @webos-tools/cli@3
+          ares-package --no-minify tv-app/app -o dist
+          version=$(node -p "require('./tv-app/app/appinfo.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: awesome-webos-tv-app
+          path: dist/*.ipk
+      # Publish a release once per version, from main only. It is never marked as the
+      # repository's latest release.
+      - name: Release new version
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.pkg.outputs.version }}
+        run: |
+          tag="tv-app-v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists"
+            exit 0
+          fi
+          (cd dist && sha256sum *.ipk > SHA256SUMS.txt)
+          gh release create "$tag" dist/*.ipk dist/SHA256SUMS.txt \
+            --title "Awesome webOS TV app $VERSION" \
+            --notes "Catalog browser for LG webOS TVs. See tv-app/README.md for install steps." \
+            --latest=false
