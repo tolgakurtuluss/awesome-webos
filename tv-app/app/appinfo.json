@@ -1,0 +1,19 @@
+{
+  "id": "com.tk.awesomewebos",
+  "version": "0.1.0",
+  "vendor": "Awesome webOS",
+  "type": "web",
+  "main": "index.html",
+  "title": "Awesome webOS",
+  "icon": "icon80.png",
+  "largeIcon": "icon130.png",
+  "iconColor": "#10122a",
+  "bgColor": "#10122a",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "appDescription": "Browse the Awesome webOS app catalog and install apps with Homebrew Channel",
+  "requiredACG": [
+    "application.launcher",
+    "application.query"
+  ]
+}
