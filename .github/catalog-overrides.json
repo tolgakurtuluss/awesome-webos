@@ -61,7 +61,8 @@
     "lockyt/solar-dash-tv": "optional",
     "pustal/WebSpace": "optional",
     "Islamicdevcoder/islamic-tv-os": "optional",
-    "GuiDev1994/aurora-tv": "optional"
+    "GuiDev1994/aurora-tv": "optional",
+    "iwinties/herald": "optional"
   },
   "allow_prerelease": [
     "ohmybahgosh/TiviBro",
