@@ -34,7 +34,17 @@
       "customhome_[\\d.]+_all\\.ipk$": "standard",
       "customhome_[\\d.]+_earc_all\\.ipk$": "eARC"
     },
-    "mihai2mn/robin-webos": "robin_[\\d.]+_arm\\.ipk$"
+    "mihai2mn/robin-webos": "robin_[\\d.]+_arm\\.ipk$",
+    "RafaelNGP/psbox-cloud-gaming": "^com\\.github\\.rafaelngp\\.psbox_[\\d.]+_arm\\.ipk$",
+    "chiotas/lightkeeper": "^io\\.github\\.chiotas\\.lightkeeper_[\\d.]+_all\\.ipk$",
+    "SammySco/webos-av-overlay": {
+      "^com\\.sammysco\\.avoverlay_[\\d.]+_all\\.ipk$": "overlay",
+      "^com\\.sammysco\\.avoverlay\\.settings_[\\d.]+_all\\.ipk$": "settings app"
+    },
+    "xtivio/xtivio-iptv": {
+      "^xtivio-[\\d.]+-1080\\.ipk$": "1080p",
+      "^xtivio-[\\d.]+-720\\.ipk$": "720p"
+    }
   },
   "root": {
     "ohmybahgosh/TiviBro": "optional",
