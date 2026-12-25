@@ -6,6 +6,17 @@
 <title>Awesome webOS catalog</title>
 <meta name="description" content="Community app catalog for LG webOS TVs, ready to add to Homebrew Channel.">
 <meta name="theme-color" content="#10122a">
+<link rel="canonical" href="https://tolgakurtuluss.github.io/awesome-webos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Awesome webOS">
+<meta property="og:title" content="Awesome webOS catalog">
+<meta property="og:description" content="Community apps for LG webOS TVs, rebuilt every week and ready to add to Homebrew Channel.">
+<meta property="og:url" content="https://tolgakurtuluss.github.io/awesome-webos/">
+<meta property="og:image" content="https://tolgakurtuluss.github.io/awesome-webos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Awesome webOS: community apps for LG webOS TVs">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="pwa-192.png">
@@ -18,7 +29,7 @@ try { var t = localStorage.getItem("theme"); if (t) document.documentElement.set
 <style>
 :root{
   --bg:#10122a;--surface:#191c3a;--surface-2:#222650;--line:#2e3366;
-  --ink:#f1f2ff;--dim:#abaed8;--faint:#7b7fae;
+  --ink:#f1f2ff;--dim:#abaed8;--faint:#8e92c0;
   --pri:#ffc65c;--pri-ink:#2a1d00;--pri-soft:rgba(255,198,92,.14);
   --off:#67c7ff;--off-soft:rgba(103,199,255,.14);
   --shadow:0 10px 30px rgba(0,0,0,.35);
@@ -26,7 +37,7 @@ try { var t = localStorage.getItem("theme"); if (t) document.documentElement.set
 }
 :root[data-theme="light"]{
   --bg:#f5f4fb;--surface:#ffffff;--surface-2:#eeedf7;--line:#e1dfef;
-  --ink:#17183a;--dim:#51567f;--faint:#8b8eb0;
+  --ink:#17183a;--dim:#51567f;--faint:#666990;
   --pri:#a45f00;--pri-ink:#ffffff;--pri-soft:rgba(234,150,20,.14);
   --off:#0a6fb0;--off-soft:rgba(10,111,176,.10);
   --shadow:0 10px 30px rgba(30,30,80,.12);
@@ -35,7 +46,7 @@ try { var t = localStorage.getItem("theme"); if (t) document.documentElement.set
 @media (prefers-color-scheme:light){
   :root:not([data-theme="dark"]){
     --bg:#f5f4fb;--surface:#ffffff;--surface-2:#eeedf7;--line:#e1dfef;
-    --ink:#17183a;--dim:#51567f;--faint:#8b8eb0;
+    --ink:#17183a;--dim:#51567f;--faint:#666990;
     --pri:#a45f00;--pri-ink:#ffffff;--pri-soft:rgba(234,150,20,.14);
     --off:#0a6fb0;--off-soft:rgba(10,111,176,.10);
     --shadow:0 10px 30px rgba(30,30,80,.12);
@@ -47,20 +58,23 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-app
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+/* Older TV browsers (webOS 5 and 6) have no :focus-visible, so :focus is the fallback
+   and the second rule, which they skip, removes it again for mouse clicks elsewhere. */
+:focus{outline:3px solid var(--pri);outline-offset:2px}
+:focus:not(:focus-visible){outline:none}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* Top bar */
-.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;padding:12px clamp(16px,3vw,32px);background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;padding:12px 24px;padding:12px clamp(16px,3vw,32px);padding-top:max(12px,env(safe-area-inset-top));padding-left:max(clamp(16px,3vw,32px),env(safe-area-inset-left));padding-right:max(clamp(16px,3vw,32px),env(safe-area-inset-right));transition:transform .25s;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar>*+*{margin-left:14px}
 .brand{display:flex;align-items:center;text-decoration:none;flex:none}
 .brand img{width:36px;height:36px;border-radius:10px;margin-right:10px}
 .brand b{font-size:1.05rem;letter-spacing:-.01em}
 .search{position:relative;flex:1;max-width:520px}
 .search svg{position:absolute;left:14px;top:50%;margin-top:-10px;color:var(--faint);pointer-events:none}
-.search input{width:100%;padding:10px 14px 10px 42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);outline:none}
+.search input{width:100%;padding:10px 14px 10px 42px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);outline:none}
 .search input:focus{border-color:var(--pri)}
 .search kbd{position:absolute;right:10px;top:50%;margin-top:-11px;padding:1px 7px;border:1px solid var(--line);border-radius:6px;color:var(--faint);font:12px/20px system-ui}
 .bar .spacer{flex:1}
@@ -79,11 +93,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .btn.pri:hover{filter:brightness(1.06)}
 .btn svg{margin-right:8px}
 
-.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,32px) 56px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px 56px;padding:0 clamp(16px,3vw,32px) 56px;padding-left:max(clamp(16px,3vw,32px),env(safe-area-inset-left));padding-right:max(clamp(16px,3vw,32px),env(safe-area-inset-right));padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 
 /* Intro */
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-gap:28px;align-items:start;padding:36px 0 28px}
-.intro h1{margin:0 0 10px;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+.intro h1{margin:0 0 10px;font-size:3rem;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.04;letter-spacing:-.035em;font-weight:800}
 .intro .lead{margin:0 0 18px;max-width:52ch;color:var(--dim);font-size:1.02rem}
 .facts{display:flex;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}
 .facts li{margin:0 22px 8px 0}
@@ -101,9 +115,12 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .steps li:before{content:counter(s);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--pri-soft);color:var(--pri);font-weight:700;font-size:.85rem;text-align:center;line-height:26px}
 .steps li strong{color:var(--ink)}
 .addr{display:flex;align-items:stretch;margin-top:10px}
-.addr code{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--bg);color:var(--pri);font:700 clamp(.85rem,2vw,1.15rem)/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addr code{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--bg);color:var(--pri);font:700 1rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font:700 clamp(.85rem,2vw,1.15rem)/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .addr .btn{border-radius:0 12px 12px 0}
 .full{margin:10px 0 0;font-size:.82rem;color:var(--faint)}
+.tvapp{display:flex;align-items:flex-start;margin:6px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:.88rem}
+.tvapp svg{margin:1px 10px 0 0;color:var(--pri)}
+.tvapp a{color:var(--ink);font-weight:600}
 .full button{padding:0;border:0;background:none;color:var(--dim);text-decoration:underline;text-underline-offset:2px}
 
 /* Section heads */
@@ -129,7 +146,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--bg)}
 .seg button{padding:5px 12px;border:0;border-radius:8px;background:none;color:var(--dim);font-size:.88rem;white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);font-weight:600}
-.tools select{padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.tools select{font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .tools .clear{margin-left:auto}
 
 /* Shelves and grid */
@@ -138,14 +155,20 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .shelf-h .ic{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin-right:10px;border-radius:10px;background:rgba(var(--c),.16);color:rgb(var(--c))}
 .shelf-h h3{margin:0;font-size:1.1rem}
 .shelf-h span{margin-left:10px;color:var(--faint);font-size:.9rem}
-.shelf-h button{margin-left:auto;padding:6px 12px;border:0;border-radius:10px;background:none;color:rgb(var(--c));font-weight:600}
-.shelf-h button:hover{background:rgba(var(--c),.12)}
+.more{display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;padding:11px 16px;border:1px dashed rgba(var(--c),.55);border-radius:14px;background:rgba(var(--c),.06);color:rgb(var(--c));font-weight:600}
+.more:hover{background:rgba(var(--c),.12)}
+.more svg{margin-left:8px;transition:transform .2s}
+.more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.back{display:inline-flex;align-items:center;margin-bottom:6px;padding:4px 10px 4px 6px;border:0;border-radius:10px;background:none;color:var(--dim);font-weight:600;font-size:.9rem}
+.back:hover{background:var(--surface);color:var(--ink)}
+.back svg{width:18px;height:18px;margin-right:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-gap:12px}
 
 .app{position:relative;display:flex;align-items:flex-start;width:100%;padding:14px 14px 14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-align:left;overflow:hidden;transition:border-color .15s,background .15s}
 .app:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:rgb(var(--c))}
 .app:hover{border-color:var(--faint)}
-.app:focus-visible{outline:none;border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
+.app:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
+.app:focus:not(:focus-visible){border-color:var(--line);box-shadow:none}
 .app img{width:56px;height:56px;margin-right:14px;border-radius:14px;object-fit:contain;background:var(--surface-2);flex:none}
 .app .body{flex:1;min-width:0}
 .app .t{display:flex;align-items:center}
@@ -184,11 +207,11 @@ footer nav a{margin-left:18px}
 footer nav a:first-child{margin-left:0}
 
 /* Detail drawer */
-dialog{margin:0 0 0 auto;width:min(600px,100vw);height:100%;max-height:none;max-width:none;padding:0;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink)}
+dialog{margin:0 0 0 auto;width:600px;max-width:100%;width:min(600px,100vw);height:100%;height:100dvh;max-height:none;max-width:none;padding:0;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(6,7,20,.6)}
 dialog[open]{display:flex;flex-direction:column;animation:slide .22s ease-out}
 @keyframes slide{from{transform:translateX(40px);opacity:0}}
-.dh{display:flex;align-items:center;padding:22px 22px 16px}
+.dh{display:flex;align-items:center;padding:22px 22px 16px;padding-top:max(22px,env(safe-area-inset-top));padding-right:max(22px,env(safe-area-inset-right))}
 .dh img{width:76px;height:76px;margin-right:16px;border-radius:18px;object-fit:contain;background:var(--surface-2);flex:none}
 .dh .meta{flex:1;min-width:0}
 .dh .kicker{display:flex;align-items:center;margin-bottom:4px;color:rgb(var(--c));font-size:.85rem;font-weight:600}
@@ -197,9 +220,9 @@ dialog[open]{display:flex;flex-direction:column;animation:slide .22s ease-out}
 .dh .close{align-self:flex-start}
 .da{display:flex;flex-wrap:wrap;padding:0 22px 16px;border-bottom:1px solid var(--line)}
 .da>*{margin:0 10px 6px 0}
-iframe{flex:1;width:100%;border:0;background:var(--surface)}
+iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(safe-area-inset-bottom)}
 
-.toast{position:fixed;left:50%;bottom:24px;z-index:9;padding:10px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;opacity:0;transform:translate(-50%,16px);transition:.2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:9;padding:10px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;opacity:0;transform:translate(-50%,16px);transition:.2s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 .star .n{margin-left:8px;padding-left:8px;border-left:1px solid var(--line);font-variant-numeric:tabular-nums}
@@ -228,6 +251,20 @@ iframe{flex:1;width:100%;border:0;background:var(--surface)}
   dialog{width:100vw;border-left:0}
 }
 @media (min-width:761px){.switch .lbl-short{display:none}}
+/* Touch screens: controls at least 44px tall so they are easy to hit. */
+@media (pointer:coarse){
+  .iconbtn{width:44px;height:44px}
+  .btn{min-height:44px}
+  .seg button{min-height:40px;padding:8px 14px}
+  .tools select{min-height:40px}
+  .back{min-height:40px}
+  .full button{padding:8px 0}
+  .switch{min-height:44px}
+}
+/* On phones the bar slides away while scrolling down and comes back on the way up. */
+@media (max-width:760px){
+  .bar.away{transform:translateY(-100%)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -273,6 +310,7 @@ iframe{flex:1;width:100%;border:0;background:var(--surface)}
           <p class="full">Or use the full address: <button id="copy-full"></button></p>
         </li>
       </ol>
+      <p class="tvapp"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M9 20h6"/></svg><span>Prefer to browse on the TV? <a href="https://github.com/tolgakurtuluss/awesome-webos/tree/main/tv-app#readme">Get the Awesome webOS TV app</a>. It shows this catalog with the remote and adds it to Homebrew Channel for you.</span></p>
     </aside>
   </section>
 
@@ -282,7 +320,7 @@ iframe{flex:1;width:100%;border:0;background:var(--surface)}
   </section>
 
   <section aria-labelledby="view-h">
-    <div class="head"><div><h2 id="view-h">All apps</h2><p id="view-sub"></p></div></div>
+    <div class="head"><div><button class="back" id="back" hidden></button><h2 id="view-h">All apps</h2><p id="view-sub"></p></div></div>
     <div class="tools" role="group" aria-label="Filters">
       <div class="grp"><label class="t">Root</label><div class="seg" id="f-root"></div></div>
       <div class="grp" id="src-grp" hidden><label class="t">Source</label><div class="seg" id="f-src"></div></div>
@@ -298,6 +336,7 @@ iframe{flex:1;width:100%;border:0;background:var(--surface)}
     <nav>
       <a href="https://github.com/tolgakurtuluss/awesome-webos/blob/main/SAFETY.md">Safety notes</a>
       <a href="https://github.com/tolgakurtuluss/awesome-webos/blob/main/CATALOG.md">Add your app</a>
+      <a href="https://github.com/tolgakurtuluss/awesome-webos/tree/main/tv-app#readme">TV app</a>
       <a href="https://github.com/tolgakurtuluss/awesome-webos">GitHub</a>
     </nav>
   </footer>
@@ -315,7 +354,9 @@ iframe{flex:1;width:100%;border:0;background:var(--surface)}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-// Written for older TV browsers too: no optional chaining, no replaceChildren.
+// Written to run in the TV browsers of webOS 5 and later (Chromium 68+) as well as current ones:
+// no optional chaining, no replaceChildren, and CSS fallbacks for clamp(), min() and :focus-visible.
+// webOS 3 and 4 browsers lack fetch or CSS grid; the Awesome webOS TV app covers those TVs.
 var ICONS = {
   all: '<path d="M4 5h16M4 12h16M4 19h10"/>',
   multimedia: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
@@ -328,7 +369,9 @@ var ICONS = {
   utility: '<path d="M14.7 6.3a4.5 4.5 0 0 0 5.2 5.9l-8.4 8.4a2.1 2.1 0 0 1-3-3l8.4-8.4a4.5 4.5 0 0 1-2.2-2.9z"/>',
   system: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>',
   internet: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-  fresh: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5v4M17 17.5h4"/>'
+  fresh: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5v4M17 17.5h4"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  back: '<path d="M15 18l-6-6 6-6"/>'
 };
 // Category order, display names, colour (r,g,b) and a one-line description.
 var CATS = [
@@ -378,6 +421,7 @@ var state = {
   official: params.has("official") ? params.get("official") === "1" : store("official") === "1"
 };
 var awesome = [], official = [], officialLoaded = false, officialAvailable = true;
+var expanded = {}; // shelves opened with "Show all" on the All apps view
 
 /* Copy buttons */
 var catalogUrl = new URL("apps.json", location.href).href;
@@ -407,6 +451,10 @@ paintThemeBtn();
 /* Helpers for app data */
 function slugOf(a) { var u = a.fullDescriptionUrl || "", i = u.indexOf("/apps/"); return a.source === "official" ? "official-" + a.id : (i >= 0 ? u.slice(i + 6).split("/")[0] : a.id); }
 function count(n) { return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k" : String(n); }
+function day(iso) {
+  var d = new Date(iso + "T12:00:00Z");
+  return isNaN(d) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
 function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
 function rootTag(m) {
   var r = { "true": ["t-root", "Root"], "false": ["t-noroot", "No root"], "optional": ["t-opt", "Root optional"] }[String(m.rootRequired)];
@@ -422,6 +470,7 @@ function tags(a, full) {
                                                              textContent: full ? a.downloads.toLocaleString() + " downloads" : "\u2193 " + count(a.downloads) }));
   out.push(rootTag(m));
   if (full && a.webos) out.push(el("span", { className: "tag t-os", textContent: "webOS " + a.webos }));
+  if (full && a.updated) out.push(el("span", { className: "tag t-os", title: "When this version reached the catalog", textContent: "Updated " + day(a.updated) }));
   return out.filter(Boolean);
 }
 function img(src) {
@@ -510,6 +559,10 @@ function renderResults() {
   var info = state.cat ? catInfo(state.cat) : ALL;
   $("view-h").textContent = state.q ? "Results for “" + state.q + "”" : info.name;
   $("view-sub").textContent = list.length === 1 ? "1 app" : list.length + " apps";
+  // In a category or a search there is a clear way back to the full list.
+  var back = $("back");
+  back.hidden = !(state.cat || state.q);
+  if (!back.hidden) setKids(back, [icon("back"), document.createTextNode("All apps")]);
   var box = $("results");
   if (!list.length) {
     setKids(box, [el("div", { className: "empty" },
@@ -525,23 +578,41 @@ function renderResults() {
       .concat(Object.keys(groups).filter(function (s) { return !CAT[s]; }));
     // Recently added or updated apps come first, newest on top.
     var fresh = list.filter(function (a) { return a.fresh; }).sort(function (a, b) { return a.freshDate < b.freshDate ? 1 : a.freshDate > b.freshDate ? -1 : 0; });
-    var freshShelf = fresh.length ? el("section", { className: "shelf", style: "--c:255,95,143" },
-      el("div", { className: "shelf-h" }, el("span", { className: "ic" }, icon("fresh")), el("h3", { textContent: "New and updated" }),
-        el("span", { textContent: "last " + FRESH_DAYS + " days" })),
-      el("div", { className: "grid" }, fresh.slice(0, SHELF_SIZE).map(card))) : null;
+    var freshShelf = fresh.length ? shelf("fresh", "New and updated", "255,95,143", "fresh", fresh, "last " + FRESH_DAYS + " days") : null;
     setKids(box, [freshShelf].concat(order.map(function (slug) {
       var c = catInfo(slug), items = groups[slug];
-      return el("section", { className: "shelf", style: "--c:" + c.rgb },
-        el("div", { className: "shelf-h" }, el("span", { className: "ic" }, icon(slug)), el("h3", { textContent: c.name }),
-          el("span", { textContent: items.length + (items.length === 1 ? " app" : " apps") }),
-          items.length > SHELF_SIZE ? el("button", { textContent: "See all " + items.length, onclick: function () { state.cat = slug; update(true); } }) : null),
-        el("div", { className: "grid" }, items.slice(0, SHELF_SIZE).map(card)));
+      return shelf(slug, c.name, c.rgb, slug, items, items.length + (items.length === 1 ? " app" : " apps"));
     })));
     return;
   }
   var grid = el("div", { className: "grid" });
   setKids(grid, list.map(card));
   setKids(box, [grid]);
+}
+/* A shelf shows its first few apps. "Show all" opens the rest right there, and
+   "Show fewer" folds them away again, so you never lose your place on the page. */
+function shelf(key, title, rgb, iconName, items, note) {
+  var open = !!expanded[key], extra = items.length - SHELF_SIZE;
+  var grid = el("div", { className: "grid" }, (open ? items : items.slice(0, SHELF_SIZE)).map(card));
+  var more = null;
+  if (extra > 0) {
+    var chev = icon("chevron");
+    more = el("button", { className: "more", ariaExpanded: String(open),
+                          onclick: function () {
+                            expanded[key] = !open;
+                            var top = sec.getBoundingClientRect().top;
+                            renderResults();
+                            // Folding a long shelf away keeps its heading on screen.
+                            if (open) { var again = document.getElementById("shelf-" + key); if (again && top < 0) again.scrollIntoView({ block: "start" }); }
+                            var btn = document.querySelector("#shelf-" + key + " .more"); if (btn) btn.focus();
+                          } },
+      open ? "Show fewer" : "Show all " + items.length + " " + (key === "fresh" ? "new and updated apps" : title.toLowerCase()), chev);
+  }
+  var sec = el("section", { className: "shelf", id: "shelf-" + key, style: "--c:" + rgb },
+    el("div", { className: "shelf-h" }, el("span", { className: "ic" }, icon(iconName)), el("h3", { textContent: title }),
+      el("span", { textContent: note })),
+    grid, more);
+  return sec;
 }
 function syncUrl() {
   var u = new URL(location.href), p = u.searchParams;
@@ -556,6 +627,7 @@ function update(scrollToResults) {
 }
 function clearAll() { state.cat = ""; state.q = ""; state.root = "any"; state.sort = "name"; state.src = "all"; $("q").value = ""; update(); }
 $("clear").onclick = clearAll;
+$("back").onclick = function () { state.cat = ""; state.q = ""; $("q").value = ""; update(true); };
 $("f-sort").onchange = function () { state.sort = this.value; update(); };
 $("q").value = state.q;
 $("q").addEventListener("input", function () { state.q = this.value.trim(); update(); });
@@ -611,13 +683,27 @@ $("d-close").onclick = function () { $("dlg").close(); };
 $("dlg").addEventListener("close", function () { history.replaceState(history.state, "", location.pathname + location.search); });
 $("dlg").addEventListener("click", function (e) { if (e.target === $("dlg")) $("dlg").close(); });
 
+/* Phones: the top bar slides away while you scroll down and returns when you scroll up,
+   so the list gets the whole screen. It stays while the search box is in use. */
+(function () {
+  var bar = document.querySelector(".bar"), last = pageYOffset, small = matchMedia("(max-width:760px)");
+  addEventListener("scroll", function () {
+    var y = pageYOffset, d = y - last;
+    if (!small.matches || document.activeElement === $("q") || y < 80) bar.classList.remove("away");
+    else if (d > 6) bar.classList.add("away");
+    else if (d < -6) bar.classList.remove("away");
+    if (Math.abs(d) > 6 || y < 80) last = y;
+  }, { passive: true });
+  $("q").addEventListener("focus", function () { bar.classList.remove("away"); });
+})();
+
 /* Keyboard and TV remote: "/" to search, arrow keys move to the nearest card */
 addEventListener("keydown", function (e) {
   if (e.key === "/" && document.activeElement !== $("q") && !$("dlg").open) { e.preventDefault(); $("q").focus(); return; }
   var t = document.activeElement, dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-  if (!dir || !t || !t.classList || !(t.classList.contains("app") || t.classList.contains("cat"))) return;
+  if (!dir || !t || !t.classList || !(t.classList.contains("app") || t.classList.contains("cat") || t.classList.contains("more"))) return;
   var r0 = t.getBoundingClientRect(), x0 = r0.left + r0.width / 2, y0 = r0.top + r0.height / 2, best = null, bestD = 1e9;
-  document.querySelectorAll(".app,.cat:not([disabled])").forEach(function (n) {
+  Array.prototype.forEach.call(document.querySelectorAll(".app,.cat:not([disabled]),.more"), function (n) {
     if (n === t) return;
     var r = n.getBoundingClientRect(), dx = r.left + r.width / 2 - x0, dy = r.top + r.height / 2 - y0;
     if (dir[0] && Math.sign(dx) !== dir[0] || dir[0] && Math.abs(dy) > r0.height / 2) return;
@@ -646,6 +732,7 @@ Promise.all([
     p.source = "awesome";
     if (typeof dl[slugOf(p)] === "number") p.downloads = dl[slugOf(p)];
     var h = hist[slugOf(p)];
+    if (h) p.updated = h.updated || h.added || "";
     if (h && h.added && h.added >= since) { p.fresh = "new"; p.freshDate = h.added; }
     else if (h && h.updated && h.updated >= since) { p.fresh = "updated"; p.freshDate = h.updated; }
     return p;
