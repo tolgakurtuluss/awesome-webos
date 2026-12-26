@@ -103,9 +103,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .facts li{margin:0 22px 8px 0}
 .facts b{display:block;font-size:1.6rem;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .facts span{color:var(--faint);font-size:.85rem}
-.contrib{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border:1px dashed var(--line);border-radius:14px}
-.contrib p{margin:0 12px 0 0;color:var(--dim);font-size:.9rem}
-.contrib strong{color:var(--ink)}
+hr.sep{height:0;margin:8px 0 28px;border:0;border-top:1px solid var(--line)}
 
 .setup{padding:22px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
 .setup h2{margin:0 0 4px;font-size:1.1rem}
@@ -236,7 +234,14 @@ dialog::backdrop{background:rgba(6,7,20,.6)}
 .add-src input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--bg);color:var(--ink);outline:none}
 .add-src .btn{border-radius:0 12px 12px 0}
 .src-note{color:var(--dim);font-size:.88rem;margin:6px 0 0}
-#sources .n{margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--off-soft);color:var(--off);font-size:.78rem}
+.gear{position:relative;margin-left:10px}
+.gear .n{position:absolute;top:-4px;right:-4px;min-width:18px;padding:1px 5px;border-radius:999px;background:var(--off);color:var(--bg);font-size:.7rem;font-weight:700;line-height:16px;text-align:center}
+#src-dlg{width:440px;width:min(440px,100vw)}
+#src-dlg hr{height:0;margin:24px 0 18px;border:0;border-top:1px solid var(--line)}
+.set-h{margin:0 0 4px;font-size:1rem}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;color:var(--dim);font-size:.92rem}
+.set-row span{margin-right:12px}
+.add-app{margin-top:12px}
 dialog[open]{display:flex;flex-direction:column;animation:slide .22s ease-out}
 @keyframes slide{from{transform:translateX(40px);opacity:0}}
 .dh{display:flex;align-items:center;padding:22px 22px 16px;padding-top:max(22px,env(safe-area-inset-top));padding-right:max(22px,env(safe-area-inset-right))}
@@ -306,27 +311,16 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
     <kbd>/</kbd>
   </label>
   <span class="spacer"></span>
-  <label class="switch" title="Also show apps from the official Homebrew Channel repository">
-    <input type="checkbox" id="official">
-    <span class="track"></span>
-    <span class="lbl-long">Official Homebrew apps</span><span class="lbl-short">Official</span>
-  </label>
-  <button class="btn" id="sources" title="Add other app repositories, like the ones you add to Homebrew Channel"><span class="lbl-long">More sources</span><span class="lbl-short">Sources</span><span class="n" id="sources-n" hidden></span></button>
-  <button class="iconbtn" id="theme" aria-label="Switch colour theme"></button>
   <a class="btn star" id="star" href="https://github.com/tolgakurtuluss/awesome-webos" target="_blank" rel="noopener" title="Star Awesome webOS on GitHub"><svg class="i" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="lbl">Star on GitHub</span><span class="n" id="star-n" hidden></span></a>
-  <button class="btn" id="install" hidden>Install app</button>
+  <button class="iconbtn gear" id="sources" aria-label="Settings" title="Settings: app sources, theme and more"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="n" id="sources-n" hidden></span></button>
 </header>
 
 <div class="wrap">
   <section class="intro">
     <div>
       <h1>Apps for your LG&nbsp;webOS&nbsp;TV</h1>
-      <p class="lead">Community apps collected from the Awesome webOS list and rebuilt every week from each project's own GitHub release. Turn on official Homebrew apps to browse both catalogs in one place.</p>
+      <p class="lead">Community apps collected from the Awesome webOS list and rebuilt automatically from each project's own GitHub release. Official Homebrew apps and other app sources can be added in Settings.</p>
       <ul class="facts" id="facts"></ul>
-      <div class="contrib">
-        <p><strong>Want your app here?</strong> Publish a release with an .ipk and add it to the list.</p>
-        <a class="btn" href="https://github.com/tolgakurtuluss/awesome-webos/blob/main/CATALOG.md">How to add your app</a>
-      </div>
     </div>
     <aside class="setup" aria-labelledby="setup-h">
       <h2 id="setup-h">Add this catalog to Homebrew Channel</h2>
@@ -343,10 +337,14 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
     </aside>
   </section>
 
+  <hr class="sep">
+
   <section aria-labelledby="cats-h">
     <div class="head"><div><h2 id="cats-h">Browse by category</h2><p id="cats-sub">Pick a category to see every app in it.</p></div></div>
     <div class="cats" id="cats"></div>
   </section>
+
+  <hr class="sep">
 
   <section aria-labelledby="view-h">
     <div class="head"><div><button class="back" id="back" hidden></button><h2 id="view-h">All apps</h2><p id="view-sub"></p></div></div>
@@ -360,6 +358,8 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
     </div>
     <div id="results" aria-live="polite"></div>
   </section>
+
+  <hr class="sep">
 
   <footer>
     <span>Unofficial and not security-audited. Read the safety notes before you install anything.</span>
@@ -384,14 +384,26 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
 <div id="pop" aria-hidden="true"></div>
 <dialog id="src-dlg" aria-labelledby="src-title">
   <div class="dh">
-    <div class="meta"><div class="kicker">Other app directories</div><h2 id="src-title">App sources</h2></div>
+    <div class="meta"><h2 id="src-title">Settings</h2></div>
     <button class="iconbtn close" id="src-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sl">
-    <p class="src-note">Repositories in Homebrew Channel's format, shown together with this catalog. An app that is in more than one shows once. They are run by other people and not checked by Awesome webOS.</p>
+    <h3 class="set-h">App sources</h3>
+    <p class="src-note">Awesome webOS comes first, then the official Homebrew apps, then other repositories in Homebrew Channel's format. Each app shows once. Other sources are run by other people and not checked by Awesome webOS.</p>
+    <input type="checkbox" id="official" hidden>
     <div id="src-list"></div>
-    <form class="add-src" id="add-src"><input id="src-url" type="url" placeholder="https://example.github.io/repo.json" required><button class="btn" type="submit">Add</button></form>
+    <form class="add-src" id="add-src"><input id="src-url" type="url" placeholder="https://example.github.io/repo.json" aria-label="Address of another app source" required><button class="btn" type="submit">Add</button></form>
     <p class="src-note">To install from a source on the TV, add the same address in Homebrew Channel or the Awesome webOS TV app.</p>
+
+    <hr>
+    <h3 class="set-h">Appearance</h3>
+    <div class="set-row"><span>Theme</span><button class="btn" id="theme"></button></div>
+    <div class="set-row" id="install-row" hidden><span>Use this catalog like an app, from your home screen or dock.</span><button class="btn" id="install">Install app</button></div>
+
+    <hr>
+    <h3 class="set-h">Want your app here?</h3>
+    <p class="src-note">Publish a release with an .ipk, then add your app to the list.</p>
+    <a class="btn add-app" href="https://github.com/tolgakurtuluss/awesome-webos/blob/main/CATALOG.md" target="_blank" rel="noopener">How to add your app</a>
   </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -491,8 +503,9 @@ document.addEventListener("click", function (e) {
 function currentTheme() { var t = document.documentElement.getAttribute("data-theme"); return t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); }
 function paintThemeBtn() {
   var light = currentTheme() === "light", b = $("theme");
-  b.innerHTML = light ? '<svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'
-                      : '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+  b.innerHTML = (light ? '<svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'
+                       : '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>') +
+                '<span>' + (light ? "Use dark" : "Use light") + "</span>";
   b.setAttribute("aria-label", light ? "Use dark theme" : "Use light theme");
   var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = light ? "#f5f4fb" : "#10122a";
 }
@@ -787,7 +800,8 @@ function loadSource(src) {
     });
 }
 function renderSourceList() {
-  var on = sources.filter(function (s) { return s.on && ext[s.url]; }).length;
+  // The badge on the settings button counts the sources shown besides Awesome webOS.
+  var on = sources.filter(function (s) { return s.on && ext[s.url]; }).length + (state.official ? 1 : 0);
   $("sources-n").textContent = on; $("sources-n").hidden = !on;
   if (!$("src-dlg").open) return;
   var rows = [
@@ -1043,9 +1057,9 @@ function openFromHash() {
 /* PWA: offline support and install */
 if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 var deferred;
-addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; $("install").hidden = false; });
-$("install").onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; $("install").hidden = true; }); };
-addEventListener("appinstalled", function () { $("install").hidden = true; });
+addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; $("install-row").hidden = false; });
+$("install").onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; $("install-row").hidden = true; }); };
+addEventListener("appinstalled", function () { $("install-row").hidden = true; });
 </script>
 </body>
 </html>
