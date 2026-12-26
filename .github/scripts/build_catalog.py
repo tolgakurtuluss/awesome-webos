@@ -155,6 +155,40 @@ def write_description(slug, repo, category, desc, asset, label, root_value):
         f.write("\n".join(head) + "\n<hr>\n" + body)
 
 
+
+# Pictures for the TV app's screenshot strip: images in the project's README, without badges,
+# logos drawn as SVG or tiny icons. GitHub's HTML README already makes every link absolute.
+IMG = re.compile(r"<img\b[^>]*?\bsrc=\"([^\"]+)\"[^>]*>", re.I)
+NOT_SHOT = re.compile(r"shields\.io|badge|badgen|\.svg(\?|$)|actions/workflows|buymeacoffee|ko-fi|paypal|discord|"
+                      r"star-history|contrib\.rocks|/logo|logo[-_.]|icon[-_.]|favicon", re.I)
+
+
+def screenshots(repo, limit=6):
+    shots = []
+    for tag in IMG.finditer(readme_html(repo)):
+        src = html.unescape(tag.group(1))
+        size = re.search(r"\bwidth=\"(\d+)", tag.group(0))
+        if not src.startswith("https://") or NOT_SHOT.search(src) or (size and int(size.group(1)) < 200):
+            continue
+        if src not in shots:
+            shots.append(src)
+        if len(shots) == limit:
+            break
+    return shots
+
+
+def plain_notes(md, limit=1200):
+    """A release's notes as short plain text: Markdown marks and links taken out."""
+    text = re.sub(r"<!--.*?-->|<[^>]+>", "", md or "", flags=re.S)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"(?m)^\s{0,3}#{1,6}\s*", "", text)
+    text = re.sub(r"(\*\*|__|`)", "", text)
+    text = re.sub(r"(?m)^\s*[*+]\s+", "- ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text.replace("\r", "")).strip()
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + " …"
+
+
 ARCH = re.compile(r"aarch64|arm64|armv7\w*|armhf|arm|x86[_-]?64|amd64|x64|x86|i386|mips|all|noarch", re.I)
 
 
@@ -239,6 +273,7 @@ official_list = official_packages()
 official = {p["id"] for p in official_list or []}
  
 packages, seen, notes, used, jobs, multi, built = [], {}, [], set(), [], [], []
+store = {}  # extra details for the TV app (store.json); Homebrew Channel never reads it
 counts, repo_counts = {}, {}  # GitHub's .ipk download counts (all sources, not only this catalog)
 for e in report:
     if e.get("status") not in ("ok", "multiple"):
@@ -326,6 +361,10 @@ for e, a, label in jobs:
     if label:
         pkg["variant"] = label
     packages.append(pkg)
+    store[slug] = {k: v for k, v in {
+        "repo": repo, "stars": e.get("stars"), "license": e.get("license"), "pushed": (e.get("pushed") or "")[:10] or None,
+        "released": (e.get("published") or "")[:10] or None, "tag": e.get("tag"), "notes": plain_notes(e.get("notes")) or None,
+        "screenshots": screenshots(repo) or None}.items() if v is not None}
     built.append((slug, cached["version"]))
     if isinstance(e.get("downloads"), int):
         counts[slug] = e["downloads"]
@@ -399,6 +438,9 @@ def short(n):
     return str(n)
 
 
+# Stars, licence, release notes and screenshots for the Awesome webOS TV app, by catalog slug.
+with open(f"{SITE}/store.json", "w", encoding="utf-8") as f:
+    json.dump({"updated": today, "apps": store}, f, ensure_ascii=False, separators=(",", ":"))
 with open(f"{SITE}/downloads-badge.json", "w", encoding="utf-8") as f:
     json.dump({"schemaVersion": 1, "label": "app downloads", "message": short(total), "color": "blueviolet"}, f)
 # Sitede isteğe bağlı gösterilen resmi depo uygulamaları (Homebrew Channel bunu okumaz).

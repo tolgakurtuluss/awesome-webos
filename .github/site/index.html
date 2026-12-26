@@ -209,6 +209,19 @@ footer nav a:first-child{margin-left:0}
 /* Detail drawer */
 dialog{margin:0 0 0 auto;width:600px;max-width:100%;width:min(600px,100vw);height:100%;height:100dvh;max-height:none;max-width:none;padding:0;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(6,7,20,.6)}
+#src-dlg .sl{flex:1;overflow:auto;padding:4px 22px 22px}
+.src{display:flex;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.src .tx{flex:1;min-width:0;margin-right:12px}
+.src b{display:block}
+.src small{display:block;color:var(--faint);font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src .st{color:var(--dim);font-size:.82rem;margin-top:2px}
+.src .st.err{color:var(--root,#e5567a)}
+.src .rm{margin-left:8px;padding:6px 10px;font-size:.82rem}
+.add-src{display:flex;margin-top:18px}
+.add-src input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--bg);color:var(--ink);outline:none}
+.add-src .btn{border-radius:0 12px 12px 0}
+.src-note{color:var(--dim);font-size:.88rem;margin:6px 0 0}
+#sources .n{margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--off-soft);color:var(--off);font-size:.78rem}
 dialog[open]{display:flex;flex-direction:column;animation:slide .22s ease-out}
 @keyframes slide{from{transform:translateX(40px);opacity:0}}
 .dh{display:flex;align-items:center;padding:22px 22px 16px;padding-top:max(22px,env(safe-area-inset-top));padding-right:max(22px,env(safe-area-inset-right))}
@@ -283,6 +296,7 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
     <span class="track"></span>
     <span class="lbl-long">Official Homebrew apps</span><span class="lbl-short">Official</span>
   </label>
+  <button class="btn" id="sources" title="Add other app repositories, like the ones you add to Homebrew Channel"><span class="lbl-long">More sources</span><span class="lbl-short">Sources</span><span class="n" id="sources-n" hidden></span></button>
   <button class="iconbtn" id="theme" aria-label="Switch colour theme"></button>
   <a class="btn star" id="star" href="https://github.com/tolgakurtuluss/awesome-webos" target="_blank" rel="noopener" title="Star Awesome webOS on GitHub"><svg class="i" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="lbl">Star on GitHub</span><span class="n" id="star-n" hidden></span></a>
   <button class="btn" id="install" hidden>Install app</button>
@@ -350,6 +364,18 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
   </div>
   <div class="da" id="d-actions"></div>
   <iframe id="d-frame" title="App description" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+</dialog>
+<dialog id="src-dlg" aria-labelledby="src-title">
+  <div class="dh">
+    <div class="meta"><div class="kicker">Other app directories</div><h2 id="src-title">App sources</h2></div>
+    <button class="iconbtn close" id="src-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="sl">
+    <p class="src-note">Repositories in Homebrew Channel's format, shown together with this catalog. An app that is in more than one shows once. They are run by other people and not checked by Awesome webOS.</p>
+    <div id="src-list"></div>
+    <form class="add-src" id="add-src"><input id="src-url" type="url" placeholder="https://example.github.io/repo.json" required><button class="btn" type="submit">Add</button></form>
+    <p class="src-note">To install from a source on the TV, add the same address in Homebrew Channel or the Awesome webOS TV app.</p>
+  </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -421,6 +447,9 @@ var state = {
   official: params.has("official") ? params.get("official") === "1" : store("official") === "1"
 };
 var awesome = [], official = [], officialLoaded = false, officialAvailable = true;
+/* Other app directories: Homebrew Channel-style repositories that people add themselves. */
+var PRESET_SOURCES = [{ url: "https://itsrealm12c.github.io/repo.json", name: "itsRealM12C" }];
+var sources = [], ext = {}, extInfo = {};
 var expanded = {}; // shelves opened with "Show all" on the All apps view
 
 /* Copy buttons */
@@ -449,7 +478,11 @@ $("theme").onclick = function () { var t = currentTheme() === "light" ? "dark" :
 paintThemeBtn();
 
 /* Helpers for app data */
-function slugOf(a) { var u = a.fullDescriptionUrl || "", i = u.indexOf("/apps/"); return a.source === "official" ? "official-" + a.id : (i >= 0 ? u.slice(i + 6).split("/")[0] : a.id); }
+function slugOf(a) {
+  if (a.source === "ext") return "src-" + hashOf(a.srcUrl) + "-" + a.id + (a.variant ? "-" + a.variant : "");
+  var u = a.fullDescriptionUrl || "", i = u.indexOf("/apps/"); return a.source === "official" ? "official-" + a.id : (i >= 0 ? u.slice(i + 6).split("/")[0] : a.id);
+}
+function hashOf(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 function count(n) { return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k" : String(n); }
 function day(iso) {
   var d = new Date(iso + "T12:00:00Z");
@@ -482,13 +515,29 @@ function img(src) {
 function pool() {
   var list = awesome.slice();
   if (state.official && officialLoaded) list = list.concat(official);
+  var seen = {};
+  list.forEach(function (a) { seen[a.id + "|" + ((a.manifest || {}).ipkUrl || "")] = 1; });
+  sources.forEach(function (src) {
+    if (!src.on || !ext[src.url]) return;
+    ext[src.url].forEach(function (a) {
+      var k = a.id + "|" + (a.manifest.ipkUrl || "");
+      if (!seen[k]) { seen[k] = 1; list.push(a); }
+    });
+  });
   return list;
+}
+function activeSources() {
+  var out = [["all", "All"], ["awesome", "Awesome webOS"]];
+  if (state.official && officialLoaded) out.push(["official", "Official"]);
+  sources.forEach(function (src) { if (src.on && ext[src.url]) out.push(["ext:" + src.url, src.name]); });
+  return out;
 }
 function matches(a, ignoreCat) {
   var m = a.manifest || {};
   if (!ignoreCat && state.cat && a.category !== state.cat) return false;
-  if (state.official && state.src === "awesome" && a.source === "official") return false;
-  if (state.official && state.src === "official" && a.source !== "official") return false;
+  if (state.src === "awesome" && a.source !== "awesome") return false;
+  if (state.src === "official" && a.source !== "official") return false;
+  if (state.src.indexOf("ext:") === 0 && a.srcUrl !== state.src.slice(4)) return false;
   if (state.root === "root" && m.rootRequired !== true && m.rootRequired !== "optional") return false;
   if (state.root === "noroot" && m.rootRequired === true) return false;
   if (state.q) {
@@ -514,7 +563,8 @@ function card(a) {
     img(a.iconUri),
     el("span", { className: "body" },
       el("span", { className: "t" }, el("b", { textContent: a.title, title: a.title }),
-        a.source === "official" ? el("span", { className: "tag t-off", textContent: "Official" }) : null),
+        a.source === "official" ? el("span", { className: "tag t-off", textContent: "Official" }) :
+        a.source === "ext" ? el("span", { className: "tag t-off", textContent: a.srcName }) : null),
       el("span", { className: "d", textContent: a.shortDescription || "" }),
       el("span", { className: "tags" }, tags(a, false))));
   return b;
@@ -539,6 +589,8 @@ function renderFacts() {
   var f = [[awesome.length, "community apps"], [Object.keys(cats).length, "categories"]];
   if (typeof stats.total === "number") f.push([count(stats.total), "downloads on GitHub"]);
   if (officialLoaded) f.push([official.length, "official apps, optional"]);
+  var others = 0; sources.forEach(function (src) { if (src.on && ext[src.url]) others += ext[src.url].length; });
+  if (others) f.push([others, "apps from other sources"]);
   setKids($("facts"), f.map(function (x) { return el("li", {}, el("b", { textContent: x[0] }), el("span", { textContent: x[1] })); }));
 }
 function renderTools() {
@@ -548,10 +600,12 @@ function renderTools() {
     }));
   };
   seg("f-root", "root", [["any", "Any"], ["noroot", "Works without root"], ["root", "Needs root"]]);
-  seg("f-src", "src", [["all", "Both"], ["awesome", "Awesome webOS"], ["official", "Official"]]);
-  $("src-grp").hidden = !(state.official && officialLoaded);
+  var opts = activeSources();
+  if (!opts.some(function (o) { return o[0] === state.src; })) state.src = "all";
+  seg("f-src", "src", opts);
+  $("src-grp").hidden = opts.length < 3;
   $("f-sort").value = state.sort;
-  var dirty = state.root !== "any" || state.sort !== "name" || state.q || state.cat || (state.official && state.src !== "all");
+  var dirty = state.root !== "any" || state.sort !== "name" || state.q || state.cat || state.src !== "all";
   $("clear").hidden = !dirty;
 }
 function renderResults() {
@@ -618,7 +672,7 @@ function syncUrl() {
   var u = new URL(location.href), p = u.searchParams;
   var set = function (k, v, d) { if (v && v !== d) p.set(k, v); else p.delete(k); };
   set("category", state.cat); set("q", state.q); set("root", state.root, "any"); set("sort", state.sort, "name");
-  set("source", state.official ? state.src : "", "all"); set("official", state.official ? "1" : "");
+  set("source", state.src.indexOf("ext:") === 0 ? "" : state.src, "all"); set("official", state.official ? "1" : "");
   history.replaceState(history.state, "", u);
 }
 function update(scrollToResults) {
@@ -645,26 +699,114 @@ $("official").checked = state.official;
 $("official").onchange = function () {
   state.official = this.checked; store("official", this.checked ? "1" : "0");
   if (!state.official) state.src = "all";
-  (state.official ? loadOfficial() : Promise.resolve()).then(function () { renderFacts(); update(); });
+  (state.official ? loadOfficial() : Promise.resolve()).then(function () { renderFacts(); update(); renderSourceList(); });
 };
+
+/* Other app directories */
+function loadSourceList() {
+  var saved = [];
+  try { saved = JSON.parse(store("sources") || "[]") || []; } catch (e) { saved = []; }
+  sources = PRESET_SOURCES.map(function (p) {
+    var s = saved.filter(function (x) { return x.url === p.url; })[0];
+    return { url: p.url, name: p.name, on: s ? !!s.on : false, preset: true };
+  });
+  saved.forEach(function (x) { if (x && x.url && !sources.some(function (y) { return y.url === x.url; })) sources.push({ url: x.url, name: x.name || hostOf(x.url), on: x.on !== false }); });
+}
+function saveSources() { store("sources", JSON.stringify(sources.map(function (s) { return { url: s.url, name: s.name, on: s.on }; }))); }
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
+function readRepo(d, url, name) {
+  var list = d && (Array.isArray(d) ? d : d.packages);
+  if (!list || !list.length) throw new Error("This address doesn't hold a webOS app repository.");
+  var abs = function (u) { try { return u ? new URL(u, url).href : null; } catch (e) { return null; } };
+  return list.filter(function (p) { return p && p.id && p.title; }).map(function (p) {
+    var m = p.manifest || {};
+    return { id: p.id, title: p.title, source: "ext", srcUrl: url, srcName: name, category: p.category || "utility",
+      iconUri: abs(p.iconUri || m.iconUri), shortDescription: (p.shortDescription || m.appDescription || "").slice(0, 200),
+      fullDescriptionUrl: abs(p.fullDescriptionUrl), variant: p.variant,
+      manifest: { version: m.version, ipkSize: m.ipkSize, rootRequired: m.rootRequired, sourceUrl: m.sourceUrl, ipkUrl: abs(m.ipkUrl) } };
+  });
+}
+function loadSource(src) {
+  extInfo[src.url] = { state: "loading" };
+  renderSourceList();
+  return fetch(src.url).then(function (r) { if (!r.ok) throw new Error("The address answered with error " + r.status + "."); return r.json(); })
+    .then(function (d) { ext[src.url] = readRepo(d, src.url, src.name); extInfo[src.url] = { state: "ok", n: ext[src.url].length }; })
+    .catch(function (e) {
+      var msg = e && e.message && /^(This address|The address)/.test(e.message) ? e.message : "Couldn't be read. The site may not let other pages read it.";
+      extInfo[src.url] = { state: "err", text: msg };
+      throw e;
+    });
+}
+function renderSourceList() {
+  var on = sources.filter(function (s) { return s.on && ext[s.url]; }).length;
+  $("sources-n").textContent = on; $("sources-n").hidden = !on;
+  if (!$("src-dlg").open) return;
+  var rows = [
+    el("div", { className: "src" }, el("div", { className: "tx" }, el("b", { textContent: "Awesome webOS" }), el("small", { textContent: catalogUrl }),
+      el("div", { className: "st", textContent: awesome.length + " apps, always on" })))
+  ];
+  var offRow = el("label", { className: "switch" }, el("input", { type: "checkbox", checked: state.official, onchange: function () { $("official").checked = this.checked; $("official").onchange(); } }), el("span", { className: "track" }));
+  rows.push(el("div", { className: "src" }, el("div", { className: "tx" }, el("b", { textContent: "Official Homebrew apps" }), el("small", { textContent: "repo.webosbrew.org" }),
+    el("div", { className: "st", textContent: state.official && officialLoaded ? official.length + " apps" : "Off" })), offRow));
+  sources.forEach(function (src) {
+    var info = extInfo[src.url] || {};
+    var st = !src.on ? "Off" : info.state === "loading" ? "Loading\u2026" : info.state === "err" ? info.text : info.state === "ok" ? info.n + " apps" : "";
+    var sw = el("label", { className: "switch" }, el("input", { type: "checkbox", checked: src.on, onchange: function () {
+      src.on = this.checked; saveSources();
+      if (src.on && !ext[src.url]) loadSource(src).catch(function () {}).then(function () { renderSourceList(); renderFacts(); update(); });
+      renderSourceList(); renderFacts(); update();
+    } }), el("span", { className: "track" }));
+    var rm = src.preset ? null : el("button", { className: "btn rm", textContent: "Remove", onclick: function () {
+      sources.splice(sources.indexOf(src), 1); delete ext[src.url]; saveSources(); renderSourceList(); renderFacts(); update();
+    } });
+    rows.push(el("div", { className: "src" }, el("div", { className: "tx" }, el("b", { textContent: src.name }), el("small", { textContent: src.url }),
+      el("div", { className: "st" + (info.state === "err" && src.on ? " err" : ""), textContent: st })), sw, rm));
+  });
+  setKids($("src-list"), rows);
+}
+$("sources").onclick = function () { $("src-dlg").showModal(); renderSourceList(); };
+$("src-close").onclick = function () { $("src-dlg").close(); };
+$("src-dlg").addEventListener("click", function (e) { if (e.target === $("src-dlg")) $("src-dlg").close(); });
+$("add-src").onsubmit = function (e) {
+  e.preventDefault();
+  var url = $("src-url").value.trim();
+  if (!/^https?:\/\//.test(url)) { toast("That isn't a web address"); return; }
+  if (sources.some(function (s) { return s.url === url; })) { toast("That source is already in the list"); return; }
+  var src = { url: url, name: hostOf(url), on: true };
+  sources.push(src);
+  loadSource(src).then(function () {
+    saveSources(); $("src-url").value = ""; toast(src.name + " added: " + ext[url].length + " apps");
+  }).catch(function () {
+    sources.splice(sources.indexOf(src), 1); toast((extInfo[url] && extInfo[url].text) || "That source couldn't be read");
+  }).then(function () { renderSourceList(); renderFacts(); update(); });
+};
+loadSourceList();
+renderSourceList();
+var sourcesReady = Promise.all(sources.filter(function (s) { return s.on; }).map(function (s) { return loadSource(s).catch(function () {}); }))
+  .then(function () { renderSourceList(); if (awesome.length) { renderFacts(); update(); } openFromHash(); });
 
 /* Detail drawer */
 function openApp(a, push) {
   var m = a.manifest || {}, c = catInfo(a.category), d = $("dlg");
   d.style.setProperty("--c", c.rgb);
   var ic = $("d-icon"); ic.onerror = function () { ic.onerror = null; ic.src = "favicon.svg"; }; ic.src = a.iconUri || "favicon.svg";
-  setKids($("d-kicker"), [icon(a.category), document.createTextNode(c.name + (a.source === "official" ? ", official repository" : ""))]);
+  setKids($("d-kicker"), [icon(a.category), document.createTextNode(c.name + (a.source === "official" ? ", official repository" : a.source === "ext" ? ", from " + a.srcName : ""))]);
   $("d-title").textContent = a.title;
   setKids($("d-tags"), tags(a, true));
   var actions = [];
   if (m.ipkUrl) actions.push(el("a", { className: "btn pri", href: m.ipkUrl, textContent: "Download .ipk" }));
   if (m.sourceUrl) actions.push(el("a", { className: "btn", href: m.sourceUrl, target: "_blank", rel: "noopener", textContent: "Source code" }));
   if (a.pageUrl) actions.push(el("a", { className: "btn", href: a.pageUrl, target: "_blank", rel: "noopener", textContent: "View on repo.webosbrew.org" }));
+  if (a.source === "ext") {
+    var cp = el("button", { className: "btn", textContent: "Copy source address", title: "Add it in Homebrew Channel to install from " + a.srcName });
+    cp.setAttribute("data-copy", a.srcUrl);
+    actions.push(cp);
+  }
   setKids($("d-actions"), actions);
   $("d-frame").srcdoc = "";
   if (!d.open) d.showModal();
   if (push) history.replaceState(history.state, "", location.pathname + location.search + "#" + slugOf(a));
-  var url = a.source === "official" ? a.fullDescriptionUrl : (a.fullDescriptionUrl ? "apps/" + a.fullDescriptionUrl.split("/apps/")[1] : null);
+  var url = a.source !== "awesome" ? a.fullDescriptionUrl : (a.fullDescriptionUrl ? "apps/" + a.fullDescriptionUrl.split("/apps/")[1] : null);
   var p = url ? fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }) : Promise.reject();
   p.catch(function () {
     var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
@@ -743,13 +885,18 @@ Promise.all([
     if (want.indexOf("official-") === 0 && !state.official) {
       state.official = true; $("official").checked = true;
       loadOfficial().then(function () { renderFacts(); update(); var hit = official.filter(function (a) { return slugOf(a) === want; })[0]; if (hit) openApp(hit, false); });
-    } else {
-      var hit = pool().filter(function (a) { return slugOf(a) === want; })[0]; if (hit) openApp(hit, false);
-    }
+    } else openFromHash();
   }
 }).catch(function () {
   setKids($("results"), [el("div", { className: "empty", textContent: "The app list could not be loaded. Check your connection and reload the page." })]);
 });
+
+function openFromHash() {
+  var want = decodeURIComponent(location.hash.slice(1));
+  if (!want || !awesome.length || $("dlg").open) return;
+  var hit = pool().filter(function (a) { return slugOf(a) === want; })[0];
+  if (hit) openApp(hit, false);
+}
 
 /* GitHub star count on the Star button. Cached for six hours so the page stays light on
    GitHub's API limits; offline or on error the button still works without a number. */
