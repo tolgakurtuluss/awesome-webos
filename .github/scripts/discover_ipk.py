@@ -106,7 +106,7 @@ def official_repos():
  
 entries = parse_readme()
 official = official_repos()
-cache, count, downloads = {}, 0, {}
+cache, count, downloads, meta = {}, 0, {}, {}
 for e in entries:
     if not e["repo"]:
         e["status"] = "not_github"
@@ -125,6 +125,8 @@ for e in entries:
         continue
     assets = ipk_assets(rel)
     e["tag"] = rel.get("tag_name")
+    e["published"] = rel.get("published_at")
+    e["notes"] = (rel.get("body") or "")[:3000]
     e["prerelease"] = rel.get("prerelease", False)
     e["source"] = source
     e["ipks"] = assets
@@ -133,6 +135,11 @@ for e in entries:
         if key not in downloads:
             downloads[key] = ipk_downloads(e["repo"])
         e["downloads"] = downloads[key]
+        if key not in meta:
+            info = http_json(f"https://api.github.com/repos/{e['repo']}") or {}
+            meta[key] = {"stars": info.get("stargazers_count"), "pushed": info.get("pushed_at"),
+                         "license": (info.get("license") or {}).get("spdx_id")}
+        e.update({k: v for k, v in meta[key].items() if v is not None})
  
 order = ["ok", "multiple", "no_ipk", "no_release", "not_github", "skipped"]
 titles = {

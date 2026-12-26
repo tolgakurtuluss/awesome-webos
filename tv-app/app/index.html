@@ -5,53 +5,48 @@
 <title>Awesome webOS</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div id="app">
-  <aside id="side">
-    <div class="brand"><img src="icon80.png" alt=""><div><b>Awesome webOS</b><span id="count">Loading…</span></div></div>
-    <nav id="cats"></nav>
-    <div class="keys">
-      <div><i class="k red"></i>Root filter</div>
-      <div><i class="k green"></i>Sort</div>
-      <div><i class="k yellow"></i>Search</div>
-      <div><i class="k blue"></i>Add catalog to Homebrew Channel</div>
-    </div>
-  </aside>
-  <main id="main">
-    <section id="hbc" class="banner">
-      <div>
-        <b>Install these apps with Homebrew Channel</b>
-        <span>Add this catalog to Homebrew Channel once. After that every app here shows up in its list.</span>
-      </div>
-      <button class="btn pri nav" id="add-repo">Add catalog to Homebrew Channel</button>
-      <button class="btn nav" id="open-hbc">Open Homebrew Channel</button>
-    </section>
-    <section id="tools">
-      <input id="q" class="nav" type="search" placeholder="Search apps" autocomplete="off">
-      <button class="btn nav" id="f-root"></button>
-      <button class="btn nav" id="f-sort"></button>
-      <span id="shown"></span>
-    </section>
-    <section id="grid"></section>
-  </main>
-</div>
+<body class="dark">
+<div id="bg"><div id="bg-art"></div></div>
 
-<div id="detail" hidden>
-  <div class="panel">
-    <div class="dh">
-      <img id="d-icon" alt="">
-      <div class="meta"><div id="d-cat" class="kicker"></div><h2 id="d-title"></h2><div id="d-tags" class="tags"></div></div>
-    </div>
-    <div class="da">
-      <button class="btn pri nav" id="d-install">Install with Homebrew Channel</button>
-      <button class="btn nav" id="d-source">Open project page</button>
-      <button class="btn nav" id="d-close">Back</button>
-    </div>
-    <p id="d-hint" class="hint"></p>
-    <div id="d-body" class="body"></div>
+<header id="top">
+  <div class="brand"><img src="icon80.png" alt=""><b>Awesome webOS</b></div>
+  <nav id="tabs" class="glass">
+    <button class="tab f" data-page="discover">Discover</button>
+    <button class="tab f" data-page="apps">Apps</button>
+    <button class="tab f" data-page="updates">Updates<span id="upd-n" class="pill" hidden></span></button>
+    <button class="tab f" data-page="library">Library</button>
+    <button class="tab f" data-page="search">Search</button>
+    <button class="tab f" data-page="settings">Settings</button>
+  </nav>
+  <div id="status">
+    <span id="st-root" class="chip"></span>
+    <span id="st-disk" class="chip" hidden></span>
+    <span id="st-clock"></span>
   </div>
-</div>
+</header>
+
+<main id="pages"></main>
+
+<section id="detail" hidden>
+  <div id="d-art"></div>
+  <div id="d-scroll"><div id="d-inner"></div></div>
+</section>
+
+<div id="pop" class="glass" hidden></div>
+
+<div id="modal" hidden><div class="glass box" id="modal-box"></div></div>
+
+<div id="viewer" hidden><img id="viewer-img" alt=""><div id="viewer-n"></div></div>
+
+<footer id="keys">
+  <span><i class="k red"></i>Updates</span>
+  <span><i class="k green"></i>Sort</span>
+  <span><i class="k yellow"></i>Search</span>
+  <span><i class="k blue"></i>Refresh</span>
+</footer>
+
 <div id="toast"></div>
+<script src="qrcode.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

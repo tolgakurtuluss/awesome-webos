@@ -180,6 +180,21 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .t-ver{background:rgba(120,140,255,.16);color:#9fb0ff}
 .t-size{background:rgba(190,130,255,.16);color:#cfa8ff}
 .t-dl{background:rgba(90,200,150,.16);color:#8fe0b8}
+.t-star{background:rgba(255,196,70,.15);color:#ffd27a}
+#f-dir{min-width:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.95rem;line-height:1}
+#f-dir:hover{border-color:var(--faint)}
+/* Preview card shown when the pointer rests on an app card */
+#pop{position:fixed;z-index:40;width:340px;max-width:calc(100vw - 24px);padding:14px 16px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 18px 50px rgba(0,0,0,.45);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .14s,transform .14s}
+#pop.on{opacity:1;transform:none}
+#pop .ph{display:flex;align-items:center;margin-bottom:8px}
+#pop .ph img{width:44px;height:44px;margin-right:12px;border-radius:12px;object-fit:contain;background:var(--surface-2)}
+#pop .ph b{display:block;font-size:1rem;line-height:1.2}
+#pop .ph small{color:var(--dim);font-size:.8rem}
+#pop p{margin:0 0 10px;color:var(--dim);font-size:.86rem;line-height:1.45}
+#pop .shot{display:block;width:100%;max-height:170px;margin:0 0 10px;border-radius:10px;object-fit:cover;background:var(--surface-2)}
+#pop .st{display:flex;flex-wrap:wrap}
+#pop .st span{margin:0 12px 4px 0;font-size:.8rem;color:var(--dim)}
+#pop .st b{color:var(--ink);font-variant-numeric:tabular-nums}
 .t-var{background:rgba(40,200,180,.16);color:#5ee0cf}
 .t-root{background:rgba(255,120,90,.16);color:#ff9a80}
 .t-noroot{background:rgba(70,210,120,.16);color:#6fe29a}
@@ -188,11 +203,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .t-new{background:rgba(255,95,143,.18);color:#ff8fb1}
 .t-upd{background:rgba(79,134,255,.18);color:#8fb2ff}
 .t-off{margin-left:8px;background:var(--off-soft);color:var(--off);flex:none}
-:root[data-theme="light"] .t-ver{color:#3b4fc4}:root[data-theme="light"] .t-size{color:#7a3fc0}:root[data-theme="light"] .t-dl{color:#147a4c}:root[data-theme="light"] .t-var{color:#0f7f72}
+:root[data-theme="light"] .t-ver{color:#3b4fc4}:root[data-theme="light"] .t-size{color:#7a3fc0}:root[data-theme="light"] .t-dl{color:#147a4c}:root[data-theme="light"] .t-star{color:#8a5a00}:root[data-theme="light"] .t-var{color:#0f7f72}
 :root[data-theme="light"] .t-root{color:#c2410c}:root[data-theme="light"] .t-noroot{color:#15803d}:root[data-theme="light"] .t-opt{color:#8a5b00}
 :root[data-theme="light"] .t-new{color:#c0265b}:root[data-theme="light"] .t-upd{color:#2b55c7}
 @media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]) .t-ver{color:#3b4fc4}:root:not([data-theme="dark"]) .t-size{color:#7a3fc0}:root:not([data-theme="dark"]) .t-dl{color:#147a4c}:root:not([data-theme="dark"]) .t-var{color:#0f7f72}
+  :root:not([data-theme="dark"]) .t-ver{color:#3b4fc4}:root:not([data-theme="dark"]) .t-size{color:#7a3fc0}:root:not([data-theme="dark"]) .t-dl{color:#147a4c}:root:not([data-theme="dark"]) .t-star{color:#8a5a00}:root:not([data-theme="dark"]) .t-var{color:#0f7f72}
   :root:not([data-theme="dark"]) .t-root{color:#c2410c}:root:not([data-theme="dark"]) .t-noroot{color:#15803d}:root:not([data-theme="dark"]) .t-opt{color:#8a5b00}
   :root:not([data-theme="dark"]) .t-new{color:#c0265b}:root:not([data-theme="dark"]) .t-upd{color:#2b55c7}
 }
@@ -209,6 +224,19 @@ footer nav a:first-child{margin-left:0}
 /* Detail drawer */
 dialog{margin:0 0 0 auto;width:600px;max-width:100%;width:min(600px,100vw);height:100%;height:100dvh;max-height:none;max-width:none;padding:0;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(6,7,20,.6)}
+#src-dlg .sl{flex:1;overflow:auto;padding:4px 22px 22px}
+.src{display:flex;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.src .tx{flex:1;min-width:0;margin-right:12px}
+.src b{display:block}
+.src small{display:block;color:var(--faint);font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src .st{color:var(--dim);font-size:.82rem;margin-top:2px}
+.src .st.err{color:var(--root,#e5567a)}
+.src .rm{margin-left:8px;padding:6px 10px;font-size:.82rem}
+.add-src{display:flex;margin-top:18px}
+.add-src input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--bg);color:var(--ink);outline:none}
+.add-src .btn{border-radius:0 12px 12px 0}
+.src-note{color:var(--dim);font-size:.88rem;margin:6px 0 0}
+#sources .n{margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--off-soft);color:var(--off);font-size:.78rem}
 dialog[open]{display:flex;flex-direction:column;animation:slide .22s ease-out}
 @keyframes slide{from{transform:translateX(40px);opacity:0}}
 .dh{display:flex;align-items:center;padding:22px 22px 16px;padding-top:max(22px,env(safe-area-inset-top));padding-right:max(22px,env(safe-area-inset-right))}
@@ -283,6 +311,7 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
     <span class="track"></span>
     <span class="lbl-long">Official Homebrew apps</span><span class="lbl-short">Official</span>
   </label>
+  <button class="btn" id="sources" title="Add other app repositories, like the ones you add to Homebrew Channel"><span class="lbl-long">More sources</span><span class="lbl-short">Sources</span><span class="n" id="sources-n" hidden></span></button>
   <button class="iconbtn" id="theme" aria-label="Switch colour theme"></button>
   <a class="btn star" id="star" href="https://github.com/tolgakurtuluss/awesome-webos" target="_blank" rel="noopener" title="Star Awesome webOS on GitHub"><svg class="i" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="lbl">Star on GitHub</span><span class="n" id="star-n" hidden></span></a>
   <button class="btn" id="install" hidden>Install app</button>
@@ -325,7 +354,8 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
       <div class="grp"><label class="t">Root</label><div class="seg" id="f-root"></div></div>
       <div class="grp" id="src-grp" hidden><label class="t">Source</label><div class="seg" id="f-src"></div></div>
       <div class="grp"><label class="t" for="f-sort">Sort</label>
-        <select id="f-sort"><option value="name">Name</option><option value="size-asc">Smallest first</option><option value="size-desc">Largest first</option><option value="downloads">Most downloaded</option></select></div>
+        <select id="f-sort"><option value="name">Name</option><option value="downloads">Downloads</option><option value="stars">GitHub stars</option><option value="updated">Last update</option><option value="size">Size</option></select>
+        <button class="btn" id="f-dir" type="button"></button></div>
       <button class="btn clear" id="clear" hidden>Clear filters</button>
     </div>
     <div id="results" aria-live="polite"></div>
@@ -351,6 +381,19 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
   <div class="da" id="d-actions"></div>
   <iframe id="d-frame" title="App description" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
 </dialog>
+<div id="pop" aria-hidden="true"></div>
+<dialog id="src-dlg" aria-labelledby="src-title">
+  <div class="dh">
+    <div class="meta"><div class="kicker">Other app directories</div><h2 id="src-title">App sources</h2></div>
+    <button class="iconbtn close" id="src-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="sl">
+    <p class="src-note">Repositories in Homebrew Channel's format, shown together with this catalog. An app that is in more than one shows once. They are run by other people and not checked by Awesome webOS.</p>
+    <div id="src-list"></div>
+    <form class="add-src" id="add-src"><input id="src-url" type="url" placeholder="https://example.github.io/repo.json" required><button class="btn" type="submit">Add</button></form>
+    <p class="src-note">To install from a source on the TV, add the same address in Homebrew Channel or the Awesome webOS TV app.</p>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -358,6 +401,7 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
 // no optional chaining, no replaceChildren, and CSS fallbacks for clamp(), min() and :focus-visible.
 // webOS 3 and 4 browsers lack fetch or CSS grid; the Awesome webOS TV app covers those TVs.
 var ICONS = {
+  star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
   all: '<path d="M4 5h16M4 12h16M4 19h10"/>',
   multimedia: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
   homemedia: '<path d="M3 11 12 4l9 7v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19z"/><path d="M10 12.5v4.5l4-2.25z"/>',
@@ -411,16 +455,23 @@ function catInfo(slug) { return CAT[slug] || { name: slug ? slug.charAt(0).toUpp
 
 /* State */
 var params = new URLSearchParams(location.search);
-var stats = {};
+var stats = {}, storeInfo = {};
+/* Sort keys and the direction each starts in. Old links with sort=size-asc or size-desc still work. */
+var SORT_DIR = { name: "asc", downloads: "desc", stars: "desc", updated: "desc", size: "asc" };
+var legacySort = { "size-asc": ["size", "asc"], "size-desc": ["size", "desc"] }[params.get("sort")];
 var state = {
   cat: params.get("category") || "",
   q: params.get("q") || "",
   root: params.get("root") || "any",
   src: params.get("source") || "all",
-  sort: params.get("sort") || "name",
+  sort: legacySort ? legacySort[0] : (SORT_DIR[params.get("sort")] ? params.get("sort") : "name"),
+  dir: legacySort ? legacySort[1] : (params.get("dir") === "asc" || params.get("dir") === "desc" ? params.get("dir") : ""),
   official: params.has("official") ? params.get("official") === "1" : store("official") === "1"
 };
 var awesome = [], official = [], officialLoaded = false, officialAvailable = true;
+/* Other app directories: Homebrew Channel-style repositories that people add themselves. */
+var PRESET_SOURCES = [{ url: "https://itsrealm12c.github.io/repo.json", name: "itsRealM12C" }];
+var sources = [], ext = {}, extInfo = {};
 var expanded = {}; // shelves opened with "Show all" on the All apps view
 
 /* Copy buttons */
@@ -449,7 +500,11 @@ $("theme").onclick = function () { var t = currentTheme() === "light" ? "dark" :
 paintThemeBtn();
 
 /* Helpers for app data */
-function slugOf(a) { var u = a.fullDescriptionUrl || "", i = u.indexOf("/apps/"); return a.source === "official" ? "official-" + a.id : (i >= 0 ? u.slice(i + 6).split("/")[0] : a.id); }
+function slugOf(a) {
+  if (a.source === "ext") return "src-" + hashOf(a.srcUrl) + "-" + a.id + (a.variant ? "-" + a.variant : "");
+  var u = a.fullDescriptionUrl || "", i = u.indexOf("/apps/"); return a.source === "official" ? "official-" + a.id : (i >= 0 ? u.slice(i + 6).split("/")[0] : a.id);
+}
+function hashOf(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 function count(n) { return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k" : String(n); }
 function day(iso) {
   var d = new Date(iso + "T12:00:00Z");
@@ -468,6 +523,8 @@ function tags(a, full) {
   if (m.ipkSize) out.push(el("span", { className: "tag t-size", textContent: mb(m.ipkSize) }));
   if (typeof a.downloads === "number") out.push(el("span", { className: "tag t-dl", title: "Downloads of this project's .ipk files on GitHub, from every source",
                                                              textContent: full ? a.downloads.toLocaleString() + " downloads" : "\u2193 " + count(a.downloads) }));
+  if (typeof a.stars === "number" && a.stars > 0) out.push(el("span", { className: "tag t-star", title: "Stars on the project's GitHub page",
+                                                                         textContent: full ? a.stars.toLocaleString() + " stars" : "\u2605 " + count(a.stars) }));
   out.push(rootTag(m));
   if (full && a.webos) out.push(el("span", { className: "tag t-os", textContent: "webOS " + a.webos }));
   if (full && a.updated) out.push(el("span", { className: "tag t-os", title: "When this version reached the catalog", textContent: "Updated " + day(a.updated) }));
@@ -482,13 +539,29 @@ function img(src) {
 function pool() {
   var list = awesome.slice();
   if (state.official && officialLoaded) list = list.concat(official);
+  var seen = {};
+  list.forEach(function (a) { seen[a.id + "|" + ((a.manifest || {}).ipkUrl || "")] = 1; });
+  sources.forEach(function (src) {
+    if (!src.on || !ext[src.url]) return;
+    ext[src.url].forEach(function (a) {
+      var k = a.id + "|" + (a.manifest.ipkUrl || "");
+      if (!seen[k]) { seen[k] = 1; list.push(a); }
+    });
+  });
   return list;
+}
+function activeSources() {
+  var out = [["all", "All"], ["awesome", "Awesome webOS"]];
+  if (state.official && officialLoaded) out.push(["official", "Official"]);
+  sources.forEach(function (src) { if (src.on && ext[src.url]) out.push(["ext:" + src.url, src.name]); });
+  return out;
 }
 function matches(a, ignoreCat) {
   var m = a.manifest || {};
   if (!ignoreCat && state.cat && a.category !== state.cat) return false;
-  if (state.official && state.src === "awesome" && a.source === "official") return false;
-  if (state.official && state.src === "official" && a.source !== "official") return false;
+  if (state.src === "awesome" && a.source !== "awesome") return false;
+  if (state.src === "official" && a.source !== "official") return false;
+  if (state.src.indexOf("ext:") === 0 && a.srcUrl !== state.src.slice(4)) return false;
   if (state.root === "root" && m.rootRequired !== true && m.rootRequired !== "optional") return false;
   if (state.root === "noroot" && m.rootRequired === true) return false;
   if (state.q) {
@@ -497,13 +570,25 @@ function matches(a, ignoreCat) {
   }
   return true;
 }
+function sortDir() { return state.dir || SORT_DIR[state.sort]; }
+function sortValue(a) {
+  var m = a.manifest || {};
+  if (state.sort === "downloads") return a.downloads || 0;
+  if (state.sort === "stars") return a.stars || 0;
+  if (state.sort === "size") return m.ipkSize || 0;
+  if (state.sort === "updated") return a.released || a.updated || "";
+  return null;
+}
 function sorted(list) {
-  var s = state.sort, size = function (a) { return (a.manifest && a.manifest.ipkSize) || 0; };
+  var flip = sortDir() === "desc" ? -1 : 1;
+  var byName = function (a, b) { return a.title.localeCompare(b.title, undefined, { sensitivity: "base" }); };
   return list.slice().sort(function (a, b) {
-    if (s === "size-asc") return size(a) - size(b);
-    if (s === "size-desc") return size(b) - size(a);
-    if (s === "downloads") return (b.downloads || 0) - (a.downloads || 0) || a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
-    return a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
+    if (state.sort === "name") return flip * byName(a, b);
+    var x = sortValue(a), y = sortValue(b);
+    // Apps with no value for this sort go last whichever way it runs.
+    if (!x && y) return 1;
+    if (x && !y) return -1;
+    return (x < y ? -1 : x > y ? 1 : 0) * flip || byName(a, b);
   });
 }
 
@@ -514,9 +599,11 @@ function card(a) {
     img(a.iconUri),
     el("span", { className: "body" },
       el("span", { className: "t" }, el("b", { textContent: a.title, title: a.title }),
-        a.source === "official" ? el("span", { className: "tag t-off", textContent: "Official" }) : null),
+        a.source === "official" ? el("span", { className: "tag t-off", textContent: "Official" }) :
+        a.source === "ext" ? el("span", { className: "tag t-off", textContent: a.srcName }) : null),
       el("span", { className: "d", textContent: a.shortDescription || "" }),
       el("span", { className: "tags" }, tags(a, false))));
+  b.app = a;
   return b;
 }
 function renderCats() {
@@ -539,6 +626,8 @@ function renderFacts() {
   var f = [[awesome.length, "community apps"], [Object.keys(cats).length, "categories"]];
   if (typeof stats.total === "number") f.push([count(stats.total), "downloads on GitHub"]);
   if (officialLoaded) f.push([official.length, "official apps, optional"]);
+  var others = 0; sources.forEach(function (src) { if (src.on && ext[src.url]) others += ext[src.url].length; });
+  if (others) f.push([others, "apps from other sources"]);
   setKids($("facts"), f.map(function (x) { return el("li", {}, el("b", { textContent: x[0] }), el("span", { textContent: x[1] })); }));
 }
 function renderTools() {
@@ -548,10 +637,16 @@ function renderTools() {
     }));
   };
   seg("f-root", "root", [["any", "Any"], ["noroot", "Works without root"], ["root", "Needs root"]]);
-  seg("f-src", "src", [["all", "Both"], ["awesome", "Awesome webOS"], ["official", "Official"]]);
-  $("src-grp").hidden = !(state.official && officialLoaded);
+  var opts = activeSources();
+  if (!opts.some(function (o) { return o[0] === state.src; })) state.src = "all";
+  seg("f-src", "src", opts);
+  $("src-grp").hidden = opts.length < 3;
   $("f-sort").value = state.sort;
-  var dirty = state.root !== "any" || state.sort !== "name" || state.q || state.cat || (state.official && state.src !== "all");
+  var asc = sortDir() === "asc";
+  $("f-dir").textContent = asc ? "\u2191" : "\u2193";
+  $("f-dir").title = state.sort === "name" ? (asc ? "A to Z" : "Z to A") : state.sort === "updated" ? (asc ? "Oldest first" : "Newest first") : (asc ? "Lowest first" : "Highest first");
+  $("f-dir").setAttribute("aria-label", "Sort direction: " + $("f-dir").title);
+  var dirty = state.root !== "any" || state.sort !== "name" || state.dir || state.q || state.cat || state.src !== "all";
   $("clear").hidden = !dirty;
 }
 function renderResults() {
@@ -579,7 +674,9 @@ function renderResults() {
     // Recently added or updated apps come first, newest on top.
     var fresh = list.filter(function (a) { return a.fresh; }).sort(function (a, b) { return a.freshDate < b.freshDate ? 1 : a.freshDate > b.freshDate ? -1 : 0; });
     var freshShelf = fresh.length ? shelf("fresh", "New and updated", "255,95,143", "fresh", fresh, "last " + FRESH_DAYS + " days") : null;
-    setKids(box, [freshShelf].concat(order.map(function (slug) {
+    var starred = list.filter(function (a) { return a.stars > 0; }).sort(function (a, b) { return b.stars - a.stars; });
+    var starShelf = starred.length >= SHELF_SIZE && state.sort === "name" && !state.dir ? shelf("stars", "Most starred on GitHub", "255,196,70", "star", starred.slice(0, 24), "top " + Math.min(24, starred.length)) : null;
+    setKids(box, [freshShelf, starShelf].concat(order.map(function (slug) {
       var c = catInfo(slug), items = groups[slug];
       return shelf(slug, c.name, c.rgb, slug, items, items.length + (items.length === 1 ? " app" : " apps"));
     })));
@@ -606,7 +703,7 @@ function shelf(key, title, rgb, iconName, items, note) {
                             if (open) { var again = document.getElementById("shelf-" + key); if (again && top < 0) again.scrollIntoView({ block: "start" }); }
                             var btn = document.querySelector("#shelf-" + key + " .more"); if (btn) btn.focus();
                           } },
-      open ? "Show fewer" : "Show all " + items.length + " " + (key === "fresh" ? "new and updated apps" : title.toLowerCase()), chev);
+      open ? "Show fewer" : "Show all " + items.length + " " + (key === "fresh" ? "new and updated apps" : key === "stars" ? "most starred apps" : title.toLowerCase()), chev);
   }
   var sec = el("section", { className: "shelf", id: "shelf-" + key, style: "--c:" + rgb },
     el("div", { className: "shelf-h" }, el("span", { className: "ic" }, icon(iconName)), el("h3", { textContent: title }),
@@ -617,18 +714,19 @@ function shelf(key, title, rgb, iconName, items, note) {
 function syncUrl() {
   var u = new URL(location.href), p = u.searchParams;
   var set = function (k, v, d) { if (v && v !== d) p.set(k, v); else p.delete(k); };
-  set("category", state.cat); set("q", state.q); set("root", state.root, "any"); set("sort", state.sort, "name");
-  set("source", state.official ? state.src : "", "all"); set("official", state.official ? "1" : "");
+  set("category", state.cat); set("q", state.q); set("root", state.root, "any"); set("sort", state.sort, "name"); set("dir", state.dir, SORT_DIR[state.sort]);
+  set("source", state.src.indexOf("ext:") === 0 ? "" : state.src, "all"); set("official", state.official ? "1" : "");
   history.replaceState(history.state, "", u);
 }
 function update(scrollToResults) {
   renderCats(); renderTools(); renderResults(); syncUrl();
   if (scrollToResults) { var h = $("view-h"); if (h.getBoundingClientRect().top < 0 || h.getBoundingClientRect().top > innerHeight * .6) h.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
-function clearAll() { state.cat = ""; state.q = ""; state.root = "any"; state.sort = "name"; state.src = "all"; $("q").value = ""; update(); }
+function clearAll() { state.cat = ""; state.q = ""; state.root = "any"; state.sort = "name"; state.dir = ""; state.src = "all"; $("q").value = ""; update(); }
 $("clear").onclick = clearAll;
 $("back").onclick = function () { state.cat = ""; state.q = ""; $("q").value = ""; update(true); };
-$("f-sort").onchange = function () { state.sort = this.value; update(); };
+$("f-sort").onchange = function () { state.sort = this.value; state.dir = ""; update(); };
+$("f-dir").onclick = function () { state.dir = sortDir() === "asc" ? "desc" : "asc"; if (state.dir === SORT_DIR[state.sort]) state.dir = ""; update(); };
 $("q").value = state.q;
 $("q").addEventListener("input", function () { state.q = this.value.trim(); update(); });
 
@@ -645,43 +743,207 @@ $("official").checked = state.official;
 $("official").onchange = function () {
   state.official = this.checked; store("official", this.checked ? "1" : "0");
   if (!state.official) state.src = "all";
-  (state.official ? loadOfficial() : Promise.resolve()).then(function () { renderFacts(); update(); });
+  (state.official ? loadOfficial() : Promise.resolve()).then(function () { renderFacts(); update(); renderSourceList(); });
 };
+
+/* Other app directories */
+function loadSourceList() {
+  var saved = [];
+  try { saved = JSON.parse(store("sources") || "[]") || []; } catch (e) { saved = []; }
+  sources = PRESET_SOURCES.map(function (p) {
+    var s = saved.filter(function (x) { return x.url === p.url; })[0];
+    return { url: p.url, name: p.name, on: s ? !!s.on : false, preset: true };
+  });
+  saved.forEach(function (x) { if (x && x.url && !sources.some(function (y) { return y.url === x.url; })) sources.push({ url: x.url, name: x.name || hostOf(x.url), on: x.on !== false }); });
+}
+function saveSources() { store("sources", JSON.stringify(sources.map(function (s) { return { url: s.url, name: s.name, on: s.on }; }))); }
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
+function readRepo(d, url, name) {
+  var list = d && (Array.isArray(d) ? d : d.packages);
+  if (!list || !list.length) throw new Error("This address doesn't hold a webOS app repository.");
+  var abs = function (u) { try { return u ? new URL(u, url).href : null; } catch (e) { return null; } };
+  return list.filter(function (p) { return p && p.id && p.title; }).map(function (p) {
+    var m = p.manifest || {};
+    return { id: p.id, title: p.title, source: "ext", srcUrl: url, srcName: name, category: p.category || "utility",
+      iconUri: abs(p.iconUri || m.iconUri), shortDescription: (p.shortDescription || m.appDescription || "").slice(0, 200),
+      fullDescriptionUrl: abs(p.fullDescriptionUrl), variant: p.variant,
+      manifest: { version: m.version, ipkSize: m.ipkSize, rootRequired: m.rootRequired, sourceUrl: m.sourceUrl, ipkUrl: abs(m.ipkUrl) } };
+  });
+}
+function loadSource(src) {
+  extInfo[src.url] = { state: "loading" };
+  renderSourceList();
+  return fetch(src.url).then(function (r) { if (!r.ok) throw new Error("The address answered with error " + r.status + "."); return r.json(); })
+    .then(function (d) { ext[src.url] = readRepo(d, src.url, src.name); extInfo[src.url] = { state: "ok", n: ext[src.url].length }; })
+    .catch(function (e) {
+      var msg = e && e.message && /^(This address|The address)/.test(e.message) ? e.message : "Couldn't be read. The site may not let other pages read it.";
+      extInfo[src.url] = { state: "err", text: msg };
+      throw e;
+    });
+}
+function renderSourceList() {
+  var on = sources.filter(function (s) { return s.on && ext[s.url]; }).length;
+  $("sources-n").textContent = on; $("sources-n").hidden = !on;
+  if (!$("src-dlg").open) return;
+  var rows = [
+    el("div", { className: "src" }, el("div", { className: "tx" }, el("b", { textContent: "Awesome webOS" }), el("small", { textContent: catalogUrl }),
+      el("div", { className: "st", textContent: awesome.length + " apps, always on" })))
+  ];
+  var offRow = el("label", { className: "switch" }, el("input", { type: "checkbox", checked: state.official, onchange: function () { $("official").checked = this.checked; $("official").onchange(); } }), el("span", { className: "track" }));
+  rows.push(el("div", { className: "src" }, el("div", { className: "tx" }, el("b", { textContent: "Official Homebrew apps" }), el("small", { textContent: "repo.webosbrew.org" }),
+    el("div", { className: "st", textContent: state.official && officialLoaded ? official.length + " apps" : "Off" })), offRow));
+  sources.forEach(function (src) {
+    var info = extInfo[src.url] || {};
+    var st = !src.on ? "Off" : info.state === "loading" ? "Loading\u2026" : info.state === "err" ? info.text : info.state === "ok" ? info.n + " apps" : "";
+    var sw = el("label", { className: "switch" }, el("input", { type: "checkbox", checked: src.on, onchange: function () {
+      src.on = this.checked; saveSources();
+      if (src.on && !ext[src.url]) loadSource(src).catch(function () {}).then(function () { renderSourceList(); renderFacts(); update(); });
+      renderSourceList(); renderFacts(); update();
+    } }), el("span", { className: "track" }));
+    var rm = src.preset ? null : el("button", { className: "btn rm", textContent: "Remove", onclick: function () {
+      sources.splice(sources.indexOf(src), 1); delete ext[src.url]; saveSources(); renderSourceList(); renderFacts(); update();
+    } });
+    rows.push(el("div", { className: "src" }, el("div", { className: "tx" }, el("b", { textContent: src.name }), el("small", { textContent: src.url }),
+      el("div", { className: "st" + (info.state === "err" && src.on ? " err" : ""), textContent: st })), sw, rm));
+  });
+  setKids($("src-list"), rows);
+}
+$("sources").onclick = function () { $("src-dlg").showModal(); renderSourceList(); };
+$("src-close").onclick = function () { $("src-dlg").close(); };
+$("src-dlg").addEventListener("click", function (e) { if (e.target === $("src-dlg")) $("src-dlg").close(); });
+$("add-src").onsubmit = function (e) {
+  e.preventDefault();
+  var url = $("src-url").value.trim();
+  if (!/^https?:\/\//.test(url)) { toast("That isn't a web address"); return; }
+  if (sources.some(function (s) { return s.url === url; })) { toast("That source is already in the list"); return; }
+  var src = { url: url, name: hostOf(url), on: true };
+  sources.push(src);
+  loadSource(src).then(function () {
+    saveSources(); $("src-url").value = ""; toast(src.name + " added: " + ext[url].length + " apps");
+  }).catch(function () {
+    sources.splice(sources.indexOf(src), 1); toast((extInfo[url] && extInfo[url].text) || "That source couldn't be read");
+  }).then(function () { renderSourceList(); renderFacts(); update(); });
+};
+loadSourceList();
+renderSourceList();
+var sourcesReady = Promise.all(sources.filter(function (s) { return s.on; }).map(function (s) { return loadSource(s).catch(function () {}); }))
+  .then(function () { renderSourceList(); if (awesome.length) { renderFacts(); update(); } openFromHash(); });
 
 /* Detail drawer */
 function openApp(a, push) {
   var m = a.manifest || {}, c = catInfo(a.category), d = $("dlg");
   d.style.setProperty("--c", c.rgb);
   var ic = $("d-icon"); ic.onerror = function () { ic.onerror = null; ic.src = "favicon.svg"; }; ic.src = a.iconUri || "favicon.svg";
-  setKids($("d-kicker"), [icon(a.category), document.createTextNode(c.name + (a.source === "official" ? ", official repository" : ""))]);
+  setKids($("d-kicker"), [icon(a.category), document.createTextNode(c.name + (a.source === "official" ? ", official repository" : a.source === "ext" ? ", from " + a.srcName : ""))]);
   $("d-title").textContent = a.title;
   setKids($("d-tags"), tags(a, true));
   var actions = [];
   if (m.ipkUrl) actions.push(el("a", { className: "btn pri", href: m.ipkUrl, textContent: "Download .ipk" }));
   if (m.sourceUrl) actions.push(el("a", { className: "btn", href: m.sourceUrl, target: "_blank", rel: "noopener", textContent: "Source code" }));
   if (a.pageUrl) actions.push(el("a", { className: "btn", href: a.pageUrl, target: "_blank", rel: "noopener", textContent: "View on repo.webosbrew.org" }));
+  if (a.source === "ext") {
+    var cp = el("button", { className: "btn", textContent: "Copy source address", title: "Add it in Homebrew Channel to install from " + a.srcName });
+    cp.setAttribute("data-copy", a.srcUrl);
+    actions.push(cp);
+  }
   setKids($("d-actions"), actions);
   $("d-frame").srcdoc = "";
   if (!d.open) d.showModal();
   if (push) history.replaceState(history.state, "", location.pathname + location.search + "#" + slugOf(a));
-  var url = a.source === "official" ? a.fullDescriptionUrl : (a.fullDescriptionUrl ? "apps/" + a.fullDescriptionUrl.split("/apps/")[1] : null);
+  var url = a.source !== "awesome" ? a.fullDescriptionUrl : (a.fullDescriptionUrl ? "apps/" + a.fullDescriptionUrl.split("/apps/")[1] : null);
   var p = url ? fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }) : Promise.reject();
   p.catch(function () {
-    var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
     return "<p>" + esc(a.shortDescription) + "</p>" + (a.pageUrl ? '<p><a href="' + esc(a.pageUrl) + '">Read more on repo.webosbrew.org</a></p>' : "");
   }).then(function (body) {
+    body = storeHtml(a) + '<div class="about">' + body + "</div>";
     if ($("d-title").textContent !== a.title) return;
     var cs = getComputedStyle(document.documentElement);
     var v = function (n) { return cs.getPropertyValue(n).trim(); };
     $("d-frame").srcdoc = '<base target="_blank"><style>body{margin:0;padding:18px 22px 32px;background:' + v("--surface") + ";color:" + v("--dim") +
       ";font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}h1,h2,h3,h4,strong{color:" + v("--ink") + "}h1,h2,h3,h4{margin:1.3em 0 .4em;line-height:1.25}" +
       "hr{border:0;border-top:1px solid " + v("--line") + ";margin:16px 0}code{background:" + v("--surface-2") + ";padding:1px 6px;border-radius:5px;font-size:.9em}" +
-      "pre{background:" + v("--bg") + ";padding:12px 14px;border-radius:10px;overflow:auto}pre code{background:none;padding:0}a{color:" + v("--pri") + "}img{max-width:100%;height:auto}</style>" + body;
+      "pre{background:" + v("--bg") + ";padding:12px 14px;border-radius:10px;overflow:auto}pre code{background:none;padding:0}a{color:" + v("--pri") + "}img{max-width:100%;height:auto}" +
+      ".stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:0 0 18px}.stats div{padding:10px 12px;border-radius:12px;background:" + v("--surface-2") + "}" +
+      ".stats b{display:block;color:" + v("--ink") + ";font-size:1.05rem;font-variant-numeric:tabular-nums}.stats small{font-size:.78rem}" +
+      ".shots{display:flex;gap:10px;margin:0 0 18px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.shots a{flex:none;scroll-snap-align:start}" +
+      ".shots img{display:block;height:180px;width:auto;max-width:none;border-radius:10px;background:" + v("--surface-2") + "}" +
+      ".notes{margin:0 0 18px;padding:12px 14px;border-radius:12px;background:" + v("--bg") + ";white-space:pre-wrap;font-size:14px}" +
+      ".info{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 8px;font-size:14px}.info dt{color:" + v("--ink") + "}.info dd{margin:0}" +
+      "h3.sec{margin:0 0 8px;font-size:1rem}.about>:first-child{margin-top:0}</style>" + body;
   });
+}
+function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
+function httpsUrl(u) { return /^https:\/\/[^\s"<>]+$/.test(u || "") ? u : ""; }
+/* Downloads, stars, screenshots, release notes and project details, above the description. */
+function storeHtml(a) {
+  var m = a.manifest || {}, si = a.store || {}, out = "", cells = [];
+  var cell = function (v, k) { cells.push("<div><b>" + esc(v) + "</b><small>" + esc(k) + "</small></div>"); };
+  if (typeof a.downloads === "number") cell(count(a.downloads), "downloads");
+  if (typeof a.stars === "number") cell(count(a.stars), "GitHub stars");
+  if (m.version) cell("v" + m.version, "version");
+  if (m.ipkSize) cell(mb(m.ipkSize), "size");
+  if (a.released || a.updated) cell(day(a.released || a.updated), "last update");
+  cell(m.rootRequired === true ? "Needed" : m.rootRequired === "optional" ? "Optional" : m.rootRequired === false ? "Not needed" : "Unknown", "root");
+  out += '<div class="stats">' + cells.join("") + "</div>";
+  var shots = (si.screenshots || []).map(httpsUrl).filter(Boolean);
+  if (shots.length) out += '<h3 class="sec">Screenshots</h3><div class="shots">' + shots.map(function (u) {
+    return '<a href="' + esc(u) + '"><img src="' + esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></a>'; }).join("") + "</div>";
+  if (si.notes) out += '<h3 class="sec">What\u2019s new' + (si.tag ? " in " + esc(si.tag) : "") + (si.released ? ", " + esc(day(si.released.slice(0, 10))) : "") + '</h3><div class="notes">' + esc(si.notes) + "</div>";
+  var info = [];
+  if (si.license && si.license !== "NOASSERTION") info.push(["Licence", esc(si.license)]);
+  if (si.pushed) info.push(["Last code change", esc(day(si.pushed.slice(0, 10)))]);
+  if (a.added) info.push(["In the catalog since", esc(day(a.added))]);
+  if (info.length) out += '<dl class="info">' + info.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>";
+  return out;
 }
 $("d-close").onclick = function () { $("dlg").close(); };
 $("dlg").addEventListener("close", function () { history.replaceState(history.state, "", location.pathname + location.search); });
 $("dlg").addEventListener("click", function (e) { if (e.target === $("dlg")) $("dlg").close(); });
+
+/* Preview card: rest the pointer on an app card for a moment to see more about it.
+   Only on devices with a mouse, so touch screens and TV remotes are not affected. */
+(function () {
+  var fine = matchMedia("(hover:hover) and (pointer:fine)"), pop = $("pop"), timer = 0, cur = null;
+  var hide = function () { clearTimeout(timer); cur = null; pop.classList.remove("on"); };
+  var show = function (btn, a) {
+    var m = a.manifest || {}, shot = ((a.store || {}).screenshots || []).map(httpsUrl).filter(Boolean)[0];
+    var st = [];
+    if (typeof a.downloads === "number") st.push(["\u2193 ", count(a.downloads), " downloads"]);
+    if (a.stars) st.push(["\u2605 ", count(a.stars), " stars"]);
+    if (m.version) st.push(["", "v" + m.version, ""]);
+    if (m.ipkSize) st.push(["", mb(m.ipkSize), ""]);
+    if (a.released || a.updated) st.push(["Updated ", day(a.released || a.updated), ""]);
+    var shotImg = shot ? el("img", { className: "shot", alt: "", referrerPolicy: "no-referrer" }) : null;
+    if (shotImg) { shotImg.onerror = function () { shotImg.remove(); }; shotImg.src = shot; }
+    setKids(pop, [
+      el("div", { className: "ph" }, img(a.iconUri), el("div", {}, el("b", { textContent: a.title }), el("small", { textContent: catInfo(a.category).name + (m.rootRequired === true ? " \u00b7 needs root" : m.rootRequired === false ? " \u00b7 no root needed" : "") }))),
+      shotImg,
+      el("p", { textContent: a.shortDescription || "" }),
+      el("div", { className: "st" }, st.map(function (x) { return el("span", {}, x[0], el("b", { textContent: x[1] }), x[2]); }))]);
+    var r = btn.getBoundingClientRect(), w = pop.offsetWidth || 340, h = pop.offsetHeight || 220;
+    var left = r.right + 12 + w < innerWidth ? r.right + 12 : r.left - 12 - w;
+    if (left < 12) left = Math.max(12, Math.min(innerWidth - w - 12, r.left));
+    var top = Math.max(12, Math.min(innerHeight - h - 12, r.top));
+    if (left === Math.max(12, Math.min(innerWidth - w - 12, r.left))) top = r.bottom + 10 + h < innerHeight ? r.bottom + 10 : Math.max(12, r.top - h - 10);
+    pop.style.left = left + "px"; pop.style.top = top + "px";
+    pop.classList.add("on");
+  };
+  document.addEventListener("mouseover", function (e) {
+    if (!fine.matches || $("dlg").open) return;
+    var btn = e.target.closest && e.target.closest(".app");
+    if (!btn || btn === cur) return;
+    hide(); cur = btn;
+    var a = btn.app;
+    if (a) timer = setTimeout(function () { if (cur === btn) show(btn, a); }, 550);
+  });
+  document.addEventListener("mouseout", function (e) {
+    var btn = e.target.closest && e.target.closest(".app");
+    if (btn && (!e.relatedTarget || !btn.contains(e.relatedTarget))) hide();
+  });
+  addEventListener("scroll", hide, { passive: true });
+  document.addEventListener("click", hide, true);
+  document.addEventListener("keydown", hide, true);
+})();
 
 /* Phones: the top bar slides away while you scroll down and returns when you scroll up,
    so the list gets the whole screen. It stays while the search box is in use. */
@@ -723,16 +985,21 @@ Promise.all([
   // When each app was added or last updated. Optional: without it the page just has no "New" shelf.
   fetch("history.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
   // GitHub's download counts for each app's .ipk files. Optional: without it no counts are shown.
-  fetch("stats.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  fetch("stats.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+  // GitHub stars, licence, latest release notes and README screenshots. Optional.
+  fetch("store.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
 ]).then(function (res) {
   stats = res[3] || {};
+  storeInfo = (res[4] && res[4].apps) || {};
   var dl = stats.apps || {};
   var hist = res[2] || {}, since = new Date(Date.now() - FRESH_DAYS * 864e5).toISOString().slice(0, 10);
   awesome = res[0].packages.map(function (p) {
     p.source = "awesome";
     if (typeof dl[slugOf(p)] === "number") p.downloads = dl[slugOf(p)];
+    var si = storeInfo[slugOf(p)];
+    if (si) { p.store = si; if (typeof si.stars === "number") p.stars = si.stars; if (si.released) p.released = si.released.slice(0, 10); }
     var h = hist[slugOf(p)];
-    if (h) p.updated = h.updated || h.added || "";
+    if (h) { p.updated = h.updated || h.added || ""; if (h.added) p.added = h.added; }
     if (h && h.added && h.added >= since) { p.fresh = "new"; p.freshDate = h.added; }
     else if (h && h.updated && h.updated >= since) { p.fresh = "updated"; p.freshDate = h.updated; }
     return p;
@@ -743,13 +1010,18 @@ Promise.all([
     if (want.indexOf("official-") === 0 && !state.official) {
       state.official = true; $("official").checked = true;
       loadOfficial().then(function () { renderFacts(); update(); var hit = official.filter(function (a) { return slugOf(a) === want; })[0]; if (hit) openApp(hit, false); });
-    } else {
-      var hit = pool().filter(function (a) { return slugOf(a) === want; })[0]; if (hit) openApp(hit, false);
-    }
+    } else openFromHash();
   }
 }).catch(function () {
   setKids($("results"), [el("div", { className: "empty", textContent: "The app list could not be loaded. Check your connection and reload the page." })]);
 });
+
+function openFromHash() {
+  var want = decodeURIComponent(location.hash.slice(1));
+  if (!want || !awesome.length || $("dlg").open) return;
+  var hit = pool().filter(function (a) { return slugOf(a) === want; })[0];
+  if (hit) openApp(hit, false);
+}
 
 /* GitHub star count on the Star button. Cached for six hours so the page stays light on
    GitHub's API limits; offline or on error the button still works without a number. */
