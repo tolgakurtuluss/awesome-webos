@@ -144,7 +144,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [SonicWebMania](https://github.com/pustal/SonicWebMania) - Sonic Mania + Sonic 1, 2, CD and Sonic Nexus for LG webOS TVs. Requires the user to own the game to provide the assets. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/SonicWebMania?style=flat-square)
 - [Web Mario 64](https://github.com/pustal/Web-Mario-64) - Super Mario 64 for LG webOS TVs, built from Ghostship, HarbourMasters' PC port of the Super Mario 64 decompilation. Requires the user to own the game to provide the assets. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Web-Mario-64?style=flat-square)
 - [OpenXCloud](https://github.com/batjeciftci/openxcloud) - Native C++17 Xbox Cloud Gaming and Remote Play client for LG webOS 4.x through 11.x without Chromium or a browser runtime. Includes Bluetooth controller pairing on legacy webOS 4 and the IPK itself does not require root. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/batjeciftci/openxcloud?style=flat-square)
-- [ScummVM](https://github.com/RF1705/scummvm-webos) - ScummVM for webOS, playing classic adventure games from your own game files. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/RF1705/scummvm-webos?style=flat-square)
+- [ScummVM](https://github.com/RF1705/scummvm-webos) - Playing classic adventure games from your own game files. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/RF1705/scummvm-webos?style=flat-square)
 - [OpenTTD](https://github.com/7coil/webos-openttd) - Open-source simulation game based on Transport Tycoon Deluxe. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/7coil/webos-openttd?style=flat-square)
 - [Animal Crossing](https://github.com/pustal/Animal-Crossing-WebOS) - GameCube game port for LG webOS TVs. Requires the user to own the game to provide the assets. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pustal/Animal-Crossing-WebOS?style=flat-square)
 - [SysDVR for webOS](https://github.com/laurorual/sysdvr-webos) - Streams a Nintendo Switch running SysDVR to the TV using its hardware decoder. Needs webOS 5 or later. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/laurorual/sysdvr-webos?style=flat-square)
@@ -160,6 +160,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [2048](https://github.com/Kzuismee/2048-Port-for-WebOS) - The classic 2048 puzzle game, played with the remote. ![Stars](https://img.shields.io/github/stars/Kzuismee/2048-Port-for-WebOS?style=flat-square)
 - [xbStreamTV](https://github.com/TDGalea/xbStreamTV) - Local Xbox One and Series S/X streaming client. Tested only on webOS 4.10 so far. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/TDGalea/xbStreamTV?style=flat-square)
 - [ioquake3](https://github.com/pulpoff/webos-ioquake3) - The Quake III Arena engine with the game demo included. Add your own game data for the full game. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pulpoff/webos-ioquake3?style=flat-square)
+- [srb2](https://github.com/tolgakurtuluss/srb2-webos) - Sonic Robo Blast 2 (SRB2), the free 3D Sonic fan game by Sonic Team Junior, running natively on LG webOS TVs. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/srb2-webos?style=flat-square)
 
 ### Ambilight and lighting
 
@@ -231,11 +232,11 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [LG HA Control](https://github.com/UbhiTS/lg-ha-control) - Home Assistant dashboard and controller for the TV, with QR sign-in and live cameras. Works from webOS 3.5. ![Stars](https://img.shields.io/github/stars/UbhiTS/lg-ha-control?style=flat-square)
 - [Crosshair Overlay](https://github.com/AbbieDoobie/webos-crosshair) - Customizable crosshair drawn over whatever the TV shows, for console and PC games. Rooted TVs only. ![Stars](https://img.shields.io/github/stars/AbbieDoobie/webos-crosshair?style=flat-square)
 - [Traffic Monitor](https://github.com/dzienisz/trafficmon-webos) - Shows how much data a rooted TV sends to and receives from each remote host. ![Stars](https://img.shields.io/github/stars/dzienisz/trafficmon-webos?style=flat-square)
-- [File Manager](https://github.com/pulpoff/webos-file-manager) - File manager and media player for USB, SMB and SFTP on rooted TVs. ![Stars](https://img.shields.io/github/stars/pulpoff/webos-file-manager?style=flat-square)
+- [File Manager](https://github.com/pulpoff/webos-file-manager) - Media player and file manager for USB, SMB and SFTP on rooted TVs. ![Stars](https://img.shields.io/github/stars/pulpoff/webos-file-manager?style=flat-square)
 - [Night Mode Scheduler](https://github.com/dmilin1/LGNightModeScheduler) - Scheduled blue light reduction and pixel brightness for rooted TVs on webOS 6.5.3 or later. ![Stars](https://img.shields.io/github/stars/dmilin1/LGNightModeScheduler?style=flat-square)
 - [CA Bundle Manager](https://github.com/alpinesox/lg-homebrew-ca-bundle-updater) - Selects, applies and updates the TV's trusted certificate authorities. Rooted TVs only. ![Stars](https://img.shields.io/github/stars/alpinesox/lg-homebrew-ca-bundle-updater?style=flat-square)
 - [Good Splash Replacer](https://github.com/helv-io/good-splash-replacer) - Replaces the LG logo on the power-off screen with your own image, without writing to flash. Rooted TVs only. ![Stars](https://img.shields.io/github/stars/helv-io/good-splash-replacer?style=flat-square)
-
+- [Pouch File Manager](https://github.com/tolgakurtuluss/pouch-webos) - A file manager and archive viewer for LG webOS TVs, made for the remote control. ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/pouch-webos?style=flat-square)
 
 ### Privacy and debloating
 
@@ -322,6 +323,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Glasshouse network-filtering discussion](https://github.com/rorygallagher2024/glasshouse/discussions/932) - Discussion about network-level filtering on webOS TVs.
 - [Guide about rooting your TV](https://tv.slada.sk/guides/rooting-guide) - Guide for rooting shared on "tv.slada.sk" website.
 - [webOS Native App Kit](https://github.com/Native-Webos/webos-native-app-kit) - Guide for native (C++/SDL/OpenGL ES) applications development kit.
+- [webOS Lab app](https://github.com/tolgakurtuluss/webos-lab) - A desktop app written in Rust for testing LG webOS TV apps on your computer. Open an .ipk, pick a webOS version and a kind of TV, and the app runs in the browser engine that webOS version ships.
 
 ## Contributing
 
