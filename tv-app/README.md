@@ -2,20 +2,55 @@
 
 An app store for LG webOS TVs. It shows the [Awesome webOS app catalog](https://tolgakurtuluss.github.io/awesome-webos/), and any other Homebrew Channel repository you add, and installs, updates and removes apps through [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel)'s own service.
 
+![Discover page with the spotlight and the updates shelf](screenshots/discover.png)
+
 ## What it does
 
-- **Discover:** a rotating spotlight, then shelves: updates for this TV, new and updated apps, most downloaded, most starred on GitHub, apps that need no root, one shelf for each other source, and one for each category.
-- **App cards:** download count, GitHub stars, and whether the app is new, installed or has an update. A card that stays in focus for a moment opens a preview with its description, version, size, root requirement and installed version.
-- **App page:** install, update, open and remove buttons with download progress; downloads, stars, version (installed and latest), size, last update and root requirement; screenshots from the project's README; the latest release notes; the full description; and a QR code for the project page.
-- **Updates:** compares each installed app with the catalog's version and updates one or all of them, one after another.
-- **Library:** the catalog's apps that are on this TV, sortable like the rest.
-- **Sorting:** by downloads, GitHub stars, last update, name or size, high to low or low to high, with root and source filters.
-- **Search:** names, descriptions, categories and project names.
-- **App sources:** Awesome webOS is always on. Homebrew Channel's official repository and itsRealM12C's repository are added already, and you can add any other address in Homebrew Channel's format under Settings. An app in more than one source shows once.
-- **Status bar:** clock, free space for apps, and whether the TV is rooted.
-- **Settings:** dark or OLED black, previews on or off, adding the catalog to Homebrew Channel, refresh.
+### Find apps
 
-It keeps the last catalog it loaded, so it still opens without internet.
+- **Discover:** a rotating spotlight, then shelves: updates for this TV, new and updated apps, most downloaded, most starred on GitHub, apps that need no root, one shelf for each other source, and one for each category.
+- **Apps:** every app in a grid, with categories and a filter bar: sort by downloads, GitHub stars, last update, name or size, in either order, and filter by root requirement and source.
+- **App cards:** download count, GitHub stars, and whether the app is new, updated, installed or has an update waiting. A card that stays in focus for a moment opens a preview.
+- **Search:** names, descriptions, categories and project names, with the TV's own keyboard.
+
+| All apps | Search |
+|---|---|
+| ![All apps with the filter bar and categories](screenshots/apps.png) | ![Search results while typing](screenshots/search.png) |
+
+### Install, update and remove
+
+- **App page:** install, update, open and remove, with download progress on the button; downloads, stars, version (installed and latest), size, last update and root requirement; screenshots from the project's README; the latest release notes; the full description; and a QR code for the project page.
+- **Installs go through Homebrew Channel's own service**, which downloads the `.ipk` and checks its SHA-256 against the catalog before installing it. Removing an app asks first.
+- **Updates:** compares each installed app with the catalog's version, shows what's new, and updates one or all of them, one after another.
+- **Library:** the catalog's apps that are on this TV, with the same filter bar.
+
+| App page | Installing an update |
+|---|---|
+| ![App page with stats and release notes](screenshots/app-page.png) | ![Update in progress on the app page](screenshots/updating.png) |
+
+| Update available | Removing an app |
+|---|---|
+| ![App page with an update waiting](screenshots/update-available.png) | ![Confirmation before removing an app](screenshots/remove.png) |
+
+| Updates | Library |
+|---|---|
+| ![Updates page with Update all](screenshots/updates.png) | ![Library of installed apps](screenshots/library.png) |
+
+![The TV's own notice after an install](screenshots/installed.png)
+
+### App sources and settings
+
+- **App sources:** Awesome webOS comes first, then Homebrew Channel's official repository, then other sources. itsRealM12C's repository is added already, and you can add any other address in Homebrew Channel's format. An app that a higher source already has isn't shown again from a lower one.
+- **Status bar:** clock, free space for apps, and whether the TV is rooted.
+- **Settings:** dark or OLED black, previews on or off, adding the catalog to Homebrew Channel, opening Homebrew Channel, and refreshing the catalog.
+
+![Settings with the app sources](screenshots/settings.png)
+
+### Made for the remote
+
+- Arrow keys move a clear yellow focus ring; the Magic Remote's pointer and wheel work too, and only take over while the pointer is actually in use.
+- Icons load only for what is on screen, a few at a time, and long lists are built as you scroll, so the app opens quickly even with hundreds of apps.
+- It keeps the last catalog it loaded, so it still opens without internet.
 
 ## Remote
 

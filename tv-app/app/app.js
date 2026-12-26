@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "0.3.0";
+  var VERSION = "0.3.1";
   var BASE = "https://tolgakurtuluss.github.io/awesome-webos/";
   var CATALOG = BASE + "apps.json";
   var HBC = "org.webosbrew.hbchannel";
