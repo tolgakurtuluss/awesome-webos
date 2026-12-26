@@ -16,6 +16,9 @@ body.oled #bg-art.on { opacity: .18; }
 
 .glass { background: rgba(255, 255, 255, .075); border: .1rem solid rgba(255, 255, 255, .13); box-shadow: 0 1.4rem 3.4rem rgba(0, 0, 0, .35); }
 body.oled .glass { background: #0b0b0d; border-color: #24242b; box-shadow: none; }
+/* In OLED black the rule above would also take away the focus ring of glass items (settings
+   rows, update rows), so they get their own, stronger than the theme's. */
+body.oled .glass.focus { background: #1a1a20; border-color: #ffd23f; box-shadow: 0 0 0 .3rem #ffd23f, 0 0 2.4rem rgba(255, 210, 63, .4); }
 
 /* Top bar */
 #top { position: fixed; left: 0; right: 0; top: 0; height: 8rem; z-index: 20; padding: 0 4.5rem; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; background: -webkit-linear-gradient(top, rgba(7, 8, 15, .92), rgba(7, 8, 15, 0)); background: linear-gradient(to bottom, rgba(7, 8, 15, .92), rgba(7, 8, 15, 0)); }
