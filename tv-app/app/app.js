@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "0.2.0";
+  var VERSION = "0.2.1";
   var BASE = "https://tolgakurtuluss.github.io/awesome-webos/";
   var CATALOG = BASE + "apps.json";
   var HBC = "org.webosbrew.hbchannel";
@@ -442,11 +442,17 @@
       seen[keyOf(p)] = p;
       list.push(p);
     });
+    // Sources rank in list order: Awesome webOS first, then Homebrew Channel's official
+    // repository, then other sources. An app that a higher source already has is not
+    // shown again from a lower one, even when the lower one carries another version of it.
+    var owner = {}, first = {};
+    each(list, function (p) { owner[p.id] = sources[0].url; if (!first[p.id]) first[p.id] = p; });
     each(sources, function (src) {
       if (src.fixed || !src.on || !loaded[src.url]) return;
       each(loaded[src.url], function (raw) {
-        var k = keyOf(raw);
-        if (seen[k]) { if (seen[k].src.indexOf(src.name) < 0) seen[k].src.push(src.name); return; }
+        var k = keyOf(raw), mine = owner[raw.id];
+        if (mine && mine !== src.url) { if (first[raw.id].src.indexOf(src.name) < 0) first[raw.id].src.push(src.name); return; }
+        if (seen[k]) return;
         var p = copy(raw);
         p.slug = src.url + "#" + p.id + "#" + (p.variant || "");
         p.src = [src.name];
@@ -455,6 +461,8 @@
         p.repo = repoOf(p);
         p.extra = {};
         seen[k] = p;
+        owner[p.id] = src.url;
+        if (!first[p.id]) first[p.id] = p;
         list.push(p);
       });
     });
