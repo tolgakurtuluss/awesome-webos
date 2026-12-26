@@ -182,8 +182,9 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 ### TV utilities
 - [LGTV Companion](https://github.com/JPersson77/LGTVCompanion) - Windows utility that automatically turns LG webOS TVs on and off with the PC, with command-line control and automation support. ![Stars](https://img.shields.io/github/stars/JPersson77/LGTVCompanion?style=flat-square)
-- [WebOS-ATL](https://github.com/sarahahzub/WebOS-ATL) - Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine. ![Stars](https://img.shields.io/github/stars/sarahahzub/WebOS-ATL?style=flat-square)
+- [awesome-webos App Store](https://github.com/tolgakurtuluss/awesome-webos) - Webos unofficial app store consisting of awesome-webos, official homebrew apps and other resources for discovering all community developed webOS apps natively. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/awesome-webos?style=flat-square)
 
+- [WebOS-ATL](https://github.com/sarahahzub/WebOS-ATL) - Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine. ![Stars](https://img.shields.io/github/stars/sarahahzub/WebOS-ATL?style=flat-square)
 - [dts_restore_plus](https://github.com/josippapez/dts_restore_plus) - Restore DTS audio playback (and add Matroska Dolby Vision support) on rooted LG webOS TVs, where LG deliberately removed DTS decoding in firmware. ![Stars](https://img.shields.io/github/stars/josippapez/dts_restore_plus?style=flat-square)
 - [LG-USB-2-ETH0](https://github.com/ohmybahgosh/LG-USB-2-ETH0) - Make a USB Ethernet adapter the TV's eth0 on rooted LG webOS TVs, safely and at every boot. ![Stars](https://img.shields.io/github/stars/ohmybahgosh/LG-USB-2-ETH0?style=flat-square)
 - [AmazOff Patcher](https://github.com/azoffshowy/AmazOff) - Patching utility available through the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/azoffshowy/AmazOff?style=flat-square)
@@ -237,7 +238,6 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [CA Bundle Manager](https://github.com/alpinesox/lg-homebrew-ca-bundle-updater) - Selects, applies and updates the TV's trusted certificate authorities. Rooted TVs only. ![Stars](https://img.shields.io/github/stars/alpinesox/lg-homebrew-ca-bundle-updater?style=flat-square)
 - [Good Splash Replacer](https://github.com/helv-io/good-splash-replacer) - Replaces the LG logo on the power-off screen with your own image, without writing to flash. Rooted TVs only. ![Stars](https://img.shields.io/github/stars/helv-io/good-splash-replacer?style=flat-square)
 - [Pouch File Manager](https://github.com/tolgakurtuluss/pouch-webos) - A file manager and archive viewer for LG webOS TVs, made for the remote control. ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/pouch-webos?style=flat-square)
-- [awesome-webos App Store](https://github.com/tolgakurtuluss/awesome-webos) - Webos unofficial app store consisting of awesome-webos, official homebrew apps and other resources for discovering all community developed webOS apps natively. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/awesome-webos?style=flat-square)
 
 ### Privacy and debloating
 
