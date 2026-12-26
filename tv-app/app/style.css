@@ -180,3 +180,30 @@ body.oled #modal .box { background: #0b0b0d; }
 .k.red { background: #ff4d5e; } .k.green { background: #2ecc71; } .k.yellow { background: #ffd23f; } .k.blue { background: #3a8bff; }
 #toast { position: fixed; left: 50%; bottom: 4rem; z-index: 50; max-width: 90rem; -webkit-transform: translate(-50%, 2rem); transform: translate(-50%, 2rem); padding: 1.2rem 2.2rem; border-radius: 3rem; background: #fff; color: #10122a; font-size: 1.35rem; font-weight: 600; opacity: 0; -webkit-transition: opacity .25s, -webkit-transform .25s; transition: opacity .25s, transform .25s; }
 #toast.show { opacity: 1; -webkit-transform: translate(-50%, 0); transform: translate(-50%, 0); }
+
+/* Filter bar on Apps and Library: fixed-width boxes with a label over each value. */
+.fbar { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: .9rem; border-radius: 1.8rem; white-space: nowrap; }
+.fbox { width: 21rem; margin-right: 1rem; padding: .7rem 1.4rem .8rem; border-radius: 1.2rem; background: rgba(255, 255, 255, .07); text-align: left; overflow: hidden; -webkit-transition: -webkit-transform .16s, background .16s; transition: transform .16s, background .16s; }
+.fbox .fl { display: block; font-size: 1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9ea3c9; }
+.fbox .fv { display: block; margin-top: .2rem; font-size: 1.35rem; font-weight: 700; color: #eef0ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fbox.on { background: rgba(139, 123, 255, .3); }
+.fbox.focus { background: #fff; }
+.fbox.focus .fl { color: #5b5f86; }
+.fbox.focus .fv { color: #10122a; }
+.fhint { margin-left: auto; padding-right: 1rem; font-size: 1.1rem; color: #8d92b8; }
+.sep { height: 0; margin: 1.4rem 0 .4rem; border-top: .12rem solid rgba(255, 255, 255, .14); }
+body.oled .sep { border-top-color: #2a2a2e; }
+
+/* What has the focus: a thick yellow ring and a lift, the same on every kind of item, so it
+   reads from across the room and never looks like a chosen (purple) state. */
+.f.focus { position: relative; z-index: 3; }
+.btn.focus, .fbox.focus, .tab.focus { box-shadow: 0 0 0 .3rem #ffd23f, 0 0 2.6rem rgba(255, 210, 63, .45), 0 1rem 2.4rem rgba(0, 0, 0, .45); }
+.card.focus { -webkit-transform: scale(1.1); transform: scale(1.1); box-shadow: 0 0 0 .35rem #ffd23f, 0 0 3rem rgba(255, 210, 63, .5), 0 1.6rem 3.6rem rgba(0, 0, 0, .6); }
+.card.focus .t { color: #fff; }
+.urow.focus, .set.focus { background: rgba(255, 255, 255, .16); box-shadow: 0 0 0 .3rem #ffd23f, 0 0 2.4rem rgba(255, 210, 63, .4); }
+.shot.focus { box-shadow: 0 0 0 .35rem #ffd23f, 0 1.4rem 3rem rgba(0, 0, 0, .5); }
+#q.focus { border-color: #ffd23f; box-shadow: 0 0 0 .2rem #ffd23f; }
+/* Items that are not in focus step back a little while the remote is in use. */
+.card { opacity: .92; }
+.card.focus { opacity: 1; }
+body.pointer .card { opacity: 1; }

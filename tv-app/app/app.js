@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "0.2.1";
+  var VERSION = "0.2.2";
   var BASE = "https://tolgakurtuluss.github.io/awesome-webos/";
   var CATALOG = BASE + "apps.json";
   var HBC = "org.webosbrew.hbchannel";
@@ -31,7 +31,7 @@
   var CAT = {};
   CATS.forEach(function (c) { CAT[c[0]] = { name: c[1], color: c[2] }; });
   var SORTS = [["popular", "Most downloaded"], ["stars", "GitHub stars"], ["updated", "Recently updated"], ["name", "Name"], ["size", "Size"]];
-  var ROOTS = [["any", "Root: any"], ["noroot", "No root needed"], ["root", "Needs root"]];
+  var ROOTS = [["any", "Any"], ["noroot", "No root needed"], ["root", "Needs root"]];
   var KEY = { LEFT: 37, UP: 38, RIGHT: 39, DOWN: 40, ENTER: 13, BACK: 461, ESC: 27, BKSP: 8, RED: 403, GREEN: 404, YELLOW: 405, BLUE: 406 };
 
   var apps = [], byId = {}, stats = {}, extra = {}, catalogDate = "";
@@ -805,26 +805,40 @@
     }
   }
   function button(label, cls, act) { var b = el("button", "btn f " + (cls || ""), label); b._act = act; return b; }
+  /* The filter bar: labelled groups in fixed-width boxes, so the row keeps its shape whatever
+     each button says. OK on a box moves to its next value. */
+  function filterBox(label, value, cls, act) {
+    var b = el("button", "fbox f" + (cls ? " " + cls : ""));
+    b.appendChild(el("span", "fl", label));
+    b.appendChild(el("span", "fv", value));
+    b._act = act;
+    return b;
+  }
   function toolbar(page, lines, withCats) {
-    var box = el("div", "line toolbar"), items = [];
+    var box = el("div", "line toolbar"), panel = el("div", "fbar glass"), items = [];
     var sortName = first(SORTS, function (s) { return s[0] === settings.sort; })[1];
-    items.push(button("Sort: " + sortName, "", function () { cycleSort(); }));
-    items.push(button(settings.dir === "desc" ? "\u2193 High to low" : "\u2191 Low to high", "", function () { settings.dir = settings.dir === "desc" ? "asc" : "desc"; save(); render(); }));
-    items.push(button(first(ROOTS, function (r) { return r[0] === settings.root; })[1], settings.root !== "any" ? "on" : "", function () {
+    var asc = settings.dir === "asc";
+    var dirText = settings.sort === "name" ? (asc ? "A to Z" : "Z to A") : settings.sort === "updated" ? (asc ? "Oldest first" : "Newest first") : (asc ? "Low to high" : "High to low");
+    items.push(filterBox("Sort by", sortName, "", function () { cycleSort(); }));
+    items.push(filterBox("Order", (asc ? "\u2191 " : "\u2193 ") + dirText, "", function () { settings.dir = asc ? "desc" : "asc"; save(); render(); }));
+    items.push(filterBox("Root", first(ROOTS, function (r) { return r[0] === settings.root; })[1], settings.root !== "any" ? "on" : "", function () {
       var i = 0; each(ROOTS, function (r, j) { if (r[0] === settings.root) i = j; });
       settings.root = ROOTS[(i + 1) % ROOTS.length][0]; save(); render();
     }));
     var on = sources.filter(function (s) { return s.on && (s.fixed || loaded[s.url]); });
     if (on.length > 1) {
       if (settings.src !== "all" && !first(on, function (s) { return s.name === settings.src; })) settings.src = "all";
-      items.push(button(settings.src === "all" ? "All sources" : settings.src, settings.src !== "all" ? "on" : "", function () {
+      items.push(filterBox("Source", settings.src === "all" ? "All sources" : settings.src, settings.src !== "all" ? "on" : "", function () {
         var names = ["all"].concat(on.map(function (s) { return s.name; })), i = names.indexOf(settings.src);
         settings.src = names[(i + 1) % names.length]; save(); render();
       }));
     }
-    each(items, function (b) { box.appendChild(b); });
+    each(items, function (b) { panel.appendChild(b); });
+    panel.appendChild(el("span", "fhint", "OK changes a filter"));
+    box.appendChild(panel);
     page.appendChild(box);
     addLine(lines, items);
+    if (withCats) { var sep = el("div", "line"); sep.appendChild(el("div", "sep")); page.appendChild(sep); }
     if (withCats) {
       var cbox = el("div", "line"), wrap = el("div", "track-wrap"), track = el("div", "track"), citems = [];
       wrap.style.paddingTop = ".6rem"; wrap.style.paddingBottom = ".6rem";
@@ -832,7 +846,7 @@
       var counts = {};
       each(apps, function (a) { if (rootOk(a)) counts[a.category] = (counts[a.category] || 0) + 1; });
       var mk = function (slug, name, n) {
-        var b = button(name + "  " + n, "cat" + (view.cat === slug ? " on" : ""), function () { view.cat = slug; view.memory.apps = { li: 1, ii: citems.indexOf(b) }; render(); });
+        var b = button((view.cat === slug ? "\u2713 " : "") + name + "  " + n, "cat" + (view.cat === slug ? " on" : ""), function () { view.cat = slug; view.memory.apps = { li: 1, ii: citems.indexOf(b) }; render(); });
         citems.push(b); track.appendChild(b);
       };
       var total = 0;
@@ -1436,7 +1450,23 @@
     }
     return null;
   }
+  /* The Magic Remote's pointer moves the focus only while it is in use. When the pointer is
+     hidden (arrow keys, or a remote without a pointer), the page slides under where it last
+     was, and the browser still sends mouseover for whatever passes beneath it. That used to
+     pull the focus away from where the arrow keys had put it. */
+  var pointerOn = false, lastMouse = null;
+  document.addEventListener("keydown", function () { pointerOn = false; document.body.className = document.body.className.replace(/ ?\bpointer\b/g, ""); }, true);
+  document.addEventListener("mousemove", function (e) {
+    var at = e.screenX + "," + e.screenY;
+    if (lastMouse !== null && at !== lastMouse && !pointerOn) { pointerOn = true; if (!/\bpointer\b/.test(document.body.className)) document.body.className += " pointer"; }
+    lastMouse = at;
+  });
+  document.addEventListener("cursorStateChange", function (e) {
+    var v = e && e.detail && e.detail.visibility;
+    if (v === false) { pointerOn = false; document.body.className = document.body.className.replace(/ ?\bpointer\b/g, ""); }
+  });
   document.addEventListener("mouseover", function (e) {
+    if (!pointerOn) return;
     var n = focusableOf(e.target);
     if (!n || n === current()) return;
     if (/\btab\b/.test(n.className)) {
