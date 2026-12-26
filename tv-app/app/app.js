@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "0.2.2";
+  var VERSION = "0.3.0";
   var BASE = "https://tolgakurtuluss.github.io/awesome-webos/";
   var CATALOG = BASE + "apps.json";
   var HBC = "org.webosbrew.hbchannel";
@@ -559,16 +559,35 @@
     if (view.page === "updates" && !jobs[a.id]) render();
   }
   /* Icons load as their row comes near the screen, so a page of 150 apps opens at once. */
-  function loadIcons(scope) {
-    var imgs = scope.querySelectorAll("img[data-src]"), w = window.innerWidth, h = window.innerHeight;
-    each(imgs, function (img) {
-      var r = img.getBoundingClientRect();
-      if (r.bottom > -h * 0.5 && r.top < h * 1.6 && r.right > -w * 0.3 && r.left < w * 1.6) {
-        var src = img.getAttribute("data-src");
-        img.removeAttribute("data-src");
-        icon(img, { iconUri: src });
-      }
-    });
+  /* Icons load only for what is on screen, once the focus has stopped moving, and a few at a
+     time, so opening the app or holding an arrow key doesn't start hundreds of downloads. */
+  var iconQueue = [], iconBusy = 0, ICON_AT_ONCE = 4, iconTimer = null;
+  function loadIcons(scope, wait) {
+    clearTimeout(iconTimer);
+    iconTimer = setTimeout(function () {
+      iconQueue = [];
+      var imgs = scope.querySelectorAll("img[data-src]"), w = window.innerWidth, h = window.innerHeight;
+      each(imgs, function (img) {
+        var r = img.getBoundingClientRect();
+        if (r.width && r.bottom > 0 && r.top < h && r.right > 0 && r.left < w) iconQueue.push(img);
+      });
+      pumpIcons();
+    }, wait === undefined ? 300 : wait);
+  }
+  function pumpIcons() {
+    while (iconBusy < ICON_AT_ONCE && iconQueue.length) {
+      var img = iconQueue.shift(), src = img.getAttribute("data-src");
+      if (!src) continue;
+      img.removeAttribute("data-src");
+      iconBusy++;
+      (function (img, src) {
+        var done = false, finish = function () { if (done) return; done = true; iconBusy--; pumpIcons(); };
+        img.onload = finish;
+        img.onerror = function () { img.onerror = null; img.src = "icon130.png"; finish(); };
+        setTimeout(finish, 8000);
+        img.src = src;
+      })(img, src);
+    }
   }
 
   /* ---------- Focus engine ----------
@@ -592,6 +611,7 @@
     var old = current();
     if (old) old.className = old.className.replace(/ ?\bfocus\b/g, "");
     ctx.li = li; ctx.ii = ii;
+    growTo(ctx, li);
     var n = line.items[ii];
     n.className += " focus";
     ensureVisible();
@@ -626,16 +646,16 @@
     }
     if (ctx.mover) {
       var top = lineTop(n), bottom = top + lineHeight(n), vh = window.innerHeight, y = ctx.y;
-      var topLimit = 9.5 * R, bottomLimit = vh - 5 * R, total = ctx.mover.offsetHeight;
+      var topLimit = 9.5 * R, bottomLimit = vh - 8 * R, total = ctx.mover.offsetHeight;
       if (bottom + y > bottomLimit) y = bottomLimit - bottom;
       if (top + y < topLimit) y = topLimit - top;
       if (ctx.li === 0 || top < vh * 0.42) y = 0;
       if (lineHeight(n) > bottomLimit - topLimit) y = Math.min(y, topLimit - top);
-      y = Math.min(0, Math.max(y, Math.min(0, vh - total - 2 * R)));
+      y = Math.min(0, Math.max(y, Math.min(0, vh - total - 5 * R)));
       ctx.y = y;
       setY(ctx.mover, y);
     }
-    setTimeout(function () { if (ctx) loadIcons(ctx.root); }, now ? 0 : 340);
+    if (ctx) loadIcons(ctx.root, now ? 0 : 300);
   }
   function lineBox(n) { var b = n; while (b && b.parentNode && !(b.className && /\bline\b/.test(b.className))) b = b.parentNode; return b && b.className && /\bline\b/.test(b.className) ? b : n; }
   function lineTop(n) {
@@ -658,7 +678,7 @@
     /* A section taller than the screen scrolls before focus leaves it. */
     if (ctx.mover && n && lineHeight(n) > window.innerHeight - 15 * rem()) {
       var R = rem(), top = lineTop(n), bottom = top + lineHeight(n), vh = window.innerHeight;
-      if (dy > 0 && bottom + ctx.y > vh - 5 * R) { ctx.y = Math.max(ctx.y - vh * 0.45, vh - 5 * R - bottom); setY(ctx.mover, ctx.y); return; }
+      if (dy > 0 && bottom + ctx.y > vh - 8 * R) { ctx.y = Math.max(ctx.y - vh * 0.45, vh - 8 * R - bottom); setY(ctx.mover, ctx.y); return; }
       if (dy < 0 && top + ctx.y < 9.5 * R) { ctx.y = Math.min(ctx.y + vh * 0.45, 9.5 * R - top, 0); setY(ctx.mover, ctx.y); return; }
     }
     var li = ctx.li + dy;
@@ -714,8 +734,14 @@
     var n = current();
     view.memory[view.page] = n && n._app ? { id: n._app.id, li: ctx.li } : ctx ? { li: ctx.li, ii: ctx.ii } : null;
   }
+  /* A page can be rebuilt while it is on screen: when a source finishes loading, the catalog
+     refreshes or Homebrew Channel answers. Keep the focus where the remote left it then, rather
+     than sending it back to the top of the page. */
+  var renderedPage = null;
   function render() {
     hidePop();
+    if (ctx && !inTabs && !modalCtx && $("detail").hidden && renderedPage === view.page && ctx.lines.length) remember();
+    renderedPage = view.page;
     var wasTabs = inTabs, holder = $("pages"), page = el("div", "page");
     cardRegistry = {};
     var c = new Ctx(page, page);
@@ -733,7 +759,7 @@
     var target = c;
     if (over) {
       c.li = 0; c.ii = 0;
-      if (mem && mem.li !== undefined) c.li = Math.min(mem.li, Math.max(0, c.lines.length - 1));
+      if (mem && mem.li !== undefined) { growTo(c, mem.li); c.li = Math.min(mem.li, Math.max(0, c.lines.length - 1)); }
       for (var ol = 0; mem && mem.id && ol < c.lines.length; ol++) {
         var oh = first(c.lines[ol].items, function (n) { return n._app && n._app.id === mem.id; });
         if (oh) { c.li = ol; c.ii = oh._i; break; }
@@ -743,6 +769,7 @@
     }
     var restore = function () {
       if (!target.lines.length) return;
+      if (mem && typeof mem.li === "number") growTo(target, mem.li);
       if (mem && mem.id) {
         for (var li = 0; li < target.lines.length; li++) {
           var hit = first(target.lines[li].items, function (n) { return n._app && n._app.id === mem.id; });
@@ -754,7 +781,7 @@
     };
     restore();
     markTab();
-    setTimeout(function () { loadIcons(page); }, 30);
+    loadIcons(page, 60);
   }
   function setFocusIn(c, li, ii) {
     if (ctx === c) { focusAt(li, ii, true); return; }
@@ -794,15 +821,32 @@
     page.appendChild(box);
     addLine(lines, items, track);
   }
+  /* A grid builds a few rows at first and adds more as the focus gets near its end, so a list
+     of hundreds of apps doesn't build hundreds of cards at once. */
+  var GRID_STEP = 4;
   function grid(page, lines, list, empty) {
     if (!list.length) { var e = el("div", "line"); e.appendChild(el("div", "empty", empty)); page.appendChild(e); return; }
-    for (var i = 0; i < list.length; i += COLS) {
-      var row = el("div", "line grid"), items = [];
-      row.style.paddingTop = i ? "0" : "1.4rem";
-      each(list.slice(i, i + COLS), function (a) { row.appendChild(card(a, items)); });
-      page.appendChild(row);
-      addLine(lines, items);
-    }
+    var next = 0;
+    var more = function () {
+      var last = lines[lines.length - 1];
+      if (last && last.more === more) last.more = null;
+      var stop = Math.min(list.length, next + GRID_STEP * COLS), line = null;
+      for (; next < stop; next += COLS) {
+        var row = el("div", "line grid"), items = [];
+        row.style.paddingTop = next ? "0" : "1.4rem";
+        each(list.slice(next, next + COLS), function (a) { row.appendChild(card(a, items)); });
+        page.appendChild(row);
+        line = addLine(lines, items);
+      }
+      if (line && next < list.length) line.more = more;
+      return !!line;
+    };
+    more();
+  }
+  /* Builds more grid rows until line li exists, or the grid has no more. */
+  function growTo(c, li) {
+    var guard = 0;
+    while (c.lines.length && li >= c.lines.length - 2 && c.lines[c.lines.length - 1].more && guard++ < 200) c.lines[c.lines.length - 1].more();
   }
   function button(label, cls, act) { var b = el("button", "btn f " + (cls || ""), label); b._act = act; return b; }
   /* The filter bar: labelled groups in fixed-width boxes, so the row keeps its shape whatever
@@ -1019,7 +1063,7 @@
         var cnt = el("div", "line"); cnt.appendChild(el("div", "page-sub", plural(list.length, "result", "results"))); res.appendChild(cnt);
         grid(res, lines, list, "Nothing matches \u201c" + view.q.trim() + "\u201d.");
       }
-      setTimeout(function () { loadIcons(res); }, 30);
+      loadIcons(res, 60);
     };
     renderResults();
     resLines = null;
@@ -1111,7 +1155,7 @@
       var b = $("bg-art");
       b.style.backgroundImage = "url('" + (a.iconUri || "icon130.png").replace(/'/g, "%27") + "')";
       b.className = "on";
-    }, 250);
+    }, 600);
   }
   function showPop(n, a) {
     if (current() !== n || !document.body.contains(n)) return;
@@ -1511,5 +1555,5 @@
 
   /* For tests on a computer. */
   window.__store = { state: function () { return { page: view.page, apps: apps.length, installed: installed, jobs: jobs, ctx: ctx, inTabs: inTabs }; },
-    move: move, activate: activate, back: back, go: go, newer: newer, focused: function () { return current(); } };
+    move: move, activate: activate, back: back, go: go, newer: newer, render: render, focused: function () { return current(); } };
 })();

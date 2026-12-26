@@ -93,7 +93,7 @@ body.oled .card { background: #0d0d10; border: .1rem solid #222; }
 .btn .prog i { display: block; height: 100%; background: #3ecf8e; width: 0; }
 
 /* Toolbar on Apps, Library and Search */
-.toolbar { padding: .2rem 0 .6rem; }
+.toolbar { padding-top: .2rem; padding-bottom: .6rem; }
 .toolbar .btn { font-size: 1.25rem; padding: .8rem 1.6rem; }
 .toolbar .btn.on { background: rgba(139, 123, 255, .35); }
 .toolbar .btn.focus { background: #fff; }
@@ -174,7 +174,8 @@ body.oled #modal .box { background: #0b0b0d; }
 #viewer-n { position: absolute; right: 3rem; bottom: 2rem; font-size: 1.3rem; color: #ccc; }
 
 /* Remote key legend and toast */
-#keys { position: fixed; left: 4.5rem; bottom: 1.8rem; z-index: 20; font-size: 1.15rem; color: #9ea3c9; }
+#keys { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 3.2rem 4.5rem 1.6rem; font-size: 1.15rem; color: #9ea3c9; pointer-events: none; background: -webkit-linear-gradient(bottom, rgba(7, 8, 15, .96) 45%, rgba(7, 8, 15, 0)); background: linear-gradient(to top, rgba(7, 8, 15, .96) 45%, rgba(7, 8, 15, 0)); }
+body.oled #keys { background: -webkit-linear-gradient(bottom, #000 45%, rgba(0, 0, 0, 0)); background: linear-gradient(to top, #000 45%, rgba(0, 0, 0, 0)); }
 #keys span { margin-right: 2.2rem; }
 .k { display: inline-block; width: 1.3rem; height: .55rem; border-radius: .3rem; margin-right: .6rem; vertical-align: .15rem; }
 .k.red { background: #ff4d5e; } .k.green { background: #2ecc71; } .k.yellow { background: #ffd23f; } .k.blue { background: #3a8bff; }
@@ -182,7 +183,7 @@ body.oled #modal .box { background: #0b0b0d; }
 #toast.show { opacity: 1; -webkit-transform: translate(-50%, 0); transform: translate(-50%, 0); }
 
 /* Filter bar on Apps and Library: fixed-width boxes with a label over each value. */
-.fbar { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: .9rem; border-radius: 1.8rem; white-space: nowrap; }
+.fbar { display: -webkit-flex; display: flex; box-sizing: border-box; width: 100%; -webkit-align-items: center; align-items: center; padding: .9rem; border-radius: 1.8rem; white-space: nowrap; }
 .fbox { width: 21rem; margin-right: 1rem; padding: .7rem 1.4rem .8rem; border-radius: 1.2rem; background: rgba(255, 255, 255, .07); text-align: left; overflow: hidden; -webkit-transition: -webkit-transform .16s, background .16s; transition: transform .16s, background .16s; }
 .fbox .fl { display: block; font-size: 1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9ea3c9; }
 .fbox .fv { display: block; margin-top: .2rem; font-size: 1.35rem; font-weight: 700; color: #eef0ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
