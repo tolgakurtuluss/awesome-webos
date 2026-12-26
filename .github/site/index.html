@@ -539,13 +539,18 @@ function img(src) {
 function pool() {
   var list = awesome.slice();
   if (state.official && officialLoaded) list = list.concat(official);
-  var seen = {};
-  list.forEach(function (a) { seen[a.id + "|" + ((a.manifest || {}).ipkUrl || "")] = 1; });
+  // Sources rank in this order: Awesome webOS, the official repository, then other sources.
+  // An app that a higher source already has is not shown again from a lower one, even when
+  // the lower one carries another version of it.
+  var owner = {}, seen = {};
+  list.forEach(function (a) { owner[a.id] = a.source; });
   sources.forEach(function (src) {
     if (!src.on || !ext[src.url]) return;
     ext[src.url].forEach(function (a) {
-      var k = a.id + "|" + (a.manifest.ipkUrl || "");
-      if (!seen[k]) { seen[k] = 1; list.push(a); }
+      var mine = owner[a.id], k = a.id + "|" + (a.manifest.ipkUrl || "") + "|" + (a.variant || "");
+      if (mine && mine !== src.url) return;
+      if (seen[k]) return;
+      seen[k] = 1; owner[a.id] = src.url; list.push(a);
     });
   });
   return list;
@@ -626,7 +631,7 @@ function renderFacts() {
   var f = [[awesome.length, "community apps"], [Object.keys(cats).length, "categories"]];
   if (typeof stats.total === "number") f.push([count(stats.total), "downloads on GitHub"]);
   if (officialLoaded) f.push([official.length, "official apps, optional"]);
-  var others = 0; sources.forEach(function (src) { if (src.on && ext[src.url]) others += ext[src.url].length; });
+  var others = pool().filter(function (a) { return a.source === "ext"; }).length;
   if (others) f.push([others, "apps from other sources"]);
   setKids($("facts"), f.map(function (x) { return el("li", {}, el("b", { textContent: x[0] }), el("span", { textContent: x[1] })); }));
 }
