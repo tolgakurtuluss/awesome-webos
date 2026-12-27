@@ -53,6 +53,10 @@ https://tinyurl.com/awesomewebos
 
 The short address points to `https://tolgakurtuluss.github.io/awesome-webos/apps.json`, which you can also use directly. Apps that are already in the official webosbrew repository are not duplicated.
 
+### Awesome App Store on your TV
+
+**[Awesome App Store](tv-app#readme)** brings the catalog to the TV as an app store: more than 300 apps from this catalog, Homebrew Channel's official repository and other community repositories, with downloads, GitHub stars, screenshots, release notes and update checks, in six languages. It installs and updates apps through Homebrew Channel, as a friendlier alternative way to reach them. Get the `.ipk` from the [releases](https://github.com/tolgakurtuluss/awesome-webos/releases?q=tv-app&expanded=true).
+
 Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements and steps. Like everything on this list, the catalog is unofficial and not audited, so read the safety notes at the top of this page first.
 
 ## Apps

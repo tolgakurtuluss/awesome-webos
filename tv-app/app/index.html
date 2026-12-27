@@ -2,26 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Awesome webOS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome App Store</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark">
 <div id="bg"><div id="bg-art"></div></div>
 
 <header id="top">
-  <div class="brand"><img src="icon80.png" alt=""><b>Awesome webOS</b></div>
+  <div class="brand"><img src="icon80.png" alt=""><b>Awesome App Store</b></div>
   <nav id="tabs" class="glass">
-    <button class="tab f" data-page="discover">Discover</button>
-    <button class="tab f" data-page="apps">Apps</button>
-    <button class="tab f" data-page="updates">Updates<span id="upd-n" class="pill" hidden></span></button>
-    <button class="tab f" data-page="library">Library</button>
-    <button class="tab f" data-page="search">Search</button>
-    <button class="tab f" data-page="settings">Settings</button>
+    <button class="tab f" data-page="discover"><span class="lbl">Discover</span></button>
+    <button class="tab f" data-page="apps"><span class="lbl">Apps</span></button>
+    <button class="tab f" data-page="library"><span class="lbl">Library</span><span id="upd-n" class="pill" hidden>0</span></button>
   </nav>
   <div id="status">
-    <span id="st-root" class="chip"></span>
-    <span id="st-disk" class="chip" hidden></span>
     <span id="st-clock"></span>
+    <button class="tab gear f" data-page="settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="100%" height="100%"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.2.4.5.4h4c.3 0 .5-.2.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
   </div>
 </header>
 
@@ -33,20 +30,18 @@
 </section>
 
 <div id="pop" class="glass" hidden></div>
-
-<div id="modal" hidden><div class="glass box" id="modal-box"></div></div>
-
+<div id="modal" hidden><div id="modal-box" class="glass box"></div></div>
 <div id="viewer" hidden><img id="viewer-img" alt=""><div id="viewer-n"></div></div>
+<div id="onboard" hidden><div id="ob-box" class="glass"></div></div>
 
-<footer id="keys">
-  <span><i class="k red"></i>Updates</span>
-  <span><i class="k green"></i>Sort</span>
-  <span><i class="k yellow"></i>Search</span>
-  <span><i class="k blue"></i>Refresh</span>
+<footer id="foot">
+  <div id="f-left"><span id="f-ver"></span><span id="f-bar" hidden>|</span><span id="f-free"></span></div>
+  <div id="f-slogan"></div>
 </footer>
-
 <div id="toast"></div>
+
 <script src="qrcode.min.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

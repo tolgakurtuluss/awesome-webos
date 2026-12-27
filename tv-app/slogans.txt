@@ -1,0 +1,6 @@
+# Slogans shown at the bottom right of Awesome App Store, one per line.
+# The app reads this file from GitHub when it starts, so a change here reaches every TV
+# without an app update. Lines starting with # are skipped; keep each line short (80 characters at most).
+make your TV awesome again.
+wish you an awesome 2027!
+happy new year!
