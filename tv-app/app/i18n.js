@@ -5,6 +5,7 @@ window.I18N = {
   langs: [["en", "English"], ["tr", "Türkçe"], ["de", "Deutsch"], ["es", "Español"], ["fr", "Français"], ["pt", "Português"]],
   dict: {
     "tr": {
+      "Scan to open the project": "Projeyi açmak için okutun",
       "today": "bugün",
       "yesterday": "dün",
       "{0} days ago": "{0} gün önce",
@@ -257,6 +258,7 @@ window.I18N = {
       "Dec": "Ara"
     },
     "de": {
+      "Scan to open the project": "Scannen, um das Projekt zu öffnen",
       "today": "heute",
       "yesterday": "gestern",
       "{0} days ago": "vor {0} Tagen",
@@ -509,6 +511,7 @@ window.I18N = {
       "Dec": "Dez."
     },
     "es": {
+      "Scan to open the project": "Escanea para abrir el proyecto",
       "today": "hoy",
       "yesterday": "ayer",
       "{0} days ago": "hace {0} días",
@@ -761,6 +764,7 @@ window.I18N = {
       "Dec": "dic"
     },
     "fr": {
+      "Scan to open the project": "Scannez pour ouvrir le projet",
       "today": "aujourd'hui",
       "yesterday": "hier",
       "{0} days ago": "il y a {0} jours",
@@ -1013,6 +1017,7 @@ window.I18N = {
       "Dec": "déc."
     },
     "pt": {
+      "Scan to open the project": "Escaneie para abrir o projeto",
       "today": "hoje",
       "yesterday": "ontem",
       "{0} days ago": "há {0} dias",

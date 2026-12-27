@@ -906,7 +906,7 @@ function storeHtml(a) {
   out += '<div class="stats">' + cells.join("") + "</div>";
   var shots = (si.screenshots || []).map(httpsUrl).filter(Boolean);
   if (shots.length) out += '<h3 class="sec">Screenshots</h3><div class="shots">' + shots.map(function (u) {
-    return '<a href="' + esc(u) + '"><img src="' + esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></a>'; }).join("") + "</div>";
+    return '<a href="' + esc(u) + '"><img src="' + esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onload="shotCheck(this)" onerror="shotCheck(this,1)"></a>'; }).join("") + "</div>";
   if (si.notes) out += '<h3 class="sec">What\u2019s new' + (si.tag ? " in " + esc(si.tag) : "") + (si.released ? ", " + esc(day(si.released.slice(0, 10))) : "") + '</h3><div class="notes">' + esc(si.notes) + "</div>";
   var info = [];
   if (si.license && si.license !== "NOASSERTION") info.push(["Licence", esc(si.license)]);
@@ -915,6 +915,16 @@ function storeHtml(a) {
   if (info.length) out += '<dl class="info">' + info.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>";
   return out;
 }
+/* README pictures that turn out to be badges, buttons or icons (small or very wide) are hidden,
+   and so is the whole row when none is left. */
+function isShot(w, h) { return w >= 400 && h >= 220 && w / h <= 3.2 && h / w <= 2.5; }
+window.shotCheck = function (img, failed) {
+  if (!failed && isShot(img.naturalWidth, img.naturalHeight)) return;
+  var a = img.parentNode, row = a && a.parentNode;
+  if (!row) return;
+  row.removeChild(a);
+  if (!row.children.length) { var h = row.previousElementSibling; if (h && h.className === "sec") h.remove(); row.remove(); }
+};
 $("d-close").onclick = function () { $("dlg").close(); };
 $("dlg").addEventListener("close", function () { history.replaceState(history.state, "", location.pathname + location.search); });
 $("dlg").addEventListener("click", function (e) { if (e.target === $("dlg")) $("dlg").close(); });
@@ -933,7 +943,11 @@ $("dlg").addEventListener("click", function (e) { if (e.target === $("dlg")) $("
     if (m.ipkSize) st.push(["", mb(m.ipkSize), ""]);
     if (a.released || a.updated) st.push(["Updated ", day(a.released || a.updated), ""]);
     var shotImg = shot ? el("img", { className: "shot", alt: "", referrerPolicy: "no-referrer" }) : null;
-    if (shotImg) { shotImg.onerror = function () { shotImg.remove(); }; shotImg.src = shot; }
+    if (shotImg) {
+      shotImg.onerror = function () { shotImg.remove(); };
+      shotImg.onload = function () { if (!isShot(shotImg.naturalWidth, shotImg.naturalHeight)) shotImg.remove(); };
+      shotImg.src = shot;
+    }
     setKids(pop, [
       el("div", { className: "ph" }, img(a.iconUri), el("div", {}, el("b", { textContent: a.title }), el("small", { textContent: catInfo(a.category).name + (m.rootRequired === true ? " \u00b7 needs root" : m.rootRequired === false ? " \u00b7 no root needed" : "") }))),
       shotImg,

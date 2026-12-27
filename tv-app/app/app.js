@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0.1";
+  var VERSION = "1.0.2";
   var NAME = "Awesome App Store";
   var BASE = "https://tolgakurtuluss.github.io/awesome-webos/";
   var CATALOG = BASE + "apps.json";
@@ -1363,18 +1363,59 @@
     st.appendChild(box);
     inner.appendChild(st);
 
-    if (x.screenshots && x.screenshots.length) {
-      var sh = el("div", "line");
-      sh.appendChild(el("h2", "sec-h", t("Screenshots")));
+    /* The strip opens with a QR code for the project's GitHub page, then the README's pictures.
+       A picture that turns out to be a badge, a button or an icon (small or very wide) is
+       dropped when it loads. */
+    var projectUrl = a.repo ? "https://github.com/" + a.repo : (m.sourceUrl || "");
+    var shotList = x.screenshots || [];
+    if (projectUrl || shotList.length) {
+      var sh = el("div", "line"), secH = el("h2", "sec-h", shotList.length ? t("Screenshots") : t("Project"));
+      sh.appendChild(secH);
       var wrap = el("div", "track-wrap"), track = el("div", "track"), shots = [];
       track.style.position = "relative";
       wrap.style.paddingTop = ".8rem";
-      each(x.screenshots, function (u, i) {
+      if (projectUrl) {
+        var qc = el("button", "shot qrshot f"), qi = qrImage(projectUrl, 5), qt = el("div", "qrt");
+        if (qi) qc.appendChild(qi);
+        qt.appendChild(el("b", "", t("Scan to open the project")));
+        qt.appendChild(el("span", "", projectUrl.replace(/^https:\/\//, "")));
+        qc.appendChild(qt);
+        qc._act = function () { showQr(projectUrl, t("{0} on GitHub", a.title), t("Scan with your phone to open the project page. The developer can be reached there.")); };
+        track.appendChild(qc);
+        shots.push(qc);
+      }
+      each(shotList, function (u) {
         var s = el("button", "shot f"), img = el("img");
-        img.onerror = function () { s.style.display = "none"; };
+        var drop = function () {
+          if (!s.parentNode) return;
+          s.parentNode.removeChild(s);
+          var line = s._line;
+          if (!line) return;
+          var k = line.items.indexOf(s);
+          if (k < 0) return;
+          line.items.splice(k, 1);
+          each(line.items, function (n, j) { n._i = j; });
+          var dc = detailCtx, li = dc ? dc.lines.indexOf(line) : -1;
+          if (!line.items.length && dc && li >= 0) {
+            dc.lines.splice(li, 1);
+            if (sh.parentNode) sh.parentNode.removeChild(sh);
+            if (dc.li >= li && dc.li > 0) dc.li--;
+          } else if (!track.querySelector("img")) secH.textContent = t("Project");
+          if (dc && ctx === dc && dc.lines.length) focusAt(Math.min(dc.li, dc.lines.length - 1), Math.min(dc.ii, dc.lines[Math.min(dc.li, dc.lines.length - 1)].items.length - 1), true);
+        };
+        img.addEventListener("load", function () {
+          var w = img.naturalWidth, h = img.naturalHeight;
+          if (!(w >= 400 && h >= 220 && w / h <= 3.2 && h / w <= 2.5)) drop();
+        });
+        img.addEventListener("error", drop);
         img.setAttribute("data-src", u);
         s.appendChild(img);
-        s._act = function () { viewer(x.screenshots, i); };
+        s._url = u;
+        s._act = function () {
+          var list = [];
+          each(track.childNodes, function (n) { if (n._url) list.push(n._url); });
+          viewer(list, Math.max(0, list.indexOf(u)));
+        };
         track.appendChild(s);
         shots.push(s);
       });

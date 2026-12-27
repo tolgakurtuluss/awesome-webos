@@ -18,7 +18,7 @@ The app store for LG webOS homebrew. **More than 300 apps** in one place on your
 
 ### Install, update and remove
 
-- **App page:** install, update, open and remove, with download progress on the button; downloads, stars, version (installed and latest), size, last update and root requirement; screenshots from the project's README; the latest release notes; the full description; and a QR code for the project page, where the app's developer can be reached.
+- **App page:** install, update, open and remove, with download progress on the button; downloads, stars, version (installed and latest), size, last update and root requirement; a strip that opens with a QR code for the project's GitHub page, where the app's developer can be reached, followed by screenshots from the project's README (badges, buttons and icons are left out); the latest release notes; and the full description.
 - **Installs go through Homebrew Channel's own service**, which downloads the `.ipk` and checks its SHA-256 against the catalog before installing it. Removing an app asks first.
 - **Library:** the apps on this TV. The number on the Library tab counts waiting updates; at the top of Library you see what changed and update one app or all of them, one after another.
 
