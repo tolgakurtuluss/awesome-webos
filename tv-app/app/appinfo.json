@@ -1,10 +1,10 @@
 {
   "id": "com.tk.awesomewebos",
-  "version": "0.3.1",
+  "version": "1.0.0",
   "vendor": "Awesome webOS",
   "type": "web",
   "main": "index.html",
-  "title": "Awesome webOS",
+  "title": "Awesome App Store",
   "icon": "icon80.png",
   "largeIcon": "icon130.png",
   "iconColor": "#10122a",
