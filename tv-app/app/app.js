@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.0.1";
   var NAME = "Awesome App Store";
   var BASE = "https://tolgakurtuluss.github.io/awesome-webos/";
   var CATALOG = BASE + "apps.json";
@@ -1257,7 +1257,7 @@
     var rows = [], row = [];
     each(I18N.langs, function (l) {
       row.push([l[1], l[0] === lang ? "pri" : "", function () { pickLang(l[0]); save(); hideModal(); render(); }]);
-      if (row.length === 4) { rows.push(row); row = []; }
+      if (row.length === 3) { rows.push(row); row = []; }
     });
     if (row.length) rows.push(row);
     openModalRows(box, rows, "langs");
@@ -1589,7 +1589,7 @@
   function paintOnboard() {
     var box = $("ob-box"), lines = [], s = obStep;
     clear(box);
-    box.className = "glass ob-" + (s === 0 ? "welcome" : s === 1 ? "safety" : s >= 3 && s < 3 + TOUR ? "tour" : s === 7 ? "end" : "offer");
+    box.className = "glass ob-" + (s === 0 ? "welcome" : s === 1 ? "safety" : s >= 3 && s < 3 + TOUR ? "tour" : s === 7 ? "final" : "offer");
     var kick = function (txt) { box.appendChild(el("div", "ob-kick", txt)); };
     var para = function (txt, cls) { box.appendChild(el("p", cls || "", txt)); };
     var row = function (items) { var r = el("div", "ob-acts"); each(items, function (b) { r.appendChild(b); }); box.appendChild(r); addLine(lines, items); };

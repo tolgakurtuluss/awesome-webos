@@ -4,9 +4,6 @@ The app store for LG webOS homebrew. **More than 300 apps** in one place on your
 
 ![Discover page with the spotlight and the updates shelf](screenshots/discover.png)
 
-> [!NOTE]
-> The screenshots are from version 0.3. Version 1.0 has the same pages with a simpler top bar (Discover, Apps, Library and a gear for Settings), search on the Apps page and updates inside Library.
-
 ## What it does
 
 ### Find apps
@@ -17,7 +14,7 @@ The app store for LG webOS homebrew. **More than 300 apps** in one place on your
 
 | All apps | Search |
 |---|---|
-| ![All apps with the filter bar and categories](screenshots/apps.png) | ![Search results while typing](screenshots/search.png) |
+| ![All apps with the filter bar and categories](screenshots/apps.png) | ![Search open on the Apps page with one result](screenshots/search.png) |
 
 ### Install, update and remove
 
@@ -25,19 +22,15 @@ The app store for LG webOS homebrew. **More than 300 apps** in one place on your
 - **Installs go through Homebrew Channel's own service**, which downloads the `.ipk` and checks its SHA-256 against the catalog before installing it. Removing an app asks first.
 - **Library:** the apps on this TV. The number on the Library tab counts waiting updates; at the top of Library you see what changed and update one app or all of them, one after another.
 
-| App page | Installing an update |
+| App page | Installing |
 |---|---|
-| ![App page with stats and release notes](screenshots/app-page.png) | ![Update in progress on the app page](screenshots/updating.png) |
+| ![App page with stats and release notes](screenshots/app-page.png) | ![Install in progress on the app page](screenshots/installing.png) |
 
-| Update available | Removing an app |
+| Installed | Update available |
 |---|---|
-| ![App page with an update waiting](screenshots/update-available.png) | ![Confirmation before removing an app](screenshots/remove.png) |
+| ![The TV's own notice after an install, with Open and Remove](screenshots/installed.png) | ![App page with an update from v0.2.0 to v0.3.0](screenshots/update-available.png) |
 
-| Updates | Library |
-|---|---|
-| ![Updates with Update all](screenshots/updates.png) | ![Library of installed apps](screenshots/library.png) |
-
-![The TV's own notice after an install](screenshots/installed.png)
+![Library with an update waiting and Update all](screenshots/library.png)
 
 ### Sources, settings and languages
 
@@ -47,7 +40,9 @@ The app store for LG webOS homebrew. **More than 300 apps** in one place on your
 - **First run:** a welcome screen with the language choice, safety notes (these are unofficial community apps, used at your own risk), and an optional four-screen tour that can be skipped.
 - **Footer:** the app's version and the free space on the TV on the left, and a slogan on the right. Slogans come from [`slogans.txt`](slogans.txt), which the app reads from GitHub when it starts, so editing that file changes them on every TV without an update.
 
-![Settings](screenshots/settings.png)
+| Welcome and language | Safety notes |
+|---|---|
+| ![Welcome screen with the language choice, here in Turkish](screenshots/welcome.png) | ![Safety notes before the first use](screenshots/safety.png) |
 
 ### Made for the remote and for older TVs
 
