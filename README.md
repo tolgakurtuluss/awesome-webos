@@ -53,10 +53,6 @@ https://tinyurl.com/awesomewebos
 
 The short address points to `https://tolgakurtuluss.github.io/awesome-webos/apps.json`, which you can also use directly. Apps that are already in the official webosbrew repository are not duplicated.
 
-### Awesome App Store on your TV
-
-**[Awesome App Store](tv-app#readme)** brings the catalog to the TV as an app store: more than 300 apps from this catalog, Homebrew Channel's official repository and other community repositories, with downloads, GitHub stars, screenshots, release notes and update checks, in six languages. It installs and updates apps through Homebrew Channel, as a friendlier alternative way to reach them. Get the `.ipk` from the [releases](https://github.com/tolgakurtuluss/awesome-webos/releases?q=tv-app&expanded=true).
-
 Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements and steps. Like everything on this list, the catalog is unofficial and not audited, so read the safety notes at the top of this page first.
 
 ## Apps
@@ -186,8 +182,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 ### TV utilities
 - [LGTV Companion](https://github.com/JPersson77/LGTVCompanion) - Windows utility that automatically turns LG webOS TVs on and off with the PC, with command-line control and automation support. ![Stars](https://img.shields.io/github/stars/JPersson77/LGTVCompanion?style=flat-square)
-- [awesome-webos App Store](https://github.com/tolgakurtuluss/awesome-webos) - Webos unofficial app store consisting of awesome-webos, official homebrew apps and other resources for discovering all community developed webOS apps natively. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/awesome-webos?style=flat-square)
-
+- [Awesome App Store](https://github.com/tolgakurtuluss/awesome-webos) - Unofficial app store for LG webOS TVs with more than 300 apps from Awesome webOS, the official Homebrew Channel repository and other community sources, with downloads, GitHub stars, screenshots, release notes, update checks and six languages. Installs and updates apps through Homebrew Channel. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/awesome-webos?style=flat-square)
 - [WebOS-ATL](https://github.com/sarahahzub/WebOS-ATL) - Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine. ![Stars](https://img.shields.io/github/stars/sarahahzub/WebOS-ATL?style=flat-square)
 - [dts_restore_plus](https://github.com/josippapez/dts_restore_plus) - Restore DTS audio playback (and add Matroska Dolby Vision support) on rooted LG webOS TVs, where LG deliberately removed DTS decoding in firmware. ![Stars](https://img.shields.io/github/stars/josippapez/dts_restore_plus?style=flat-square)
 - [LG-USB-2-ETH0](https://github.com/ohmybahgosh/LG-USB-2-ETH0) - Make a USB Ethernet adapter the TV's eth0 on rooted LG webOS TVs, safely and at every boot. ![Stars](https://img.shields.io/github/stars/ohmybahgosh/LG-USB-2-ETH0?style=flat-square)
