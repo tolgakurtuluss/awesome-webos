@@ -20,6 +20,7 @@ The app store for LG webOS homebrew. **More than 300 apps** in one place on your
 
 - **App page:** install, update, open and remove, with download progress on the button; downloads, stars, version (installed and latest), size, last update and root requirement; a strip that opens with a QR code for the project's GitHub page, where the app's developer can be reached, followed by screenshots from the project's README (badges, buttons and icons are left out); the latest release notes; and the full description.
 - **Installs go through Homebrew Channel's own service**, which downloads the `.ipk` and checks its SHA-256 against the catalog before installing it. Removing an app asks first.
+- **Install from phone:** the phone button left of the gear shows a QR code. Scan it with a phone on the same network, pick an `.ipk` file and send it; the TV shows the package name, version and size and installs it only after you press Install. The page also opens by address with a 4-digit PIN, it's only on while that window is open, and the install goes through Homebrew Channel with a SHA-256 check like any other app.
 - **Library:** the apps on this TV. The number on the Library tab counts waiting updates; at the top of Library you see what changed and update one app or all of them, one after another.
 
 | App page | Installing |
@@ -37,6 +38,7 @@ The app store for LG webOS homebrew. **More than 300 apps** in one place on your
 - **App sources:** Awesome webOS comes first, then Homebrew Channel's official repository, then other sources. itsRealM12C's repository is added already, and any other address in Homebrew Channel's format can be added. An app that a higher source already has isn't shown again from a lower one.
 - **Settings** (the gear at the top right) has five short sections: look and language, Homebrew Channel, app sources, help (the tour and the safety notes again) and feedback, with a QR code that opens a new issue on GitHub.
 - **Languages:** English, Türkçe, Deutsch, Español, Français and Português, picked on the welcome screen and changeable in Settings.
+- **Bottom line:** the app's version, the TV's free space, and its webOS version and firmware on the left; a slogan on the right, read from [`slogans.txt`](slogans.txt) on GitHub so it changes without an app update.
 - **First run:** a welcome screen with the language choice, safety notes (these are unofficial community apps, used at your own risk), and an optional four-screen tour that can be skipped.
 - **Footer:** the app's version and the free space on the TV on the left, and a slogan on the right. Slogans come from [`slogans.txt`](slogans.txt), which the app reads from GitHub when it starts, so editing that file changes them on every TV without an update.
 
@@ -80,7 +82,8 @@ Every app in the store is made by its own developer; for questions, problems or 
 
 - Installs, updates and removals go through Homebrew Channel's service (`org.webosbrew.hbchannel.service`: `install`, `uninstall`, `getAppInfo`), the same calls Homebrew Channel's own screens make. The service downloads the `.ipk`, checks its SHA-256 against the catalog and installs it.
 - Installed versions come from the application manager's `listApps`, or one app at a time from `getAppInfo` where that isn't allowed.
-- Free space comes from `df` through Homebrew Channel's `exec`.
+- Free space comes from `df` through Homebrew Channel's `exec`. The webOS version comes from the system service's `osInfo/query` and the firmware from `getSystemInfo`.
+- Install from phone runs in the app's own small service (`service/`, `com.tk.awesomewebos.service`, plain ES5 for Node.js 0.10 and later). While the window is open it serves a page on port 8905 (or the next free one) that needs the key in the QR code or the PIN; it accepts one file at a time up to 300 MB, only if it's an `.ipk` with a package name, and keeps it in `/media/developer/temp` or `/tmp`. Homebrew Channel then fetches it from `127.0.0.1` (the only address it's served on) with its SHA-256, exactly as it installs catalog apps. Closing the window turns the page off and deletes a file that wasn't installed. `node tv-app/tests/phone-test.js <some.ipk>` tests it on a computer.
 - Stars, release notes and screenshots come from `store.json`, which the catalog build writes. Without it those parts are hidden.
 - Translations are in `app/i18n.js`: each language maps the English text to its own. A missing line shows in English.
 
@@ -96,7 +99,7 @@ The app is plain ES5 with no build step and no CSS variables or grid, so it runs
 
 ```
 npm install -g @webos-tools/cli
-ares-package --no-minify tv-app/app -o dist
+ares-package --no-minify tv-app/app tv-app/service -o dist
 ```
 
 The **Build TV app** workflow does the same on every change under `tv-app/`. On `main`, when the version in `tv-app/app/appinfo.json` has no release yet, it publishes one tagged `tv-app-v<version>` with the `.ipk`.

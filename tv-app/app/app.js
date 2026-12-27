@@ -7,7 +7,9 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0.2";
+  var VERSION = "1.1.0";
+  var SELF = "com.tk.awesomewebos";
+  var SVC = "luna://com.tk.awesomewebos.service/";
   var NAME = "Awesome App Store";
   var BASE = "https://tolgakurtuluss.github.io/awesome-webos/";
   var CATALOG = BASE + "apps.json";
@@ -15,7 +17,7 @@
   var ISSUES = REPO + "/issues/new/choose";
   /* Edited on GitHub, read at start: changing this file changes the slogans without an update. */
   var SLOGANS_URL = "https://raw.githubusercontent.com/tolgakurtuluss/awesome-webos/main/tv-app/slogans.txt";
-  var SLOGANS = ["make your TV awesome again.", "wish you an awesome 2027!", "happy new year!"];
+  var SLOGANS = ["\u2728 make your TV awesome again.", "\ud83c\udf89 wish you an awesome 2027!", "\ud83e\udd73 happy new year!"];
   var HBC = "org.webosbrew.hbchannel";
   var HBC_SVC = "luna://org.webosbrew.hbchannel.service/";
   var APPMGR = "luna://com.webos.applicationManager/";
@@ -314,6 +316,7 @@
         refreshJob(a);
         if (/service|not found|denied/i.test(r.errorText || "") && !hbc.present) noHbc();
         else toast(t("{0} was not installed: {1}", a.title, r.errorText || t("Homebrew Channel reported an error.")), 8000);
+        if (a.onDone) a.onDone(false);
         runQueue();
         return true;
       }
@@ -326,6 +329,7 @@
         updateBadge();
         refreshJob(a);
         toast(wasThere ? t("{0} is updated to {1}.", a.title, m.version) : t("{0} is installed.", a.title), 4000);
+        if (a.onDone) a.onDone(true);
         runQueue();
         return true;
       }
@@ -469,6 +473,7 @@
       p.added = (h && h.added) || "";
       p.changed = (h && (h.updated || h.added)) || x.released || "";
       p.fresh = h && h.added && h.added >= since ? "new" : h && h.updated && h.updated >= since ? "updated" : "";
+      if (p.id === SELF) p.fresh = ""; /* this app itself changes often; it isn't news on its own shelf */
       p.repo = repoOf(p);
       p.extra = x;
       seen[keyOf(p)] = p;
@@ -724,7 +729,7 @@
   addLine(tabCtx.lines, Array.prototype.slice.call(tabs));
   each(tabs, function (b) {
     b._base = b.className.replace(/ ?\b(on|focus)\b/g, "");
-    b._act = function () { go(b.getAttribute("data-page")); };
+    b._act = b.getAttribute("data-action") === "phone" ? openPhone : function () { go(b.getAttribute("data-page")); };
   });
   var inTabs = false, pageCtx = null;
   function enterTabs() {
@@ -747,7 +752,7 @@
     if (ctx && ctx.lines.length) focusAt(ctx.li, ctx.ii);
   }
   function markTab() {
-    each(tabs, function (b) { b.className = b._base + (b.getAttribute("data-page") === view.page ? " on" : "") + (inTabs && b === current() ? " focus" : ""); });
+    each(tabs, function (b) { var pg = b.getAttribute("data-page"); b.className = b._base + (pg && pg === view.page ? " on" : "") + (inTabs && b === current() ? " focus" : ""); });
   }
   /* Texts that live in index.html, set again when the language changes. */
   function staticTexts() {
@@ -755,15 +760,66 @@
       var p = b.getAttribute("data-page"), lbl = b.querySelector(".lbl");
       if (lbl) lbl.textContent = t({ discover: "Discover", apps: "Apps", library: "Library" }[p]);
       if (p === "settings") b.setAttribute("aria-label", t("Settings"));
+      if (b.getAttribute("data-action") === "phone") b.setAttribute("aria-label", t("Install from phone"));
     });
     footer();
   }
 
-  /* ---------- Footer: version and free space on the left, a slogan on the right ---------- */
+  /* ---------- Footer: version, free space and the TV's webOS on the left, a slogan on the right ---------- */
   function footer() {
     $("f-ver").textContent = "v" + VERSION;
     $("f-free").textContent = diskFree ? t("{0} free", diskFree) : "";
     $("f-bar").hidden = !diskFree;
+    $("f-os").textContent = osText();
+    $("f-bar2").hidden = !osText();
+  }
+  /* webOS 1 to 6 go by their number; from 2022 LG names them by year: 7 is webOS 22, 8 is 23 and so on. */
+  var tvInfo = { release: "", firmware: "", model: "" };
+  function webosName(release) {
+    var major = parseInt(release, 10);
+    if (!major) return "";
+    return "webOS " + (major >= 7 ? major + 15 : major);
+  }
+  function osText() {
+    var parts = [];
+    if (tvInfo.release) parts.push(webosName(tvInfo.release) + " (" + tvInfo.release + ")");
+    if (tvInfo.firmware) parts.push(t("firmware {0}", tvInfo.firmware));
+    return parts.join(" \u00b7 ");
+  }
+  function readTvInfo() {
+    try {
+      var d = window.PalmSystem && PalmSystem.deviceInfo ? parse(PalmSystem.deviceInfo) : null;
+      if (d) { tvInfo.release = d.platformVersion || tvInfo.release; tvInfo.model = d.modelName || tvInfo.model; }
+    } catch (e) { /* not on a TV */ }
+    luna("luna://com.webos.service.systemservice/osInfo/query", { parameters: ["webos_release", "webos_manufacturing_version"] }, function (r) {
+      if (!failed(r) && r.webos_release) tvInfo.release = String(r.webos_release).replace(/[^\d.].*$/, "");
+      luna("luna://com.webos.service.tv.systemproperty/getSystemInfo", { keys: ["firmwareVersion", "modelName", "sdkVersion"] }, function (q) {
+        if (!failed(q)) {
+          if (q.firmwareVersion && q.firmwareVersion !== "0.0.0") tvInfo.firmware = q.firmwareVersion;
+          if (q.modelName) tvInfo.model = q.modelName;
+          if (!tvInfo.release && q.sdkVersion) tvInfo.release = String(q.sdkVersion).replace(/[^\d.].*$/, "");
+        }
+        footer();
+      });
+    });
+  }
+  /* Slogans may start with an emoji. A TV whose fonts have no colour emoji gets them without it,
+     rather than an empty box. */
+  var EMOJI_OK = (function () {
+    try {
+      var c = document.createElement("canvas"), x = c.getContext && c.getContext("2d");
+      if (!x) return false;
+      c.width = c.height = 20;
+      x.textBaseline = "top"; x.font = "16px sans-serif";
+      x.fillText("\ud83c\udf89", 0, 0);
+      var d = x.getImageData(0, 0, 20, 20).data;
+      for (var i = 0; i < d.length; i += 4) if (d[i + 3] && (Math.abs(d[i] - d[i + 1]) > 30 || Math.abs(d[i + 1] - d[i + 2]) > 30)) return true;
+    } catch (e) { /* no canvas */ }
+    return false;
+  })();
+  function plainSlogan(s) {
+    if (EMOJI_OK) return s;
+    return s.replace(/[\ud800-\udbff][\udc00-\udfff]|[\u2600-\u27bf\u2b50\u2b06\u2934\u2935\u3030\u303d\u3297\u3299\ufe0f\u200d\u20e3]/g, "").replace(/^\s+/, "");
   }
   var slogans = SLOGANS, sloganAt = 0;
   function loadSlogans() {
@@ -782,7 +838,7 @@
     var n = $("f-slogan");
     n.className = "out";
     setTimeout(function () {
-      n.textContent = slogans.length ? slogans[sloganAt++ % slogans.length] : "";
+      n.textContent = slogans.length ? plainSlogan(slogans[sloganAt++ % slogans.length]) : "";
       n.className = "";
     }, 400);
   }
@@ -1586,6 +1642,122 @@
       hideModal();
     }]]);
   }
+  /* ---------- Install from phone ----------
+     The phone button next to the gear starts a small page on the home network (in this app's
+     own service) while its window is open. A phone scans the QR code, picks an .ipk and sends it;
+     the TV shows what it is and installs it only after Install is pressed here. The install goes
+     through Homebrew Channel like any catalog app: it fetches the file back from 127.0.0.1 and
+     checks its SHA-256. */
+  var phone = { bridge: null, state: null, asked: "", busy: false, open: false, drawn: "" };
+  function phoneCall(method, params, cb) { luna(SVC + method, params || {}, cb || function () {}); }
+  function openPhone() {
+    if (typeof PalmServiceBridge === "undefined") { toast(t("Install from phone works on the TV only.")); return; }
+    if (hbc.present === false) { noHbc(); return; }
+    phone.open = true;
+    phone.asked = "";
+    phoneWindow(null);
+    if (phone.bridge) { phoneWindow(phone.state); return; }
+    var b = new PalmServiceBridge();
+    phone.bridge = b;
+    bridges.push(b);
+    b.onservicecallback = function (msg) {
+      var r = parse(msg) || {};
+      if (failed(r)) {
+        phoneEnd();
+        showModal(t("Install from phone"), t("The page for your phone could not start: {0}", r.errorText || t("the app's service did not answer.")), [[t("OK"), "pri", hideModal]]);
+        return;
+      }
+      if (r.phone) { phone.state = r.phone; phoneUpdate(); }
+    };
+    b.call(SVC + "phone", JSON.stringify({ subscribe: true }));
+  }
+  /* Ends the session: the page goes off and a received file that wasn't installed is deleted. */
+  function phoneEnd() {
+    var b = phone.bridge;
+    phone.bridge = null; phone.state = null; phone.open = false; phone.asked = "";
+    if (b) {
+      try { b.cancel(); } catch (e) { /* older bridges have no cancel */ }
+      var i = bridges.indexOf(b);
+      if (i >= 0) bridges.splice(i, 1);
+    }
+  }
+  function phoneClose() {
+    phone.open = false;
+    hideModal();
+    if (!phone.busy) { phoneCall("phoneStatus", { status: "discard" }); phoneEnd(); }
+  }
+  function phoneAddress(st) {
+    var ip = st && st.ips && st.ips[0];
+    return ip ? "http://" + ip + ":" + st.port : "";
+  }
+  function phoneWindow(st) {
+    if (!phone.open) return;
+    var box = $("modal-box");
+    clear(box);
+    box.appendChild(el("h3", "", t("Install from phone")));
+    var q = el("div", "qrbox phonebox"), addr = phoneAddress(st);
+    if (addr) { var img = qrImage(addr + "/?k=" + st.key, 7); if (img) q.appendChild(img); }
+    var tx = el("div", "phone-tx");
+    if (!st) tx.appendChild(el("p", "", t("Starting the page for your phone…")));
+    else if (!addr) tx.appendChild(el("p", "", t("The TV isn't connected to a network, so a phone can't reach it.")));
+    else {
+      tx.appendChild(el("p", "", t("Scan the code with a phone on the same network, pick an .ipk file and send it. The TV asks here before it installs anything.")));
+      tx.appendChild(el("p", "phone-addr", t("Or open {0} and type the PIN {1}.", addr, st.pin)));
+    }
+    phone.drawn = st ? phoneAddress(st) + st.pin : "";
+    var line = el("p", "phone-st", phoneLine(st));
+    line.id = "phone-st";
+    tx.appendChild(line);
+    q.appendChild(tx);
+    box.appendChild(q);
+    var gap = el("div", ""); gap.style.height = "2rem"; box.appendChild(gap);
+    openModal(box, [[t("Close"), "pri", phoneClose]]);
+  }
+  function phoneLine(st) {
+    if (!st) return "";
+    if (st.receiving && st.receiving.total) return t("Receiving {0}: {1}%", st.receiving.name, Math.round(st.receiving.loaded * 100 / st.receiving.total));
+    if (phone.busy) return t("Installing…");
+    return t("Waiting for a file. Only install apps you trust: homebrew apps aren't checked by LG.");
+  }
+  function phoneUpdate() {
+    var st = phone.state;
+    if (!st) return;
+    var f = st.file;
+    if (f && st.status === "received" && phone.asked !== f.token && !phone.busy) { phone.asked = f.token; phoneConfirm(f); return; }
+    if (!phone.open) return;
+    var line = $("phone-st");
+    /* Redraw when the address changed (first answer) or the window isn't showing; otherwise only the status line. */
+    if (line && !$("modal").hidden && phone.drawn === phoneAddress(st) + st.pin) line.textContent = phoneLine(st);
+    else phoneWindow(st);
+  }
+  function phoneConfirm(f) {
+    var known = byId[f.id], name = known ? known.title : f.id;
+    var have = installed[f.id];
+    var text = t("Your phone sent {0} ({1}).", f.name, mb(f.size)) + "\n" +
+      t("Package {0}, version {1}.", f.id, f.version || "?") + "\n" +
+      (have ? t("It replaces version {0} on this TV.", have) + "\n" : "") +
+      t("Homebrew apps aren't checked by LG. Install only what you trust.");
+    phone.open = true;
+    showModal(t("Install {0}?", name), text, [
+      [t("Install"), "pri", function () { phoneInstall(f, name); }],
+      [t("Cancel"), "", function () { phoneCall("phoneStatus", { status: "cancelled" }); phone.asked = ""; phoneWindow(phone.state); }]
+    ]);
+  }
+  function phoneInstall(f, name) {
+    if (jobs[f.id]) { toast(t("{0} is already being installed.", name)); return; }
+    phone.busy = true;
+    phoneCall("phoneStatus", { status: "installing" });
+    var a = { id: f.id, title: name, manifest: { ipkUrl: f.url, ipkHash: { sha256: f.sha256 }, version: f.version || "?" } };
+    a.onDone = function (ok) {
+      phone.busy = false;
+      phoneCall("phoneStatus", { status: ok ? "installed" : "failed" });
+      phoneCall("phoneStatus", { status: "discard" });
+      if (!phone.open) phoneEnd(); else phoneWindow(phone.state);
+    };
+    install(a);
+    phoneWindow(phone.state);
+  }
+
   var shots = null, shotIndex = 0;
   function viewer(list, i) { shots = list; shotIndex = i; $("viewer").hidden = false; showShot(); }
   function showShot() { $("viewer-img").src = shots[shotIndex]; $("viewer-n").textContent = (shotIndex + 1) + " / " + shots.length + "   \u2190 \u2192"; }
@@ -1680,7 +1852,7 @@
         ["discover", t("Discover"), t("New and updated apps, the most downloaded ones and every category, on shelves you move through with the arrow keys.")],
         ["apps", t("Apps"), t("Every app in one place. The magnifier searches, and the bar beside it sorts and filters by root and source. Press OK on an app for its details.")],
         ["library", t("Library"), t("The apps on this TV. The number on Library shows waiting updates; update them one by one or all at once, right there.")],
-        ["keys", t("Settings and the colour keys"), t("The gear at the top right opens Settings. The colour keys jump straight to Discover (red), Apps (green), Library (yellow) and Settings (blue).")]
+        ["keys", t("Settings and the colour keys"), t("The gear at the top right opens Settings, and the phone button next to it installs an .ipk sent from your phone. The colour keys jump straight to Discover (red), Apps (green), Library (yellow) and Settings (blue).")]
       ];
       var sl = slides[s - 3];
       kick(t("Tour {0} of {1}", s - 2, TOUR));
@@ -1784,7 +1956,9 @@
         var ni = ctx.ii + dir[0];
         if (ni >= 0 && ni < ctx.lines[0].items.length) {
           focusAt(0, ni, true);
-          go(ctx.lines[0].items[ni].getAttribute("data-page"));
+          /* Moving onto a tab shows its page; the phone button only opens when it's pressed. */
+          var pg = ctx.lines[0].items[ni].getAttribute("data-page");
+          if (pg) go(pg);
         }
       }
       markTab();
@@ -1866,6 +2040,7 @@
   load(false);
   loadSlogans();
   checkHbc(function () { if (hbc.present !== false) diskSpace(); });
+  readTvInfo();
   if (!keep("store-onboarded")) onboarding(0);
 
   /* For tests on a computer. */

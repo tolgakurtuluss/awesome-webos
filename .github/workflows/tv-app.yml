@@ -25,16 +25,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Check that app.js is plain ES5
-        run: npx --yes acorn@8 --ecma5 --silent tv-app/app/app.js
+      - name: Check that the app and its service are plain ES5
+        run: |
+          for f in tv-app/app/app.js tv-app/app/i18n.js tv-app/service/*.js tv-app/tests/*.js; do
+            npx --yes acorn@8 --ecma5 --silent "$f"
+          done
       - name: Package
         id: pkg
         run: |
           npm install -g @webos-tools/cli@3
-          ares-package --no-minify tv-app/app -o dist
+          ares-package --no-minify tv-app/app tv-app/service -o dist
           version=$(node -p "require('./tv-app/app/appinfo.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
           ls -l dist
+      - name: Test install from phone with the built package
+        run: node tv-app/tests/phone-test.js dist/*.ipk
       - uses: actions/upload-artifact@v4
         with:
           name: awesome-webos-tv-app

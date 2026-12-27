@@ -187,7 +187,8 @@ body.oled #modal .box { background: #0b0b0d; }
 #foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: -webkit-flex; display: flex; -webkit-align-items: flex-end; align-items: flex-end; padding: 3rem 4.5rem 1.5rem; font-size: 1.15rem; color: #9ea3c9; pointer-events: none; background: -webkit-linear-gradient(bottom, rgba(7, 8, 15, .96) 45%, rgba(7, 8, 15, 0)); background: linear-gradient(to top, rgba(7, 8, 15, .96) 45%, rgba(7, 8, 15, 0)); }
 body.oled #foot { background: -webkit-linear-gradient(bottom, #000 45%, rgba(0, 0, 0, 0)); background: linear-gradient(to top, #000 45%, rgba(0, 0, 0, 0)); }
 #f-left { letter-spacing: .06em; white-space: nowrap; }
-#f-bar { margin: 0 1.1rem; color: #5b5f86; }
+#f-bar, .f-bar { margin: 0 1.1rem; color: #5b5f86; }
+#f-os { color: #8e93bd; }
 #f-free { text-transform: uppercase; font-weight: 600; }
 #f-slogan { margin-left: auto; font-size: 1.3rem; font-style: italic; color: #b8aeff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 80rem; -webkit-transition: opacity .4s; transition: opacity .4s; }
 #f-slogan.out { opacity: 0; }
@@ -290,3 +291,11 @@ body.lite .card { opacity: 1; }
 .shot.qrshot .qrt b { display: block; font-size: 1.2rem; margin-top: .6rem; }
 .shot.qrshot .qrt span { display: block; font-size: .95rem; color: #4a4e70; margin-top: .25rem; word-break: break-all; }
 body.oled .shot.qrshot { background: #fff; }
+
+/* Install from phone: the button sits left of the gear; its window has the QR code, address and PIN. */
+.tab.gear.phone { margin-right: 1rem; }
+.phonebox .phone-tx { margin-left: 2.4rem; }
+.phonebox .phone-tx p { margin: 0 0 1rem; max-width: 30rem; }
+.phonebox .phone-addr { color: #fff; font-weight: 600; word-break: break-all; }
+.phonebox .phone-st { color: #b8aeff; min-height: 2.1rem; }
+#modal p { white-space: pre-line; }
