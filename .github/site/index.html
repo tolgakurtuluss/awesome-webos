@@ -103,6 +103,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .facts li{margin:0 22px 8px 0}
 .facts b{display:block;font-size:1.6rem;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .facts span{color:var(--faint);font-size:.85rem}
+.facts-from{margin:-8px 0 18px;color:var(--faint);font-size:.85rem}
 hr.sep{height:0;margin:8px 0 28px;border:0;border-top:1px solid var(--line)}
 
 .setup{padding:22px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
@@ -319,8 +320,9 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
   <section class="intro">
     <div>
       <h1>Apps for your LG&nbsp;webOS&nbsp;TV</h1>
-      <p class="lead">Community apps collected from the Awesome webOS list and rebuilt automatically from each project's own GitHub release. Official Homebrew apps and other app sources can be added in Settings.</p>
+      <p class="lead">Community apps from the Awesome webOS list, the official Homebrew Channel repository and other community sources, in one place and rebuilt automatically from each project's own GitHub release. Sources can be turned off in Settings.</p>
       <ul class="facts" id="facts"></ul>
+      <p class="facts-from" id="facts-from"></p>
     </div>
     <aside class="setup" aria-labelledby="setup-h">
       <h2 id="setup-h">Add this catalog to Homebrew Channel</h2>
@@ -478,7 +480,8 @@ var state = {
   src: params.get("source") || "all",
   sort: legacySort ? legacySort[0] : (SORT_DIR[params.get("sort")] ? params.get("sort") : "name"),
   dir: legacySort ? legacySort[1] : (params.get("dir") === "asc" || params.get("dir") === "desc" ? params.get("dir") : ""),
-  official: params.has("official") ? params.get("official") === "1" : store("official") === "1"
+  // The official repository is on unless the visitor turned it off.
+  official: params.has("official") ? params.get("official") === "1" : store("official") !== "0"
 };
 var awesome = [], official = [], officialLoaded = false, officialAvailable = true;
 /* Other app directories: Homebrew Channel-style repositories that people add themselves. */
@@ -638,15 +641,24 @@ function renderCats() {
   };
   setKids($("cats"), [make("", ALL, total, "all")].concat(slugs.map(function (s) { return make(s, catInfo(s), counts[s] || 0, s); })));
 }
+/* Three plain numbers: apps you can install (an app with several packages counts once),
+   categories and downloads; then one quiet line saying where the apps come from. */
 function renderFacts() {
-  var cats = {};
-  awesome.forEach(function (a) { cats[a.category] = 1; });
-  var f = [[awesome.length, "community apps"], [Object.keys(cats).length, "categories"]];
-  if (typeof stats.total === "number") f.push([count(stats.total), "downloads on GitHub"]);
-  if (officialLoaded) f.push([official.length, "official apps, optional"]);
-  var others = pool().filter(function (a) { return a.source === "ext"; }).length;
-  if (others) f.push([others, "apps from other sources"]);
+  var list = pool(), ids = {}, cats = {}, from = { awesome: {}, official: {} };
+  list.forEach(function (a) {
+    ids[a.id || slugOf(a)] = 1;
+    if (a.category) cats[a.category] = 1;
+    var key = a.source === "ext" ? a.srcUrl : a.source;
+    (from[key] = from[key] || {})[a.id || slugOf(a)] = 1;
+  });
+  var n = function (o) { return Object.keys(o || {}).length; };
+  var f = [[n(ids), "apps"], [n(cats), "categories"]];
+  if (typeof stats.total === "number") f.push([count(stats.total), "downloads"]);
   setKids($("facts"), f.map(function (x) { return el("li", {}, el("b", { textContent: x[0] }), el("span", { textContent: x[1] })); }));
+  var parts = [n(from.awesome) + " from Awesome webOS"];
+  if (state.official && officialLoaded) parts.push(n(from.official) + " official Homebrew");
+  sources.forEach(function (src) { if (src.on && ext[src.url] && n(from[src.url])) parts.push(n(from[src.url]) + " from " + src.name); });
+  $("facts-from").textContent = parts.length > 1 ? parts.join(" \u00b7 ") : "";
 }
 function renderTools() {
   var seg = function (id, key, opts) {
@@ -770,7 +782,7 @@ function loadSourceList() {
   try { saved = JSON.parse(store("sources") || "[]") || []; } catch (e) { saved = []; }
   sources = PRESET_SOURCES.map(function (p) {
     var s = saved.filter(function (x) { return x.url === p.url; })[0];
-    return { url: p.url, name: p.name, on: s ? !!s.on : false, preset: true };
+    return { url: p.url, name: p.name, on: s ? !!s.on : true, preset: true };
   });
   saved.forEach(function (x) { if (x && x.url && !sources.some(function (y) { return y.url === x.url; })) sources.push({ url: x.url, name: x.name || hostOf(x.url), on: x.on !== false }); });
 }

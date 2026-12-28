@@ -58,7 +58,14 @@ jobs:
             exit 0
           fi
           (cd dist && sha256sum *.ipk > SHA256SUMS.txt)
+          # Notes: this version's section of tv-app/CHANGELOG.md, then how to install it.
+          awk -v v="$VERSION" '$0 ~ "^## "v"( |$)" {f=1; next} /^## /{f=0} f' tv-app/CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::tv-app/CHANGELOG.md has no section for $VERSION"
+            exit 1
+          fi
+          printf '\n---\n\nDownload `com.tk.awesomewebos_%s_all.ipk` below. Install steps: [tv-app/README.md](https://github.com/%s/blob/main/tv-app/README.md#install). Installing apps from it needs [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel).\n' "$VERSION" "$GITHUB_REPOSITORY" >> notes.md
           gh release create "$tag" dist/*.ipk dist/SHA256SUMS.txt \
-            --title "Awesome webOS TV app $VERSION" \
-            --notes "Catalog browser for LG webOS TVs. See tv-app/README.md for install steps." \
+            --title "Awesome App Store $VERSION" \
+            --notes-file notes.md \
             --latest=false
