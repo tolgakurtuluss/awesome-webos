@@ -156,22 +156,91 @@ def write_description(slug, repo, category, desc, asset, label, root_value):
 
 
 
-# Pictures for the TV app's screenshot strip: images in the project's README, without badges,
-# logos drawn as SVG or tiny icons. GitHub's HTML README already makes every link absolute.
-IMG = re.compile(r"<img\b[^>]*?\bsrc=\"([^\"]+)\"[^>]*>", re.I)
-NOT_SHOT = re.compile(r"shields\.io|badge|badgen|\.svg(\?|$)|actions/workflows|buymeacoffee|ko-fi|paypal|discord|"
-                      r"star-history|contrib\.rocks|/logo|logo[-_.]|icon[-_.]|favicon", re.I)
+# Pictures for the screenshot strip (site and TV app): images in the project's README, without
+# badges, buttons, logos drawn as SVG or tiny icons. GitHub's HTML README serves every image
+# through its camo proxy, so the original address is read from data-canonical-src, and each
+# candidate's real size is read from the first bytes of the file: badges and "buy me a coffee"
+# buttons are small or very wide, screenshots are not.
+IMG = re.compile(r"<img\b[^>]*>", re.I)
+ATTR = re.compile(r"\b(src|data-canonical-src|width|height|alt)=\"([^\"]*)\"", re.I)
+NOT_SHOT = re.compile(r"shields\.io|badge|badgen|\.svg(\?|$)|actions/workflows|buymeacoffee|buy-me-a-coffee|ko-fi|"
+                      r"paypal|liberapay|patreon|opencollective|discord|star-history|contrib\.rocks|"
+                      r"/logo|logo[-_.]|icon[-_.]|favicon|awesome\.re|forthebadge|hits\.|visitor", re.I)
+SHOT_MIN_W, SHOT_MIN_H, SHOT_MAX_RATIO = 400, 220, 3.2
+_size_cache = {}
+
+
+def image_size(url):
+    """(width, height) from the start of a PNG, GIF, JPEG or WebP file, or None."""
+    if url in _size_cache:
+        return _size_cache[url]
+    size = None
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "awesome-webos-catalog", "Range": "bytes=0-131071"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = r.read(131072)
+        size = sniff_size(data)
+    except Exception as ex:
+        print(f"WARN: image size unknown for {url}: {ex}", file=sys.stderr)
+    _size_cache[url] = size
+    return size
+
+
+def sniff_size(d):
+    import struct
+    if d[:8] == b"\x89PNG\r\n\x1a\n" and len(d) >= 24:
+        return struct.unpack(">II", d[16:24])
+    if d[:6] in (b"GIF87a", b"GIF89a") and len(d) >= 10:
+        return struct.unpack("<HH", d[6:10])
+    if d[:4] == b"RIFF" and d[8:12] == b"WEBP" and len(d) >= 30:
+        kind = d[12:16]
+        if kind == b"VP8X":
+            return (1 + int.from_bytes(d[24:27], "little"), 1 + int.from_bytes(d[27:30], "little"))
+        if kind == b"VP8 " and len(d) >= 30:
+            w, h = struct.unpack("<HH", d[26:30])
+            return (w & 0x3FFF, h & 0x3FFF)
+        if kind == b"VP8L" and len(d) >= 25:
+            b = int.from_bytes(d[21:25], "little")
+            return ((b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1)
+    if d[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(d):
+            if d[i] != 0xFF:
+                i += 1
+                continue
+            marker = d[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                h, w = struct.unpack(">HH", d[i + 5:i + 9])
+                return (w, h)
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            i += 2 + int.from_bytes(d[i + 2:i + 4], "big")
+    return None
+
+
+def looks_like_screenshot(w, h):
+    return w >= SHOT_MIN_W and h >= SHOT_MIN_H and w / h <= SHOT_MAX_RATIO and h / w <= 2.5
 
 
 def screenshots(repo, limit=6):
     shots = []
     for tag in IMG.finditer(readme_html(repo)):
-        src = html.unescape(tag.group(1))
-        size = re.search(r"\bwidth=\"(\d+)", tag.group(0))
-        if not src.startswith("https://") or NOT_SHOT.search(src) or (size and int(size.group(1)) < 200):
+        attrs = {k.lower(): html.unescape(v) for k, v in ATTR.findall(tag.group(0))}
+        src, original = attrs.get("src", ""), attrs.get("data-canonical-src", "")
+        if not src.startswith("https://") or src in shots:
             continue
-        if src not in shots:
-            shots.append(src)
+        if NOT_SHOT.search(src) or NOT_SHOT.search(original) or re.search(r"badge|button|logo|icon", attrs.get("alt", ""), re.I):
+            continue
+        dw, dh = attrs.get("width", ""), attrs.get("height", "")
+        if (dw.isdigit() and int(dw) < SHOT_MIN_W // 2) or (dh.isdigit() and int(dh) < SHOT_MIN_H // 2):
+            continue
+        # A size that can't be read keeps the picture; the site and the TV app hide it if it
+        # turns out small when it loads.
+        size = image_size(src)
+        if size is not None and not looks_like_screenshot(*size):
+            continue
+        shots.append(src)
         if len(shots) == limit:
             break
     return shots

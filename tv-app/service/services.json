@@ -1,0 +1,5 @@
+{
+  "id": "com.tk.awesomewebos.service",
+  "description": "Awesome App Store service",
+  "services": [ { "name": "com.tk.awesomewebos.service", "description": "Receives an .ipk sent from a phone on the home network" } ]
+}
