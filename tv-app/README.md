@@ -95,6 +95,10 @@ The app is plain ES5 with no build step and no CSS variables or grid, so it runs
 
 `qrcode.min.js` is [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 by Kazuhiko Arase, MIT licence.
 
+## Changes
+
+Each version's changes are in [CHANGELOG.md](CHANGELOG.md); a release's notes are taken from it.
+
 ## Build
 
 ```

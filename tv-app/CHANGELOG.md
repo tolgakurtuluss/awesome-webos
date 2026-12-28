@@ -1,0 +1,66 @@
+# Changelog
+
+All notable changes to Awesome App Store (formerly the Awesome webOS TV app). The release workflow takes each version's notes from this file.
+
+## 1.1.1 (2026-12-28)
+
+- Fixed: on webOS 26 (11.x) every install failed with `Denied method call "install" for category "/"`. The app declared a short `requiredACG` list, and on 11.x a developer app then holds only those groups, which left out Homebrew Channel 0.8.0's `lunabus.query`. The declaration is removed, like in Homebrew Channel's own app.
+
+## 1.1.0 (2026-12-28)
+
+- New: **Install from phone.** The phone button left of the gear shows a QR code, address and PIN. A phone on the same network sends one `.ipk` (up to 300 MB); the TV shows the package, version and size and installs only after you press Install, through Homebrew Channel with a SHA-256 check. The page runs only while that window is open.
+- New: the bottom line shows the TV's webOS version and firmware next to the app version and free space.
+- New: twelve emoji slogans that say "awesome" in many ways; TVs without colour emoji fonts show them without the emoji.
+- New: an app page's picture strip opens with a QR code for the project's GitHub page.
+- Changed: README badges, buttons and icons no longer show up as screenshots.
+- Changed: Awesome App Store itself is never marked New or Updated.
+- Fixed: "Homebrew Channel is needed" appeared on some rooted TVs where Homebrew Channel was installed and working. A refused check no longer blocks installs, and the dialog shows the TV's own error.
+
+## 1.0.1 (2026-12-27)
+
+- Fixed: pages no longer show through the top bar when they scroll.
+- Fixed: the tour's last card was laid out in a single line.
+- Fixed: the language dialog now has three languages per row at equal widths.
+- README: new screenshots from a TV running 1.0.
+
+## 1.0.0 (2026-12-27)
+
+- Renamed to **Awesome App Store**.
+- New layout: Discover, Apps and Library tabs, with Settings as a gear at the top right; the Library tab counts waiting updates. Search is on the Apps page behind a magnifier, and updates are managed at the top of Library.
+- The red, green, yellow and blue keys go to Discover, Apps, Library and Settings.
+- The bottom line shows the version and free space on the left and a slogan on the right, read from GitHub so it can change without an update.
+- First run: a welcome screen with a language choice, safety notes (unofficial apps, used at your own risk), an optional four-screen tour that can be skipped, and a closing card on reaching developers and supporting the project.
+- Six languages: English, Turkish, German, Spanish, French and Portuguese.
+- Settings regrouped into five sections, with a QR code for sending feedback on GitHub.
+- Older TVs (webOS 3 and 4) get a lighter look so moving around stays smooth.
+
+## 0.3.1 (2026-12-26)
+
+- Fixed: in the OLED black theme, settings rows and update rows showed no focus ring.
+- README: screenshots and a feature overview.
+
+## 0.3.0 (2026-12-26)
+
+- Faster start: icons load only for what is on screen, a few at a time, and the Apps and Library grids add rows as you move down.
+- Fixed: the focus jumped back to the top of a page when the page refreshed in the background (for example Settings while a source was loading).
+- Fixed: the filter bar's edges and the key legend overlapping the cards.
+
+## 0.2.2 (2026-12-26)
+
+- The sort, order, root and source filters sit in one tidy bar, separated from the categories.
+- A clear yellow focus ring for remotes without a pointer, and the Magic Remote's pointer moves the focus only while it's really in use.
+
+## 0.2.1 (2026-12-26)
+
+- Each app is shown once, from the highest-ranked source: Awesome webOS first, then Homebrew Channel's repository, then other sources.
+
+## 0.2.0 (2026-12-26)
+
+- The catalog browser becomes an app store: install, update and remove apps through Homebrew Channel's service, with progress, update checks and Update all.
+- Discover page with a spotlight and shelves; app cards with downloads, GitHub stars and state; app pages with stats, screenshots, release notes and the full description.
+- Library, search, and sorting by downloads, stars, update date, name or size.
+- More sources: Homebrew Channel's official repository, itsRealM12C's repository and any address in Homebrew Channel's format.
+
+## 0.1.0 (2026-12-21)
+
+- First version: a catalog browser for LG webOS TVs (webOS 3 and later) with categories, filters, search, download counts and descriptions. Installing is left to Homebrew Channel, which it opens with the catalog address filled in.
