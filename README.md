@@ -237,6 +237,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [CA Bundle Manager](https://github.com/alpinesox/lg-homebrew-ca-bundle-updater) - Selects, applies and updates the TV's trusted certificate authorities. Rooted TVs only. ![Stars](https://img.shields.io/github/stars/alpinesox/lg-homebrew-ca-bundle-updater?style=flat-square)
 - [Good Splash Replacer](https://github.com/helv-io/good-splash-replacer) - Replaces the LG logo on the power-off screen with your own image, without writing to flash. Rooted TVs only. ![Stars](https://img.shields.io/github/stars/helv-io/good-splash-replacer?style=flat-square)
 - [Pouch File Manager](https://github.com/tolgakurtuluss/pouch-webos) - A file manager and archive viewer for LG webOS TVs, made for the remote control. ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/pouch-webos?style=flat-square)
+- [webos-multiview](https://github.com/okruts/webos-multiview) - Two, three or four computers side by side on one LG TV, each in its own sharp pane. For rooted LG webOS TVs, controlled with the TV's remote. ![Stars](https://img.shields.io/github/stars/okruts/webos-multiview?style=flat-square)
 
 ### Privacy and debloating
 
