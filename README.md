@@ -126,6 +126,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Bilibili for WebOS](https://github.com/jmxin7g/bilibili-for-webos) - Unofficial Bilibili client with recommendations, search and QR sign-in. Tested on webOS 26. README in Chinese. ![Stars](https://img.shields.io/github/stars/jmxin7g/bilibili-for-webos?style=flat-square)
 - [Memories TV](https://github.com/Whisprin/memories-tv-webos) - Browse a Nextcloud Memories photo and video library from the couch. Needs webOS 23 or later. ![Stars](https://img.shields.io/github/stars/Whisprin/memories-tv-webos?style=flat-square)
 - [Cast Receiver](https://github.com/zeronex98/Cast-Receiver-for-webOS-TV) - DLNA/UPnP receiver that plays video, music and photos cast from phone apps, no root needed. README in Chinese. ![Stars](https://img.shields.io/github/stars/zeronex98/Cast-Receiver-for-webOS-TV?style=flat-square)
+- [TVGO-WebOS](https://github.com/markgyoni/tvgo-webos) - Unofficial Magyar Telekom TV GO client for subscribers in Hungary, with live TV, 7-day catch-up and a programme guide. Needs webOS 6 or later, no root needed. ![Stars](https://img.shields.io/github/stars/markgyoni/tvgo-webos?style=flat-square)
 
 ### Games and game streaming
 - [Moonlight TV](https://github.com/mariotaku/moonlight-tv) - Lightweight NVIDIA GameStream client for streaming PC games to your TV. Supports up to four controllers. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/moonlight-tv?style=flat-square)
@@ -161,6 +162,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [xbStreamTV](https://github.com/TDGalea/xbStreamTV) - Local Xbox One and Series S/X streaming client. Tested only on webOS 4.10 so far. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/TDGalea/xbStreamTV?style=flat-square)
 - [ioquake3](https://github.com/pulpoff/webos-ioquake3) - The Quake III Arena engine with the game demo included. Add your own game data for the full game. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/pulpoff/webos-ioquake3?style=flat-square)
 - [srb2](https://github.com/tolgakurtuluss/srb2-webos) - Sonic Robo Blast 2 (SRB2), the free 3D Sonic fan game by Sonic Team Junior, running natively on LG webOS TVs. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/srb2-webos?style=flat-square)
+- [Chiaki-webOS](https://github.com/markgyoni/chiaki-webos) - PlayStation Remote Play client for PS4 and PS5, up to 1080p60 with HDR and DualSense support. Needs webOS 4 or later; the DualSense Bluetooth fix needs root. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/markgyoni/chiaki-webos?style=flat-square)
 
 ### Ambilight and lighting
 
