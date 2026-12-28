@@ -127,7 +127,9 @@
     "ViieeS/mytvlauncher": "optional",
     "samyn92/aerial-home": true,
     "int21asm/plainhome-webos": true,
-    "Smeagolworms4/lg-jellyfin-homeapp": true
+    "Smeagolworms4/lg-jellyfin-homeapp": true,
+    "markgyoni/chiaki-webos": "optional",
+    "markgyoni/tvgo-webos": false
   },
   "allow_prerelease": [
     "ohmybahgosh/TiviBro",
