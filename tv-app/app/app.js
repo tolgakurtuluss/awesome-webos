@@ -179,19 +179,31 @@
   function failed(r) { return !r || r.returnValue === false || !!r.errorText; }
 
   /* ---------- Homebrew Channel ---------- */
+  /* Whether Homebrew Channel answers. Its getConfiguration says if the TV is rooted; if that call
+     fails, checkRoot is tried. Only the application manager's list of installed apps can say that
+     Homebrew Channel is missing: a failed call alone never blocks an install, because some TVs
+     refuse one call and allow the next (installs then say what went wrong). */
   function checkHbc(cb) {
     luna(HBC_SVC + "getConfiguration", {}, function (r) {
-      hbc.checked = true;
-      if (!failed(r)) { hbc.present = true; hbc.root = !!r.root; }
-      else {
-        hbc.present = null;
-        luna(APPMGR + "getAppLoadStatus", { appId: HBC }, function (s) {
-          if (!failed(s) && s.exist === false) hbc.present = false;
+      if (!failed(r)) { hbc.present = true; hbc.root = !!r.root; hbc.checked = true; if (cb) cb(); return; }
+      hbc.error = r.errorText || "";
+      luna(HBC_SVC + "checkRoot", {}, function (c) {
+        if (c && typeof c.returnValue === "boolean" && !c.errorText) { hbc.present = true; hbc.root = c.returnValue; hbc.checked = true; if (cb) cb(); return; }
+        luna(APPMGR + "listApps", {}, function (l) {
+          hbc.present = null;
+          if (!failed(l) && l.apps && l.apps.length) {
+            var found = false;
+            each(l.apps, function (x) { if (x && x.id === HBC) found = true; });
+            hbc.present = found ? true : false;
+          }
+          hbc.checked = true;
+          if (cb) cb();
         });
-      }
-      if (cb) cb();
+      });
     });
   }
+  /* An install error that means the service itself isn't there. */
+  function noService(text) { return /unknown service|service does not exist|no such service|not found on the bus|service.*not (running|found|registered)/i.test(text || ""); }
   function diskSpace() {
     luna(HBC_SVC + "exec", { command: "df -k /media/developer 2>/dev/null | tail -1" }, function (r) {
       if (failed(r) || !r.stdoutString) return;
@@ -206,8 +218,9 @@
     launch(HBC, { launchMode: "addRepository", url: CATALOG }, function (r) { if (failed(r)) noHbc(); });
     toast(t("Homebrew Channel opens with this catalog filled in. Choose Add repository there."), 6000);
   }
-  function noHbc() {
-    showModal(t("Homebrew Channel is needed"), t("Apps are installed through Homebrew Channel, and it isn't on this TV or didn't answer. Rooting the TV usually installs it; see webosbrew.org. You can still browse the catalog."), [[t("OK"), "pri", hideModal]]);
+  function noHbc(detail) {
+    showModal(t("Homebrew Channel is needed"), t("Apps are installed through Homebrew Channel, and it isn't on this TV or didn't answer. Rooting the TV usually installs it; see webosbrew.org. You can still browse the catalog.") +
+      (detail ? "\n\n" + t("The TV said: {0}", detail) : ""), [[t("OK"), "pri", hideModal]]);
   }
 
   /* ---------- Which apps are on this TV ---------- */
@@ -295,7 +308,7 @@
       });
       return;
     }
-    if (hbc.present === false) { noHbc(); return; }
+    if (hbc.present === false) { noHbc(); return; } /* only when the TV's app list has no Homebrew Channel */
     if (!m.ipkUrl || !m.ipkHash || !m.ipkHash.sha256) { toast(t("This app has no package to install.")); return; }
     jobs[a.id] = { text: "Waiting", progress: 0, app: a };
     queue.push(a);
@@ -314,7 +327,7 @@
         delete jobs[a.id];
         running = null;
         refreshJob(a);
-        if (/service|not found|denied/i.test(r.errorText || "") && !hbc.present) noHbc();
+        if (noService(r.errorText)) { hbc.present = false; noHbc(r.errorText); }
         else toast(t("{0} was not installed: {1}", a.title, r.errorText || t("Homebrew Channel reported an error.")), 8000);
         if (a.onDone) a.onDone(false);
         runQueue();
@@ -1234,7 +1247,7 @@
     add(t("App previews"), settings.hover === "on" ? t("On") : t("Off"), t("Shows a short preview when an app card stays selected for a moment."), function () { settings.hover = settings.hover === "on" ? "off" : "on"; save(); render(); });
 
     head(t("Homebrew Channel"));
-    var hb = hbc.present === false ? t("Not installed") : hbc.present ? (hbc.root ? t("Rooted TV") : t("Developer Mode")) : t("Not checked");
+    var hb = hbc.present === false ? t("Not installed") : hbc.present ? (hbc.root === true ? t("Rooted TV") : hbc.root === false ? t("Developer Mode") : t("Installed")) : t("Not checked");
     add(t("Status"), hb, t("Apps are installed, updated and removed through Homebrew Channel. Press OK to check again."), function () { checkHbc(function () { render(); }); });
     add(t("Add this catalog to Homebrew Channel"), "", t("Homebrew Channel then lists these apps too."), addCatalog);
     add(t("Open Homebrew Channel"), "", "", function () { launch(HBC, {}, function (r) { if (failed(r)) noHbc(); }); });

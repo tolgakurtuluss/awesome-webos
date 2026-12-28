@@ -5,6 +5,7 @@ window.I18N = {
   langs: [["en", "English"], ["tr", "Türkçe"], ["de", "Deutsch"], ["es", "Español"], ["fr", "Français"], ["pt", "Português"]],
   dict: {
     "tr": {
+      "The TV said: {0}": "TV şunu söyledi: {0}",
       "Install from phone": "Telefondan yükle",
       "Install from phone works on the TV only.": "Telefondan yükleme yalnızca TV'de çalışır.",
       "The page for your phone could not start: {0}": "Telefon sayfası başlatılamadı: {0}",
@@ -276,6 +277,7 @@ window.I18N = {
       "Dec": "Ara"
     },
     "de": {
+      "The TV said: {0}": "Der Fernseher meldete: {0}",
       "Install from phone": "Vom Handy installieren",
       "Install from phone works on the TV only.": "Installieren vom Handy geht nur auf dem Fernseher.",
       "The page for your phone could not start: {0}": "Die Seite für dein Handy konnte nicht starten: {0}",
@@ -547,6 +549,7 @@ window.I18N = {
       "Dec": "Dez."
     },
     "es": {
+      "The TV said: {0}": "El televisor dijo: {0}",
       "Install from phone": "Instalar desde el móvil",
       "Install from phone works on the TV only.": "Instalar desde el móvil solo funciona en el televisor.",
       "The page for your phone could not start: {0}": "No se pudo iniciar la página para tu móvil: {0}",
@@ -818,6 +821,7 @@ window.I18N = {
       "Dec": "dic"
     },
     "fr": {
+      "The TV said: {0}": "La TV a répondu : {0}",
       "Install from phone": "Installer depuis le téléphone",
       "Install from phone works on the TV only.": "L'installation depuis le téléphone ne fonctionne que sur la TV.",
       "The page for your phone could not start: {0}": "La page pour votre téléphone n'a pas pu démarrer : {0}",
@@ -1089,6 +1093,7 @@ window.I18N = {
       "Dec": "déc."
     },
     "pt": {
+      "The TV said: {0}": "A TV respondeu: {0}",
       "Install from phone": "Instalar do celular",
       "Install from phone works on the TV only.": "Instalar do celular só funciona na TV.",
       "The page for your phone could not start: {0}": "A página para o seu celular não pôde iniciar: {0}",
