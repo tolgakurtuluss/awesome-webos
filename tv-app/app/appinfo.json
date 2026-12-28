@@ -1,6 +1,6 @@
 {
   "id": "com.tk.awesomewebos",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "vendor": "Awesome webOS",
   "type": "web",
   "main": "index.html",
@@ -11,9 +11,5 @@
   "bgColor": "#10122a",
   "resolution": "1920x1080",
   "disableBackHistoryAPI": true,
-  "appDescription": "App store for LG webOS homebrew: browse, install and update apps through Homebrew Channel",
-  "requiredACG": [
-    "application.launcher",
-    "application.query"
-  ]
+  "appDescription": "App store for LG webOS homebrew: browse, install and update apps through Homebrew Channel"
 }
