@@ -95,6 +95,9 @@ function send(res, code, type, body) {
 function json(res, code, o) { send(res, code, 'application/json; charset=utf-8', JSON.stringify(o)); }
 function loopback(req) { var a = req.socket && req.socket.remoteAddress || ''; return a === '127.0.0.1' || a === '::1' || a === '::ffff:127.0.0.1'; }
 
+// The login cookie is SameSite=Lax, not Strict: a phone usually opens this page from its camera
+// app or a typed address, which is a cross-site navigation, and Chrome then leaves Strict cookies
+// off the redirect after the QR key and off every reload of that page, so the PIN looked refused.
 Phone.prototype._handle = function (req, res) {
   var self = this, u = url.parse(req.url, true);
   res.setHeader('X-Frame-Options', 'DENY');
@@ -111,7 +114,7 @@ Phone.prototype._handle = function (req, res) {
   }
 
   if (u.query.k && u.query.k === this.key) {
-    res.setHeader('Set-Cookie', 'ak=' + this.key + '; Path=/; HttpOnly; SameSite=Strict');
+    res.setHeader('Set-Cookie', 'ak=' + this.key + '; Path=/; HttpOnly; SameSite=Lax');
     res.statusCode = 302; res.setHeader('Location', '/'); return res.end();
   }
   if (u.pathname === '/login' && req.method === 'POST') {
@@ -122,7 +125,7 @@ Phone.prototype._handle = function (req, res) {
       var pin = (/pin=(\d+)/.exec(body) || [])[1];
       if (pin && pin === self.pin) {
         self.fails = 0;
-        res.setHeader('Set-Cookie', 'ak=' + self.key + '; Path=/; HttpOnly; SameSite=Strict');
+        res.setHeader('Set-Cookie', 'ak=' + self.key + '; Path=/; HttpOnly; SameSite=Lax');
         return json(res, 200, { ok: true });
       }
       if (++self.fails >= 5) { self.fails = 0; self.lockedUntil = Date.now() + 60000; }
@@ -313,7 +316,7 @@ var LOGIN = '<!doctype html><html><head><meta charset="utf-8"><title>Awesome App
   '<div class="card"><h1>Awesome App Store<i>.</i></h1><p>Enter the 4-digit PIN shown on the TV.</p>' +
   '<form id="f"><input type="tel" id="pin" maxlength="4" autocomplete="off" autofocus> <button>Open</button></form><div id="msg"></div></div>' +
   '<script>document.getElementById("f").onsubmit=function(e){e.preventDefault();var x=new XMLHttpRequest();x.open("POST","/login",true);' +
-  'x.onload=function(){if(x.status===200)location.reload();' +
+  'x.onload=function(){if(x.status===200)location.replace("/");' +
   'else{try{document.getElementById("msg").textContent=JSON.parse(x.responseText).error}catch(err){}}};x.send("pin="+encodeURIComponent(document.getElementById("pin").value));};</script></body></html>';
 
 var PAGE = '<!doctype html><html><head><meta charset="utf-8"><title>Awesome App Store</title>' + STYLE + '</head><body>' +

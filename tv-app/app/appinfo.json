@@ -1,6 +1,6 @@
 {
   "id": "com.tk.awesomewebos",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "vendor": "Awesome webOS",
   "type": "web",
   "main": "index.html",

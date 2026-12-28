@@ -2,6 +2,10 @@
 
 All notable changes to Awesome App Store (formerly the Awesome webOS TV app). The release workflow takes each version's notes from this file.
 
+## 1.1.2 (2026-12-28)
+
+- Fixed: Install from phone kept asking for the PIN after it was typed correctly ([#92](https://github.com/tolgakurtuluss/awesome-webos/issues/92)). The page's login cookie was marked SameSite=Strict, and phone browsers leave such a cookie off when the page was opened from the camera or a typed address. It's SameSite=Lax now, and the page moves on after the PIN instead of reloading.
+
 ## 1.1.1 (2026-12-28)
 
 - Fixed: on webOS 26 (11.x) every install failed with `Denied method call "install" for category "/"`. The app declared a short `requiredACG` list, and on 11.x a developer app then holds only those groups, which left out Homebrew Channel 0.8.0's `lunabus.query`. The declaration is removed, like in Homebrew Channel's own app.
