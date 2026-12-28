@@ -89,7 +89,7 @@ Every app in the store is made by its own developer; for questions, problems or 
 
 ## Compatibility
 
-The app is plain ES5 with no build step and no CSS variables or grid, so it runs on old TV browsers (Chromium 38 on webOS 3) as well as current ones. It declares the `application.launcher` and `application.query` access groups that webOS 26 asks for.
+The app is plain ES5 with no build step and no CSS variables or grid, so it runs on old TV browsers (Chromium 38 on webOS 3) as well as current ones. It declares no `requiredACG`, like Homebrew Channel's own app. On webOS 26 (11.x) a developer app that declares `requiredACG` gets only the groups it lists, and Homebrew Channel 0.8.0 puts its methods in `lunabus.query`, so a short list makes every install fail with `Denied method call "install"`. Without the declaration the app holds all the groups the system allows a developer app.
 
 ## Licences
 
