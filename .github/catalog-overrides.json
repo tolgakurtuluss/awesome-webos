@@ -65,6 +65,10 @@
     "rudra-avatar/Hearth": "optional",
     "braunglasrakete/lg-webos-arcrestore": true,
     "tolgakurtuluss/yerel-webos": true,
+    "tolgakurtuluss/perfectdark-webos": false,
+    "tolgakurtuluss/sdlpop-webos": false,
+    "tolgakurtuluss/isle-webos": false,
+    "tolgakurtuluss/devilutionx-webos": false,
     "braunglasrakete/lumen-webos": true,
     "braunglasrakete/Leaf-LG-webos-epub-reader": true,
     "JulioFerrero/own-your-glass": true,
@@ -136,6 +140,7 @@
   "allow_prerelease": [
     "altheus/Luge",
     "ohmybahgosh/TiviBro",
-    "sodasoba1/BrewDash"
+    "sodasoba1/BrewDash",
+    "tolgakurtuluss/devilutionx-webos"
   ]
 }
