@@ -39,7 +39,9 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           ls -l dist
       - name: Test install from phone with the built package
-        run: node tv-app/tests/phone-test.js dist/*.ipk
+        run: |
+          node tv-app/tests/phone-test.js dist/*.ipk
+          node tv-app/tests/installer-test.js dist/*.ipk
       - uses: actions/upload-artifact@v4
         with:
           name: awesome-webos-tv-app

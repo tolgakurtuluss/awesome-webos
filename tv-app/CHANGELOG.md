@@ -2,6 +2,12 @@
 
 All notable changes to Awesome App Store (formerly the Awesome webOS TV app). The release workflow takes each version's notes from this file.
 
+## 1.2.0 (2026-12-29)
+
+- New: **installs without Homebrew Channel.** When Homebrew Channel isn't on the TV, or the TV refuses calls to it (seen on webOS 26 without root, `Denied method call "install"`), the app's own service downloads the `.ipk`, checks its SHA-256 against the catalog and hands it to the TV's installer (`appInstallService/dev/install`), the same way `ares-install` does. Removing apps works the same way. Homebrew Channel is still tried first, and Settings shows which one installs (press OK there to try Homebrew Channel again).
+- Changed: Install from phone no longer needs Homebrew Channel.
+- Not yet tried on a webOS 26 TV without root.
+
 ## 1.1.2 (2026-12-28)
 
 - Fixed: Install from phone kept asking for the PIN after it was typed correctly ([#92](https://github.com/tolgakurtuluss/awesome-webos/issues/92)). The page's login cookie was marked SameSite=Strict, and phone browsers leave such a cookie off when the page was opened from the camera or a typed address. It's SameSite=Lax now, and the page moves on after the PIN instead of reloading.
