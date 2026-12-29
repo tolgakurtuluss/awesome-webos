@@ -3,7 +3,16 @@
     "Schrotty74/LG-G5-Apps"
   ],
   "asset": {
-    "Razdva122/clean-your-tv-lg-webos": "^click\\.cytv\\.installer_[0-9]+\\.[0-9]+\\.[0-9]+_all\\.ipk$",
+    "Razdva122/clean-your-tv-lg-webos": {
+      "^click\\.cytv\\.installer_[0-9]+\\.[0-9]+\\.[0-9]+_all\\.ipk$": {
+        "label": "webOS 5+",
+        "root": true
+      },
+      "^click\\.cytv\\.setup_[0-9]+\\.[0-9]+\\.[0-9]+_all\\.ipk$": {
+        "label": "webOS 9+",
+        "root": false
+      }
+    },
     "NuvioMedia/NuvioTVSmart": {
       "^NuvioTV-webOS-[\\d.]+\\.ipk$": "4K/8K",
       "^NuvioTV-webOS-FullHD-[\\d.]+\\.ipk$": "Full HD"
@@ -47,7 +56,6 @@
     }
   },
   "root": {
-    "Razdva122/clean-your-tv-lg-webos": true,
     "altheus/Luge": "optional",
     "ohmybahgosh/TiviBro": "optional",
     "sodasoba1/BrewDash": true,

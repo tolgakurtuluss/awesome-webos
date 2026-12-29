@@ -78,7 +78,7 @@ Open `.github/catalog-overrides.json` and add the repository to the `"root"` obj
 
 - Write `true` and `false` without quotes, and `"optional"` with quotes.
 - Every line in the object ends with a comma except the last one.
-- One line per repository. Apps that ship several `.ipk` files share the same value.
+- The repository value applies to all packages unless a [package override](CATALOG.md#optional-catalog-overrides) specifies its own root requirement.
 
 ### 3. Check that the file is still valid JSON
 

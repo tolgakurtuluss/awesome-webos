@@ -98,9 +98,24 @@ Some cases need a small change in [`.github/catalog-overrides.json`](.github/cat
   - one regular expression: `"you/my-app": "_arm\\.ipk$"` lists one file.
   - a list: `"you/my-app": ["_arm\\.ipk$", "_arm64\\.ipk$"]` lists each match as a separate entry.
   - a map of expression to label: `"you/my-app": {"_arm\\.ipk$": "webOS 4-5", "_arm64\\.ipk$": "webOS 6+"}`.
-- `root`: `true`, `false` or `"optional"`, shown to users as the root requirement.
+  - a map of expression to package options. Set `root` for packages with different requirements. The optional `label` names a variant when several packages match.
+- `root`: `true`, `false` or `"optional"`. A package's own value takes precedence, including `false`. Packages without a value inherit the repository setting. If neither is set, the requirement stays unknown.
 - `allow_prerelease`: only if your app has no stable release yet. Maintainers may decline this.
 - `exclude`: keeps a repository out of the catalog, for example when you maintain your own catalog.
+
+For example, these two packages share a repository. The standard package inherits the repository default and the second package requires root.
+
+```json
+{
+  "asset": {
+    "you/my-app": {
+      "_standard\\.ipk$": "Standard",
+      "_root\\.ipk$": { "label": "Root", "root": true }
+    }
+  },
+  "root": { "you/my-app": false }
+}
+```
 
 ## Why is my app not in the catalog?
 

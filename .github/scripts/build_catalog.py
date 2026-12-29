@@ -262,12 +262,23 @@ ARCH = re.compile(r"aarch64|arm64|armv7\w*|armhf|arm|x86[_-]?64|amd64|x64|x86|i3
 
 
 def selectors(value):
-    """overrides.asset: regex | [regex, ...] | {regex: etiket}"""
+    """overrides.asset: regex | [regex, ...] | {regex: label or options}"""
     if isinstance(value, str):
         return [(value, None)]
     if isinstance(value, list):
         return [(x, None) for x in value]
     return list(value.items())
+
+
+def asset_options(value, default_root):
+    if not isinstance(value, dict):
+        return value, default_root
+    label = value.get("label")
+    if set(value) - {"label", "root"} or (label is not None and not isinstance(label, str)):
+        raise ValueError(f"Invalid asset options: {value!r}")
+    if "root" in value and not isinstance(value["root"], bool) and value["root"] != "optional":
+        raise ValueError(f"Invalid asset root requirement: {value['root']!r}")
+    return label, value.get("root", default_root)
 
 
 VERSION = re.compile(r"v?\d+(\.\d+)*", re.I)
@@ -374,14 +385,12 @@ for e in report:
     if len(assets) > 1:
         multi.append(f"- {e['name']} (`{repo}`): " + ", ".join(
             f"**{x['name']}**" if any(x is q[0] for q in picks) else x["name"] for x in assets))
-    if len(picks) > 1:  # alternatif paketler: etiketle
-        auto = auto_labels([x["name"] for x, _ in picks])
-        picks = [(x, lab or auto[i]) for i, (x, lab) in enumerate(picks)]
-    else:
-        picks = [(picks[0][0], None)]
-    jobs.extend((e, x, lab) for x, lab in picks)
+    auto = auto_labels([x["name"] for x, _ in picks]) if len(picks) > 1 else None
+    for i, (asset, options) in enumerate(picks):
+        label, requirement = asset_options(options, root.get(key))
+        jobs.append((e, asset, (label or auto[i]) if auto else None, requirement))
 
-for e, a, label in jobs:
+for e, a, label, requirement in jobs:
     repo, key = e["repo"], e["repo"].lower()
     try:
         cached = state.get(str(a["id"]))
@@ -415,12 +424,12 @@ for e, a, label in jobs:
         "iconUri": icon_uri, "sourceUrl": f"https://github.com/{repo}", "ipkUrl": a["url"],
         "ipkHash": {"sha256": cached["sha256"]}, "ipkSize": cached["size"],
     }
-    if key in root:
-        manifest["rootRequired"] = root[key]
+    if requirement is not None:
+        manifest["rootRequired"] = requirement
     category = cat_override.get(key) or CATEGORIES.get(e.get("category"), ("utility",))[0]
     desc = e.get("desc") or e["name"]
     slug = app_id + (f"-{slugify(label)}" if label else "")
-    write_description(slug, repo, category, desc, a["name"], label, root.get(key))
+    write_description(slug, repo, category, desc, a["name"], label, requirement)
     pkg = {
         "category": category,
         "fullDescriptionUrl": f"{BASE}/apps/{slug}/full_description.html",
