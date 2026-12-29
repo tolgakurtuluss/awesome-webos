@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.2.2";
+  var VERSION = "1.2.3";
   var SELF = "com.tk.awesomewebos";
   var SVC = "luna://com.tk.awesomewebos.service/";
   var NAME = "Awesome App Store";
@@ -333,7 +333,7 @@
     running = a;
     job.text = "Downloading";
     refreshJob(a);
-    var viaOwn = useOwn();
+    var viaOwn = useOwn() || !!a.tryOwn;
     if (viaOwn && a.id === SELF) toast(t("Awesome App Store closes while it updates itself. Open it again in a minute."), 6000);
     var params = viaOwn ? { id: a.id, ipkUrl: m.ipkUrl, sha256: m.ipkHash.sha256, subscribe: true } :
       { id: a.id, ipkUrl: m.ipkUrl, ipkHash: m.ipkHash.sha256, subscribe: true };
@@ -347,10 +347,26 @@
           runQueue();
           return true;
         }
+        // Homebrew Channel took the job but its install failed: on some TVs without root it can't
+        // hand packages to the TV's installer. The app's own installer gets one try.
+        if (!viaOwn && own.service !== false) {
+          a.tryOwn = true;
+          a.hbcError = r.errorText || "";
+          running = null;
+          job.text = "Waiting";
+          job.progress = 0;
+          queue.unshift(a);
+          runQueue();
+          return true;
+        }
+        delete a.tryOwn;
         delete jobs[a.id];
         running = null;
         refreshJob(a);
-        toast(t("{0} was not installed: {1}", a.title, r.errorText || (viaOwn ? t("The app's service reported an error.") : t("Homebrew Channel reported an error."))), 8000);
+        var why = r.errorText || (viaOwn ? t("The app's service reported an error.") : t("Homebrew Channel reported an error."));
+        if (a.hbcError) why += " (Homebrew Channel: " + a.hbcError + ")";
+        delete a.hbcError;
+        toast(t("{0} was not installed: {1}", a.title, why), 12000);
         if (a.onDone) a.onDone(false);
         runQueue();
         return true;
@@ -358,6 +374,7 @@
       if (r.statusText) job.text = /instal/i.test(r.statusText) ? "Installing" : /download/i.test(r.statusText) ? "Downloading" : r.statusText.replace(/…|\.\.\./g, "");
       if (typeof r.progress === "number") job.progress = r.progress;
       if (r.finished) {
+        if (a.tryOwn) { delete a.tryOwn; delete a.hbcError; switchToOwn(""); }
         delete jobs[a.id];
         running = null;
         installed[a.id] = m.version;

@@ -71,8 +71,10 @@ server.listen(0, '127.0.0.1', function () {
               inst.remove('com.missing', function (err) {
                 assert.ok(err && /not installed/.test(err.message));
                 fs.rmdirSync(dir);
-                server.close();
-                console.log('Installer test ok: download, redirect, SHA-256 check, install, remove');
+                fallbacks(base, function () {
+                  server.close();
+                  console.log('Installer test ok: download, redirect, SHA-256 check, install, remove, fallbacks');
+                });
               });
             });
           });
@@ -81,3 +83,51 @@ server.listen(0, '127.0.0.1', function () {
     });
   });
 });
+
+// When this service's own Luna call is refused, luna-send-pub is used; when the installer can't
+// read the package in the first folder, a copy in the second folder is tried.
+function fallbacks(base, done) {
+  var a = path.join(os.tmpdir(), 'awesome-fb-a-' + process.pid), b = path.join(os.tmpdir(), 'awesome-fb-b-' + process.pid);
+  var log = path.join(os.tmpdir(), 'awesome-fb-log-' + process.pid);
+  fs.writeFileSync(log, '');
+  process.env.FAKE_LOG = log;
+  var busCalls = [];
+  function refuse(uri, params, onResponse) {
+    busCalls.push(params.ipkUrl || params.id);
+    setTimeout(function () { onResponse({ returnValue: false, errorCode: -1, errorText: "Denied method call \"install\" for category \"/dev\"" }); }, 5);
+    return function () {};
+  }
+  var tool = path.join(os.tmpdir(), 'awesome-fb-tool-' + process.pid);
+  fs.writeFileSync(tool, '#!/bin/sh\nexec "' + process.execPath + '" "' + path.join(__dirname, 'fake-luna-send-pub.js') + '" "$@"\n');
+  fs.chmodSync(tool, 493);
+  var inst = new Installer({ subscribe: refuse, dirs: [a, b], lunaSend: tool });
+  inst.install(base + '/files/app.ipk', sha, function () {}, function (err) {
+    assert.ifError(err);
+    var lines = fs.readFileSync(log, 'utf8').trim().split('\n');
+    assert.strictEqual(busCalls.length, 1, 'the service route is tried first');
+    assert.strictEqual(lines.length, 1, 'luna-send-pub installs it: ' + lines);
+    assert.ok(lines[0].indexOf(a) > 0, 'from the first folder');
+    process.env.FAKE_FAIL_DIR = a;
+    fs.writeFileSync(log, '');
+    busCalls = [];
+    inst.install(base + '/files/app.ipk', sha, function () {}, function (err) {
+      assert.ifError(err);
+      lines = fs.readFileSync(log, 'utf8').trim().split('\n');
+      assert.strictEqual(busCalls.length, 2, 'the service route is tried in both folders');
+      assert.strictEqual(lines.length, 2, 'luna-send-pub tries both folders: ' + lines);
+      assert.ok(lines[1].indexOf(b) > 0, 'the second try uses the copy in the second folder');
+      assert.deepEqual(fs.readdirSync(a), [], 'the package is deleted');
+      assert.deepEqual(fs.readdirSync(b), [], 'the copy is deleted');
+      process.env.FAKE_FAIL_DIR = path.join(os.tmpdir(), 'awesome-fb-');
+      inst.install(base + '/files/app.ipk', sha, function () {}, function (err) {
+        assert.ok(err && /IPK Extraction Failure/.test(err.message), 'the last error is passed on: ' + (err && err.message));
+        delete process.env.FAKE_FAIL_DIR;
+        inst.remove('com.example.app', function (err) {
+          assert.ifError(err);
+          fs.rmdirSync(a); fs.rmdirSync(b); fs.unlinkSync(log); fs.unlinkSync(tool);
+          done();
+        });
+      });
+    });
+  });
+}

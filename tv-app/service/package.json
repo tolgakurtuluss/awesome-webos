@@ -1,6 +1,6 @@
 {
   "name": "com.tk.awesomewebos.service",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "main": "index.js",
   "description": "Awesome App Store service for LG webOS TVs: install from phone and without Homebrew Channel (plain ES5, Node.js 0.10 and later, no dependencies)"
 }
