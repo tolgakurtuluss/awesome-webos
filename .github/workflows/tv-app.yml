@@ -46,8 +46,8 @@ jobs:
         with:
           name: awesome-webos-tv-app
           path: dist/*.ipk
-      # Publish a release once per version, from main only. It is never marked as the
-      # repository's latest release.
+      # Publish a release once per version, from main only, and mark it as the repository's
+      # latest release, which the README's download link points to.
       - name: Release new version
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
@@ -66,8 +66,8 @@ jobs:
             echo "::error::tv-app/CHANGELOG.md has no section for $VERSION"
             exit 1
           fi
-          printf '\n---\n\nDownload `com.tk.awesomewebos_%s_all.ipk` below. Install steps: [tv-app/README.md](https://github.com/%s/blob/main/tv-app/README.md#install). Installing apps from it needs [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel).\n' "$VERSION" "$GITHUB_REPOSITORY" >> notes.md
+          printf '\n---\n\nDownload `com.tk.awesomewebos_%s_all.ipk` below. Install steps: [tv-app/README.md](https://github.com/%s/blob/main/tv-app/README.md#install). It installs apps through [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) when Homebrew Channel is on the TV, and by itself otherwise.\n' "$VERSION" "$GITHUB_REPOSITORY" >> notes.md
           gh release create "$tag" dist/*.ipk dist/SHA256SUMS.txt \
             --title "Awesome App Store $VERSION" \
             --notes-file notes.md \
-            --latest=false
+            --latest
