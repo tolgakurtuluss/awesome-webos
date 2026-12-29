@@ -1,11 +1,16 @@
 // Installs and removes apps without Homebrew Channel. The .ipk is downloaded, its SHA-256 is
 // checked against the catalog's, and the file is handed to the TV's own installer
 // (luna://com.webos.appInstallService/dev/install), the same way ares-install and Homebrew
-// Channel on a TV without root do it. Used when Homebrew Channel is missing or the TV refuses
-// calls to it (webOS 26 without root).
+// Channel on a TV without root do it. Used when Homebrew Channel is missing, the TV refuses
+// calls to it (webOS 26 without root), or its install fails.
+// Each install is tried in up to four ways, stopping at the first that works: through this
+// service's own Luna connection and through the TV's luna-send-pub tool, first with the package
+// in /media/developer/temp and then with a copy in /tmp. TVs differ in which of these the
+// installer accepts from a Developer Mode app.
 // Plain ES5 for Node.js 0.10 (webOS 1) and later.
 'use strict';
 var http = require('http');
+var childProcess = require('child_process');
 var https = require('https');
 var fs = require('fs');
 var path = require('path');
@@ -15,6 +20,7 @@ var crypto = require('crypto');
 
 var DIRS = ['/media/developer/temp/awesome-install', '/tmp/awesome-install'];
 var INSTALLER = 'luna://com.webos.appInstallService/dev/';
+var LUNA_SEND = ['/usr/bin/luna-send-pub', '/bin/luna-send-pub'];
 var MAX_REDIRECTS = 6;
 var IDLE_MS = 30000;            // a download that sends nothing for 30 s is stopped
 var INSTALL_MS = 10 * 60000;    // the TV's installer gets 10 minutes
@@ -25,20 +31,37 @@ var OLD_CA = /UNABLE_TO_GET_ISSUER_CERT|UNABLE_TO_VERIFY_LEAF_SIGNATURE|CERT_UNT
 
 // opts.subscribe(uri, params, onResponse) calls a Luna method as a subscription and returns a
 // function that cancels it. opts.log(text) writes to the service's log.
+// opts.lunaSend is the path of luna-send-pub (found on the TV when left out; false for none).
 function Installer(opts) {
   this.subscribe = opts.subscribe;
   this.log = opts.log || function () {};
   this.dirs = opts.dirs || DIRS;
+  this.lunaSend = opts.lunaSend !== undefined ? opts.lunaSend : findLunaSend();
   this.busy = false;
   this.clean();
 }
 
-Installer.prototype._dir = function () {
+function findLunaSend() {
+  for (var i = 0; i < LUNA_SEND.length; i++) { try { if (fs.existsSync(LUNA_SEND[i])) return LUNA_SEND[i]; } catch (e) {} }
+  return false;
+}
+
+// The staging folders that can be written to, best first. The folders are readable by
+// everyone, because the TV's installer runs as another user.
+Installer.prototype._dirs = function () {
+  var out = [];
   for (var i = 0; i < this.dirs.length; i++) {
-    try { mkdirp(this.dirs[i]); if (fs.accessSync) fs.accessSync(this.dirs[i], fs.W_OK); return this.dirs[i]; } catch (e) {}
+    try {
+      mkdirp(this.dirs[i]);
+      try { fs.chmodSync(this.dirs[i], 493); } catch (e) {}  // 0755
+      if (fs.accessSync) fs.accessSync(this.dirs[i], fs.W_OK);
+      out.push(this.dirs[i]);
+    } catch (e) {}
   }
-  return os.tmpdir();
+  if (!out.length) out.push(os.tmpdir());
+  return out;
 };
+Installer.prototype._dir = function () { return this._dirs()[0]; };
 // Files left behind when the TV was switched off during an install.
 Installer.prototype.clean = function () {
   for (var i = 0; i < this.dirs.length; i++) {
@@ -110,6 +133,7 @@ Installer.prototype.download = function (src, sha256, onProgress, cb) {
         var got256 = hash.digest('hex');
         if (got256 !== want) return finish(new Error('The file is not the one the catalog lists (SHA-256 does not match).'));
         try { fs.renameSync(part, target); } catch (e) { return finish(new Error('The file could not be saved: ' + e.message)); }
+        try { fs.chmodSync(target, 420); } catch (e) {}  // 0644: the TV's installer runs as another user
         finish(null, target);
       });
       res.pipe(ws);
@@ -128,25 +152,134 @@ Installer.prototype.download = function (src, sha256, onProgress, cb) {
   get(src, 0, false);
 };
 
-// Hands a file to the TV's installer. cb(err, packageId).
-Installer.prototype.installFile = function (file, cb) {
+// Runs luna-send-pub -i uri params and passes each answer to onResponse. Returns a function
+// that stops it. Used when this service's own Luna connection is refused or fails.
+Installer.prototype._lunaSend = function (uri, params, onResponse) {
+  var self = this, child, buf = '', stopped = false, answered = false;
+  try {
+    child = childProcess.spawn(this.lunaSend, ['-i', uri, JSON.stringify(params)]);
+  } catch (e) {
+    setTimeout(function () { onResponse({ returnValue: false, errorText: 'luna-send-pub could not start: ' + e.message }); }, 0);
+    return function () {};
+  }
+  function line(l) {
+    var i = l.indexOf('{');
+    if (i < 0) return;
+    var r = null;
+    try { r = JSON.parse(l.slice(i)); } catch (e) { return; }
+    answered = true;
+    onResponse(r);
+  }
+  child.stdout.on('data', function (d) {
+    buf += d.toString();
+    var parts = buf.split('\n');
+    buf = parts.pop();
+    for (var i = 0; i < parts.length; i++) line(parts[i]);
+  });
+  child.stderr.on('data', function (d) { self.log('luna-send-pub: ' + String(d).slice(0, 200)); });
+  child.on('error', function (e) {
+    if (!stopped) onResponse({ returnValue: false, errorText: 'luna-send-pub could not start: ' + e.message });
+  });
+  child.on('exit', function (code) {
+    if (buf) line(buf);
+    if (!stopped) onResponse({ returnValue: false, errorText: answered ? 'The TV\'s installer stopped answering.' : 'luna-send-pub ended (' + code + ') without an answer.' });
+  });
+  return function () { stopped = true; try { child.kill(); } catch (e) {} };
+};
+
+// One call to the TV's installer through one route. isDone(r, d) says when it has finished.
+// cb(err, response).
+Installer.prototype._call = function (via, method, params, isDone, cb) {
   var self = this, ended = false, cancel = null, timer = null;
-  function end(err, id) {
+  function end(err, r) {
     if (ended) return;
     ended = true;
     clearTimeout(timer);
     try { if (cancel) cancel(); } catch (e) {}
-    cb(err, id);
+    cb(err, r);
   }
   timer = setTimeout(function () { end(new Error('The TV\'s installer did not finish.')); }, INSTALL_MS);
-  cancel = this.subscribe(INSTALLER + 'install', { id: 'com.tk.awesomewebos.install', ipkUrl: file, subscribe: true }, function (r) {
+  var uri = INSTALLER + method;
+  var run = via === 'luna-send-pub' ? function (u, p, f) { return self._lunaSend(u, p, f); } : this.subscribe;
+  cancel = run(uri, params, function (r) {
     r = r || {};
     var d = r.details || {};
+    if (ended) return;
     if (r.returnValue === false) return end(new Error(r.errorText || ('The TV\'s installer refused the package (' + r.errorCode + ').')));
-    if (d.errorCode !== undefined) return end(new Error(d.errorCode + ': ' + (d.reason || 'install failed')));
+    if (d.errorCode !== undefined) return end(new Error(d.errorCode + ': ' + (d.reason || method + ' failed')));
     if (/fail/i.test(String(d.state || ''))) return end(new Error(d.reason || d.state));
-    if (r.statusValue === 30 || d.state === 'installed') return end(null, d.packageId || '');
-    self.log('installer: ' + JSON.stringify(r).slice(0, 200));
+    if (isDone(r, d)) return end(null, r);
+    self.log('installer (' + via + '): ' + JSON.stringify(r).slice(0, 200));
+  });
+};
+
+// Tries each route in turn until one works. tries is a list of { via, params, before }; before
+// (optional) prepares the try and returns false to skip it. cb(err, response) gets the last error.
+Installer.prototype._tryAll = function (method, tries, isDone, cb) {
+  var self = this, errors = [];
+  (function next(i) {
+    if (i >= tries.length) {
+      var last = errors[errors.length - 1] || new Error('The TV\'s installer could not be reached.');
+      return cb(last);
+    }
+    var t = tries[i];
+    if (t.before && t.before() === false) return next(i + 1);
+    self._call(t.via, method, t.params, isDone, function (err, r) {
+      if (!err) {
+        if (i > 0) self.log(method + ' worked through ' + t.via + (t.params.ipkUrl ? ' with ' + t.params.ipkUrl : ''));
+        return cb(null, r);
+      }
+      self.log(method + ' through ' + t.via + (t.params.ipkUrl ? ' with ' + t.params.ipkUrl : '') + ' failed: ' + err.message);
+      errors.push(err);
+      next(i + 1);
+    });
+  })(0);
+};
+
+Installer.prototype._routes = function () {
+  return this.lunaSend ? ['service', 'luna-send-pub'] : ['service'];
+};
+
+// Hands a file to the TV's installer. cb(err, packageId, files) where files lists every copy made.
+Installer.prototype.installFile = function (file, cb) {
+  var self = this, routes = this._routes(), tries = [], copies = [file];
+  var dirs = this._dirs(), here = path.dirname(file);
+  var places = [file];
+  for (var i = 0; i < dirs.length; i++) {
+    if (path.resolve(dirs[i]) !== path.resolve(here)) places.push(path.join(dirs[i], path.basename(file)));
+  }
+  for (var p = 0; p < places.length; p++) {
+    for (var r = 0; r < routes.length; r++) {
+      (function (place, via, first) {
+        tries.push({
+          via: via,
+          params: { id: 'com.tk.awesomewebos.install', ipkUrl: place, subscribe: true },
+          before: first && place !== file ? function () {
+            try {
+              fs.writeFileSync(place, fs.readFileSync(file));
+              try { fs.chmodSync(place, 420); } catch (e) {}
+              copies.push(place);
+              return true;
+            } catch (e) { self.log('install: could not copy the package to ' + place + ': ' + e.message); return false; }
+          } : null
+        });
+      })(places[p], routes[r], r === 0);
+    }
+  }
+  // A copy that could not be made means the tries that use it are skipped too.
+  var made = {};
+  made[file] = true;
+  tries = tries.map(function (t) {
+    var place = t.params.ipkUrl, own = t.before;
+    t.before = function () {
+      if (own) { made[place] = own() !== false; return made[place]; }
+      return !!made[place];
+    };
+    return t;
+  });
+  this._tryAll('install', tries, function (r, d) { return r.statusValue === 30 || d.state === 'installed'; }, function (err, r) {
+    for (var k = 1; k < copies.length; k++) { try { fs.unlinkSync(copies[k]); } catch (e) {} }
+    cb(err, r && r.details && r.details.packageId || '');
   });
 };
 
@@ -170,23 +303,11 @@ Installer.prototype.install = function (src, sha256, report, cb) {
 
 // Removes an app with the TV's installer. cb(err).
 Installer.prototype.remove = function (id, cb) {
-  var ended = false, cancel = null, timer = null;
-  function end(err) {
-    if (ended) return;
-    ended = true;
-    clearTimeout(timer);
-    try { if (cancel) cancel(); } catch (e) {}
-    cb(err);
-  }
-  timer = setTimeout(function () { end(new Error('The TV\'s installer did not finish.')); }, INSTALL_MS);
-  cancel = this.subscribe(INSTALLER + 'remove', { id: id, subscribe: true }, function (r) {
-    r = r || {};
-    var d = r.details || {};
-    if (r.returnValue === false) return end(new Error(r.errorText || ('The TV\'s installer refused (' + r.errorCode + ').')));
-    if (d.errorCode !== undefined) return end(new Error(d.errorCode + ': ' + (d.reason || 'remove failed')));
-    if (/fail/i.test(String(d.state || ''))) return end(new Error(d.reason || d.state));
-    if (r.statusValue === 25 || /^(removed|uninstalled)$/.test(String(d.state || ''))) return end(null);
-  });
+  var routes = this._routes(), tries = [];
+  for (var i = 0; i < routes.length; i++) tries.push({ via: routes[i], params: { id: id, subscribe: true } });
+  this._tryAll('remove', tries, function (r, d) {
+    return r.statusValue === 25 || /^(removed|uninstalled)$/.test(String(d.state || ''));
+  }, function (err) { cb(err); });
 };
 
 module.exports = { Installer: Installer };

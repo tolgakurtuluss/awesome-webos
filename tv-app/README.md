@@ -72,7 +72,7 @@ Download `com.tk.awesomewebos_<version>_all.ipk` from this repository's releases
 - **Developer Mode:** `ares-install -d <your tv> com.tk.awesomewebos_<version>_all.ipk`, or webOS Dev Manager.
 - **Rooted TV:** webOS Dev Manager, or copy the file to `/tmp` and install it with `luna-send` and `appInstallService/dev/install`.
 
-Awesome App Store installs apps through Homebrew Channel when it's on the TV and answers. Without it, the app installs them itself through the TV's own installer, which works in Developer Mode or on a rooted TV. Apps that need root still need a rooted TV. The app id stays `com.tk.awesomewebos`, so earlier versions update in place.
+Awesome App Store installs apps through Homebrew Channel when it's on the TV and answers. Without it, or when Homebrew Channel's install fails, the app installs them itself through the TV's own installer, which works in Developer Mode or on a rooted TV. Apps that need root still need a rooted TV. The app id stays `com.tk.awesomewebos`, so earlier versions update in place.
 
 ## Support
 
