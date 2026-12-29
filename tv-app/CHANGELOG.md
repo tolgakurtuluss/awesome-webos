@@ -2,6 +2,10 @@
 
 All notable changes to Awesome App Store (formerly the Awesome webOS TV app). The release workflow takes each version's notes from this file.
 
+## 1.2.2 (2026-12-29)
+
+- Changed: the "New and updated" shelf and the New and Updated labels now cover the last 3 days instead of 14, so they show what actually just changed. The catalog is now built every day, so a new release reaches the shelf within a day.
+
 ## 1.2.1 (2026-12-29)
 
 - New: **start page** in Settings. Pick whether the app opens on Discover, Apps or Library; Back from the other pages returns there ([#95](https://github.com/tolgakurtuluss/awesome-webos/issues/95)).

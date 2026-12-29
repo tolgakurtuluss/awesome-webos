@@ -2,10 +2,10 @@ name: Build app catalog
  
 on:
   schedule:
-    - cron: "0 5 * * 1"   # her pazartesi 05:00 UTC
+    - cron: "0 5 * * *"   # every day at 05:00 UTC, so "New and updated" dates are at most a day late
   workflow_dispatch:
   # Also rebuild right after a merge that changes the list, the site or the build itself,
-  # so changes go live without waiting for Monday.
+  # so changes go live without waiting for the daily build.
   push:
     branches: [main]
     paths:

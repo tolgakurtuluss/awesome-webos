@@ -8,7 +8,7 @@ The app store for LG webOS homebrew. **More than 300 apps** in one place on your
 
 ### Find apps
 
-- **Discover:** a rotating spotlight, then shelves: updates for this TV, new and updated apps, most downloaded, most starred on GitHub, apps that need no root, one shelf for each other source, and one for each category.
+- **Discover:** a rotating spotlight, then shelves: updates for this TV, apps that are new or updated in the last three days, most downloaded, most starred on GitHub, apps that need no root, one shelf for each other source, and one for each category.
 - **Apps:** every app in a grid with categories and a filter bar. The magnifier at the start of the bar opens the search (names, descriptions, categories and developers, typed with the TV's keyboard); the other boxes sort by downloads, GitHub stars, last update, name or size, in either order, and filter by root requirement and source.
 - **App cards:** download count, GitHub stars, and whether the app is new, updated, installed or has an update waiting. A card that stays in focus for a moment opens a preview.
 

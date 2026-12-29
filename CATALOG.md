@@ -29,7 +29,7 @@ Apps that are already in the official webosbrew repository (`repo.webosbrew.org`
 
 ## How it works
 
-1. Every Monday at 05:00 UTC, a GitHub Actions workflow reads the **Apps** section of the README. It can also be started manually.
+1. Every day at 05:00 UTC, a GitHub Actions workflow reads the **Apps** section of the README. It can also be started manually.
 2. For every GitHub repository in the list, it looks up the latest release and its `.ipk` asset.
 3. It downloads the `.ipk`, reads the app `id`, version, title and icon from the `appinfo.json` inside, and calculates the SHA-256 hash.
 4. It writes `apps.json` and publishes it with GitHub Pages.
@@ -67,7 +67,7 @@ Then open a pull request. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ### 3. Wait for the next build
 
-After your pull request is merged, your app appears in the next weekly build. Maintainers can also run the workflow manually.
+After your pull request is merged, your app appears in the next build (right after the merge, or the next daily build at the latest). Maintainers can also run the workflow manually.
 
 To check, open `apps.json` and search for your app id.
 
@@ -115,7 +115,7 @@ The workflow summary lists every skipped app with the reason. Common reasons:
 
 ## Updates and removal
 
-- **New version:** publish a new GitHub release with the new `.ipk`. The next weekly build picks it up.
+- **New version:** publish a new GitHub release with the new `.ipk`. The next daily build picks it up.
 - **Do not overwrite** the assets of an existing release, publish a new one.
 - **Removal:** open an issue or a pull request, and the repository will be added to `exclude`.
 
