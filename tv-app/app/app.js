@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.2.0";
+  var VERSION = "1.2.1";
   var SELF = "com.tk.awesomewebos";
   var SVC = "luna://com.tk.awesomewebos.service/";
   var NAME = "Awesome App Store";
@@ -51,7 +51,8 @@
   var installed = {}, installedKnown = false;
   var hbc = { checked: false, present: null, root: null };
   var jobs = {}, queue = [], running = null, diskFree = "";
-  var settings = { theme: "dark", hover: "on", sort: "popular", dir: "desc", root: "any", src: "all", lang: "" };
+  var settings = { theme: "dark", hover: "on", start: "discover", sort: "popular", dir: "desc", root: "any", src: "all", lang: "" };
+  var START_PAGES = ["discover", "apps", "library"];
   var view = { page: "discover", cat: "", q: "", searching: false, memory: {} };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -1269,6 +1270,9 @@
     head(t("Look and language"));
     add(t("Language"), (first(I18N.langs, function (l) { return l[0] === lang; }) || ["", "English"])[1], t("The language of the app's menus and messages."), languageDialog);
     add(t("Theme"), settings.theme === "oled" ? t("OLED black") : t("Dark"), t("OLED black makes every background fully black."), function () { settings.theme = settings.theme === "oled" ? "dark" : "oled"; save(); applyTheme(); render(); });
+    add(t("Start page"), startName(startPage()), t("The page the app opens on. Press OK to switch between Discover, Apps and Library."), function () {
+      settings.start = START_PAGES[(START_PAGES.indexOf(startPage()) + 1) % START_PAGES.length]; save(); render();
+    });
     add(t("App previews"), settings.hover === "on" ? t("On") : t("Off"), t("Shows a short preview when an app card stays selected for a moment."), function () { settings.hover = settings.hover === "on" ? "off" : "on"; save(); render(); });
 
     head(t("Homebrew Channel"));
@@ -1933,6 +1937,8 @@
 
   /* ---------- Settings ---------- */
   function save() { keep("store-settings", JSON.stringify(settings)); }
+  function startPage() { return START_PAGES.indexOf(settings.start) >= 0 ? settings.start : "discover"; }
+  function startName(p) { return { discover: t("Discover"), apps: t("Apps"), library: t("Library") }[p]; }
   function applyTheme() { document.body.className = (settings.theme === "oled" ? "oled" : "dark") + (LITE ? " lite" : "") + (pointerOn ? " pointer" : ""); }
   var pointerOn = false;
   (function () {
@@ -1941,6 +1947,7 @@
     if (settings.sort === "updates" || !first(SORTS, function (x) { return x[0] === settings.sort; })) settings.sort = "popular";
     applyTheme();
     pickLang(settings.lang || guessLang());
+    view.page = startPage();
   })();
 
   /* ---------- Remote control and pointer ---------- */
@@ -1956,7 +1963,7 @@
     if (document.activeElement && document.activeElement.tagName === "INPUT") { document.activeElement.blur(); return; }
     if (view.page === "apps" && view.searching && !inTabs) { closeSearch(); return; }
     if (!inTabs) { enterTabs(); markTab(); return; }
-    if (view.page !== "discover") { go("discover"); markTab(); return; }
+    if (view.page !== startPage()) { go(startPage()); markTab(); return; }
     if (window.PalmSystem && PalmSystem.platformBack) PalmSystem.platformBack();
   }
   /* The four colour keys go to the four places in the top bar, from anywhere but a dialog. */
