@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.1.2";
+  var VERSION = "1.2.0";
   var SELF = "com.tk.awesomewebos";
   var SVC = "luna://com.tk.awesomewebos.service/";
   var NAME = "Awesome App Store";
@@ -219,7 +219,7 @@
     toast(t("Homebrew Channel opens with this catalog filled in. Choose Add repository there."), 6000);
   }
   function noHbc(detail) {
-    showModal(t("Homebrew Channel is needed"), t("Apps are installed through Homebrew Channel, and it isn't on this TV or didn't answer. Rooting the TV usually installs it; see webosbrew.org. You can still browse the catalog.") +
+    showModal(t("Homebrew Channel is needed"), t("Homebrew Channel isn't on this TV or didn't open. Awesome App Store can still install apps by itself.") +
       (detail ? "\n\n" + t("The TV said: {0}", detail) : ""), [[t("OK"), "pri", hideModal]]);
   }
 
@@ -289,7 +289,18 @@
     b.hidden = !n;
   }
 
-  /* ---------- Install, update and remove through Homebrew Channel ---------- */
+  /* ---------- Install, update and remove ----------
+     Installs go through Homebrew Channel. When it isn't on the TV, or the TV refuses calls to it
+     (webOS 26 without root), the app's own service downloads the package, checks its SHA-256 and
+     hands it to the TV's installer itself, as ares-install does. */
+  var own = { use: false, told: false };
+  function hbcRefused(text) { return noService(text) || /denied method call|permission denied|not allowed|access denied|not permitted/i.test(text || ""); }
+  function useOwn() { return own.use || hbc.present === false; }
+  function switchToOwn(text) {
+    if (noService(text)) hbc.present = false;
+    own.use = true;
+    if (!own.told) { own.told = true; toast(t("Homebrew Channel can't be used on this TV, so Awesome App Store installs apps itself."), 6000); }
+  }
   function jobText(s) { return { Waiting: t("Waiting"), Downloading: t("Downloading"), Installing: t("Installing"), Removing: t("Removing") }[s] || s; }
   function install(a, quiet) {
     var m = a.manifest || {};
@@ -308,7 +319,6 @@
       });
       return;
     }
-    if (hbc.present === false) { noHbc(); return; } /* only when the TV's app list has no Homebrew Channel */
     if (!m.ipkUrl || !m.ipkHash || !m.ipkHash.sha256) { toast(t("This app has no package to install.")); return; }
     jobs[a.id] = { text: "Waiting", progress: 0, app: a };
     queue.push(a);
@@ -322,13 +332,24 @@
     running = a;
     job.text = "Downloading";
     refreshJob(a);
-    luna(HBC_SVC + "install", { id: a.id, ipkUrl: m.ipkUrl, ipkHash: m.ipkHash.sha256, subscribe: true }, function (r) {
+    var viaOwn = useOwn();
+    if (viaOwn && a.id === SELF) toast(t("Awesome App Store closes while it updates itself. Open it again in a minute."), 6000);
+    var params = viaOwn ? { id: a.id, ipkUrl: m.ipkUrl, sha256: m.ipkHash.sha256, subscribe: true } :
+      { id: a.id, ipkUrl: m.ipkUrl, ipkHash: m.ipkHash.sha256, subscribe: true };
+    luna((viaOwn ? SVC : HBC_SVC) + "install", params, function (r) {
       if (failed(r)) {
+        if (!viaOwn && hbcRefused(r.errorText)) {
+          switchToOwn(r.errorText);
+          running = null;
+          job.text = "Waiting";
+          queue.unshift(a);
+          runQueue();
+          return true;
+        }
         delete jobs[a.id];
         running = null;
         refreshJob(a);
-        if (noService(r.errorText)) { hbc.present = false; noHbc(r.errorText); }
-        else toast(t("{0} was not installed: {1}", a.title, r.errorText || t("Homebrew Channel reported an error.")), 8000);
+        toast(t("{0} was not installed: {1}", a.title, r.errorText || (viaOwn ? t("The app's service reported an error.") : t("Homebrew Channel reported an error."))), 8000);
         if (a.onDone) a.onDone(false);
         runQueue();
         return true;
@@ -356,16 +377,20 @@
         hideModal();
         jobs[a.id] = { text: "Removing", progress: 0, app: a };
         refreshJob(a);
-        luna(HBC_SVC + "uninstall", { id: a.id }, function (r) {
-          delete jobs[a.id];
-          if (failed(r)) toast(t("{0} was not removed: {1}", a.title, r.errorText || t("Homebrew Channel reported an error.")), 8000);
-          else { delete installed[a.id]; toast(t("{0} is removed.", a.title)); }
-          updateBadge();
-          refreshJob(a);
-        });
+        removeVia(a, useOwn());
       }],
       [t("Cancel"), "", hideModal]
     ]);
+  }
+  function removeVia(a, viaOwn) {
+    luna(viaOwn ? SVC + "remove" : HBC_SVC + "uninstall", { id: a.id }, function (r) {
+      if (failed(r) && !viaOwn && hbcRefused(r.errorText)) { switchToOwn(r.errorText); removeVia(a, true); return; }
+      delete jobs[a.id];
+      if (failed(r)) toast(t("{0} was not removed: {1}", a.title, r.errorText || (viaOwn ? t("The app's service reported an error.") : t("Homebrew Channel reported an error."))), 8000);
+      else { delete installed[a.id]; toast(t("{0} is removed.", a.title)); }
+      updateBadge();
+      refreshJob(a);
+    });
   }
   function openInstalled(a) {
     launch(a.id, {}, function (r) { if (failed(r)) toast(t("{0} could not be opened.", a.title)); });
@@ -1249,6 +1274,7 @@
     head(t("Homebrew Channel"));
     var hb = hbc.present === false ? t("Not installed") : hbc.present ? (hbc.root === true ? t("Rooted TV") : hbc.root === false ? t("Developer Mode") : t("Installed")) : t("Not checked");
     add(t("Status"), hb, t("Apps are installed, updated and removed through Homebrew Channel. Press OK to check again."), function () { checkHbc(function () { render(); }); });
+    add(t("Installs with"), useOwn() ? t("Awesome App Store itself") : "Homebrew Channel", t("When Homebrew Channel is missing or the TV refuses it, this app installs and removes apps itself and checks each package's SHA-256 the same way. Press OK to try Homebrew Channel again."), function () { own.use = false; own.told = false; checkHbc(function () { render(); }); });
     add(t("Add this catalog to Homebrew Channel"), "", t("Homebrew Channel then lists these apps too."), addCatalog);
     add(t("Open Homebrew Channel"), "", "", function () { launch(HBC, {}, function (r) { if (failed(r)) noHbc(); }); });
 
@@ -1552,8 +1578,7 @@
     if (a.repo || (a.manifest && a.manifest.sourceUrl)) list.push(button(t("Project page"), "", function () { showQr(a.repo ? "https://github.com/" + a.repo : a.manifest.sourceUrl, t("{0} on GitHub", a.title), t("Scan with your phone to open the project page. The developer can be reached there.")); }));
     each(list, function (b, i) { b._line = line; b._i = i; actRow.appendChild(b); });
     var note = actRow.parentNode.querySelector(".note"), m = a.manifest || {};
-    note.textContent = hbc.present === false ? t("Homebrew Channel isn't on this TV, so apps can't be installed from here.") :
-      m.rootRequired === true && hbc.present && hbc.root === false ? t("This app needs a rooted TV, and this TV isn't rooted.") :
+    note.textContent = m.rootRequired === true && hbc.present && hbc.root === false ? t("This app needs a rooted TV, and this TV isn't rooted.") :
       m.rootRequired === true ? t("This app needs a rooted TV.") : "";
     if (line && ctx === detailCtx && detailCtx.li === 0) {
       line.items = list;
@@ -1659,13 +1684,12 @@
      The phone button next to the gear starts a small page on the home network (in this app's
      own service) while its window is open. A phone scans the QR code, picks an .ipk and sends it;
      the TV shows what it is and installs it only after Install is pressed here. The install goes
-     through Homebrew Channel like any catalog app: it fetches the file back from 127.0.0.1 and
-     checks its SHA-256. */
+     the same way as any catalog app's (Homebrew Channel, or the app's own service): the file is
+     fetched back from 127.0.0.1 and its SHA-256 checked. */
   var phone = { bridge: null, state: null, asked: "", busy: false, open: false, drawn: "" };
   function phoneCall(method, params, cb) { luna(SVC + method, params || {}, cb || function () {}); }
   function openPhone() {
     if (typeof PalmServiceBridge === "undefined") { toast(t("Install from phone works on the TV only.")); return; }
-    if (hbc.present === false) { noHbc(); return; }
     phone.open = true;
     phone.asked = "";
     phoneWindow(null);

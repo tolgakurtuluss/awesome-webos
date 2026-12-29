@@ -1,6 +1,6 @@
 # Awesome App Store
 
-The app store for LG webOS homebrew. **More than 300 apps** in one place on your TV: the [Awesome webOS catalog](https://tolgakurtuluss.github.io/awesome-webos/), Homebrew Channel's official repository and other community repositories, with downloads, GitHub stars, screenshots and release notes. It installs, updates and removes apps through [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel)'s own service, so it works as a friendlier front end to it rather than a replacement.
+The app store for LG webOS homebrew. **More than 300 apps** in one place on your TV: the [Awesome webOS catalog](https://tolgakurtuluss.github.io/awesome-webos/), Homebrew Channel's official repository and other community repositories, with downloads, GitHub stars, screenshots and release notes. It installs, updates and removes apps through [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel)'s own service, so it works as a friendlier front end to it rather than a replacement. Where Homebrew Channel is missing or the TV refuses it, the app installs by itself.
 
 ![Discover page with the spotlight and the updates shelf](screenshots/discover.png)
 
@@ -19,8 +19,8 @@ The app store for LG webOS homebrew. **More than 300 apps** in one place on your
 ### Install, update and remove
 
 - **App page:** install, update, open and remove, with download progress on the button; downloads, stars, version (installed and latest), size, last update and root requirement; a strip that opens with a QR code for the project's GitHub page, where the app's developer can be reached, followed by screenshots from the project's README (badges, buttons and icons are left out); the latest release notes; and the full description.
-- **Installs go through Homebrew Channel's own service**, which downloads the `.ipk` and checks its SHA-256 against the catalog before installing it. Removing an app asks first.
-- **Install from phone:** the phone button left of the gear shows a QR code. Scan it with a phone on the same network, pick an `.ipk` file and send it; the TV shows the package name, version and size and installs it only after you press Install. The page also opens by address with a 4-digit PIN, it's only on while that window is open, and the install goes through Homebrew Channel with a SHA-256 check like any other app.
+- **Installs go through Homebrew Channel's own service**, which downloads the `.ipk` and checks its SHA-256 against the catalog before installing it. When Homebrew Channel isn't on the TV or the TV refuses it (webOS 26 without root), the app's own service does the same itself. Removing an app asks first.
+- **Install from phone:** the phone button left of the gear shows a QR code. Scan it with a phone on the same network, pick an `.ipk` file and send it; the TV shows the package name, version and size and installs it only after you press Install. The page also opens by address with a 4-digit PIN, it's only on while that window is open, and the install gets a SHA-256 check like any other app.
 - **Library:** the apps on this TV. The number on the Library tab counts waiting updates; at the top of Library you see what changed and update one app or all of them, one after another.
 
 | App page | Installing |
@@ -72,7 +72,7 @@ Download `com.tk.awesomewebos_<version>_all.ipk` from this repository's releases
 - **Developer Mode:** `ares-install -d <your tv> com.tk.awesomewebos_<version>_all.ipk`, or webOS Dev Manager.
 - **Rooted TV:** webOS Dev Manager, or copy the file to `/tmp` and install it with `luna-send` and `appInstallService/dev/install`.
 
-Installing and updating apps from Awesome App Store needs Homebrew Channel on the TV. Without it you can still browse. The app id stays `com.tk.awesomewebos`, so earlier versions update in place.
+Awesome App Store installs apps through Homebrew Channel when it's on the TV and answers. Without it, the app installs them itself through the TV's own installer, which works in Developer Mode or on a rooted TV. Apps that need root still need a rooted TV. The app id stays `com.tk.awesomewebos`, so earlier versions update in place.
 
 ## Support
 
@@ -81,6 +81,7 @@ Every app in the store is made by its own developer; for questions, problems or 
 ## How it works
 
 - Installs, updates and removals go through Homebrew Channel's service (`org.webosbrew.hbchannel.service`: `install`, `uninstall`, `getAppInfo`), the same calls Homebrew Channel's own screens make. The service downloads the `.ipk`, checks its SHA-256 against the catalog and installs it.
+- When Homebrew Channel is missing or its service refuses the call, the app's own service (`com.tk.awesomewebos.service`, methods `install` and `remove`) downloads the `.ipk` to `/media/developer/temp` or `/tmp`, checks its SHA-256 and calls `com.webos.appInstallService/dev/install` (or `dev/remove`) itself, like `ares-install`. On an old TV whose Node.js doesn't know a site's certificate, the download is retried without the certificate check; the SHA-256 from the catalog still decides whether the file is installed. `node tv-app/tests/installer-test.js <some.ipk>` tests it on a computer.
 - Installed versions come from the application manager's `listApps`, or one app at a time from `getAppInfo` where that isn't allowed.
 - Free space comes from `df` through Homebrew Channel's `exec`. The webOS version comes from the system service's `osInfo/query` and the firmware from `getSystemInfo`.
 - Install from phone runs in the app's own small service (`service/`, `com.tk.awesomewebos.service`, plain ES5 for Node.js 0.10 and later). While the window is open it serves a page on port 8905 (or the next free one) that needs the key in the QR code or the PIN; it accepts one file at a time up to 300 MB, only if it's an `.ipk` with a package name, and keeps it in `/media/developer/temp` or `/tmp`. Homebrew Channel then fetches it from `127.0.0.1` (the only address it's served on) with its SHA-256, exactly as it installs catalog apps. Closing the window turns the page off and deletes a file that wasn't installed. `node tv-app/tests/phone-test.js <some.ipk>` tests it on a computer.

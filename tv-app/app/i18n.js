@@ -5,6 +5,13 @@ window.I18N = {
   langs: [["en", "English"], ["tr", "Türkçe"], ["de", "Deutsch"], ["es", "Español"], ["fr", "Français"], ["pt", "Português"]],
   dict: {
     "tr": {
+      "Homebrew Channel can't be used on this TV, so Awesome App Store installs apps itself.": "Homebrew Channel bu TV'de kullanılamıyor, bu yüzden Awesome App Store uygulamaları kendisi kuruyor.",
+      "Awesome App Store closes while it updates itself. Open it again in a minute.": "Awesome App Store kendini güncellerken kapanır. Bir dakika sonra yeniden açın.",
+      "The app's service reported an error.": "Uygulamanın servisi bir hata bildirdi.",
+      "Installs with": "Kurulumu yapan",
+      "Awesome App Store itself": "Awesome App Store'un kendisi",
+      "When Homebrew Channel is missing or the TV refuses it, this app installs and removes apps itself and checks each package's SHA-256 the same way. Press OK to try Homebrew Channel again.": "Homebrew Channel yoksa ya da TV ona izin vermiyorsa, bu uygulama uygulamaları kendisi kurar ve kaldırır; her paketin SHA-256'sını aynı şekilde kontrol eder. Homebrew Channel'ı yeniden denemek için OK'a basın.",
+      "Homebrew Channel isn't on this TV or didn't open. Awesome App Store can still install apps by itself.": "Homebrew Channel bu TV'de yok ya da açılmadı. Awesome App Store yine de uygulamaları kendisi kurabilir.",
       "The TV said: {0}": "TV şunu söyledi: {0}",
       "Install from phone": "Telefondan yükle",
       "Install from phone works on the TV only.": "Telefondan yükleme yalnızca TV'de çalışır.",
@@ -277,6 +284,13 @@ window.I18N = {
       "Dec": "Ara"
     },
     "de": {
+      "Homebrew Channel can't be used on this TV, so Awesome App Store installs apps itself.": "Homebrew Channel kann auf diesem Fernseher nicht genutzt werden, daher installiert Awesome App Store die Apps selbst.",
+      "Awesome App Store closes while it updates itself. Open it again in a minute.": "Awesome App Store schließt sich, während es sich selbst aktualisiert. Öffne es in einer Minute wieder.",
+      "The app's service reported an error.": "Der Dienst der App hat einen Fehler gemeldet.",
+      "Installs with": "Installiert über",
+      "Awesome App Store itself": "Awesome App Store selbst",
+      "When Homebrew Channel is missing or the TV refuses it, this app installs and removes apps itself and checks each package's SHA-256 the same way. Press OK to try Homebrew Channel again.": "Fehlt Homebrew Channel oder lässt der Fernseher es nicht zu, installiert und entfernt diese App die Apps selbst und prüft dabei ebenso die SHA-256 jedes Pakets. OK versucht Homebrew Channel erneut.",
+      "Homebrew Channel isn't on this TV or didn't open. Awesome App Store can still install apps by itself.": "Homebrew Channel ist auf diesem Fernseher nicht vorhanden oder hat sich nicht geöffnet. Awesome App Store kann Apps trotzdem selbst installieren.",
       "The TV said: {0}": "Der Fernseher meldete: {0}",
       "Install from phone": "Vom Handy installieren",
       "Install from phone works on the TV only.": "Installieren vom Handy geht nur auf dem Fernseher.",
@@ -549,6 +563,13 @@ window.I18N = {
       "Dec": "Dez."
     },
     "es": {
+      "Homebrew Channel can't be used on this TV, so Awesome App Store installs apps itself.": "Homebrew Channel no se puede usar en este televisor, así que Awesome App Store instala las apps por sí misma.",
+      "Awesome App Store closes while it updates itself. Open it again in a minute.": "Awesome App Store se cierra mientras se actualiza. Vuelve a abrirla en un minuto.",
+      "The app's service reported an error.": "El servicio de la app informó de un error.",
+      "Installs with": "Instala con",
+      "Awesome App Store itself": "La propia Awesome App Store",
+      "When Homebrew Channel is missing or the TV refuses it, this app installs and removes apps itself and checks each package's SHA-256 the same way. Press OK to try Homebrew Channel again.": "Si falta Homebrew Channel o el televisor no lo permite, esta app instala y elimina las apps por sí misma y comprueba igualmente el SHA-256 de cada paquete. Pulsa OK para volver a probar Homebrew Channel.",
+      "Homebrew Channel isn't on this TV or didn't open. Awesome App Store can still install apps by itself.": "Homebrew Channel no está en este televisor o no se abrió. Awesome App Store puede instalar apps por sí misma igualmente.",
       "The TV said: {0}": "El televisor dijo: {0}",
       "Install from phone": "Instalar desde el móvil",
       "Install from phone works on the TV only.": "Instalar desde el móvil solo funciona en el televisor.",
@@ -821,6 +842,13 @@ window.I18N = {
       "Dec": "dic"
     },
     "fr": {
+      "Homebrew Channel can't be used on this TV, so Awesome App Store installs apps itself.": "Homebrew Channel ne peut pas être utilisé sur cette TV, donc Awesome App Store installe les applis lui-même.",
+      "Awesome App Store closes while it updates itself. Open it again in a minute.": "Awesome App Store se ferme pendant sa mise à jour. Rouvrez-le dans une minute.",
+      "The app's service reported an error.": "Le service de l'appli a signalé une erreur.",
+      "Installs with": "Installe avec",
+      "Awesome App Store itself": "Awesome App Store lui-même",
+      "When Homebrew Channel is missing or the TV refuses it, this app installs and removes apps itself and checks each package's SHA-256 the same way. Press OK to try Homebrew Channel again.": "Si Homebrew Channel est absent ou refusé par la TV, cette appli installe et supprime les applis elle-même et vérifie de la même façon le SHA-256 de chaque paquet. Appuyez sur OK pour réessayer Homebrew Channel.",
+      "Homebrew Channel isn't on this TV or didn't open. Awesome App Store can still install apps by itself.": "Homebrew Channel n'est pas sur cette TV ou ne s'est pas ouvert. Awesome App Store peut quand même installer des applis lui-même.",
       "The TV said: {0}": "La TV a répondu : {0}",
       "Install from phone": "Installer depuis le téléphone",
       "Install from phone works on the TV only.": "L'installation depuis le téléphone ne fonctionne que sur la TV.",
@@ -1093,6 +1121,13 @@ window.I18N = {
       "Dec": "déc."
     },
     "pt": {
+      "Homebrew Channel can't be used on this TV, so Awesome App Store installs apps itself.": "O Homebrew Channel não pode ser usado nesta TV, então o Awesome App Store instala os apps sozinho.",
+      "Awesome App Store closes while it updates itself. Open it again in a minute.": "O Awesome App Store fecha enquanto se atualiza. Abra de novo em um minuto.",
+      "The app's service reported an error.": "O serviço do app informou um erro.",
+      "Installs with": "Instala com",
+      "Awesome App Store itself": "O próprio Awesome App Store",
+      "When Homebrew Channel is missing or the TV refuses it, this app installs and removes apps itself and checks each package's SHA-256 the same way. Press OK to try Homebrew Channel again.": "Se o Homebrew Channel não estiver na TV ou a TV o recusar, este app instala e remove os apps sozinho e verifica do mesmo jeito o SHA-256 de cada pacote. Pressione OK para tentar o Homebrew Channel de novo.",
+      "Homebrew Channel isn't on this TV or didn't open. Awesome App Store can still install apps by itself.": "O Homebrew Channel não está nesta TV ou não abriu. O Awesome App Store ainda pode instalar apps sozinho.",
       "The TV said: {0}": "A TV respondeu: {0}",
       "Install from phone": "Instalar do celular",
       "Install from phone works on the TV only.": "Instalar do celular só funciona na TV.",
