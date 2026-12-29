@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.2.1";
+  var VERSION = "1.2.2";
   var SELF = "com.tk.awesomewebos";
   var SVC = "luna://com.tk.awesomewebos.service/";
   var NAME = "Awesome App Store";
@@ -21,7 +21,7 @@
   var HBC = "org.webosbrew.hbchannel";
   var HBC_SVC = "luna://org.webosbrew.hbchannel.service/";
   var APPMGR = "luna://com.webos.applicationManager/";
-  var FRESH_DAYS = 14;
+  var FRESH_DAYS = 3;
   /* App sources. Awesome webOS is always on; the others use Homebrew Channel's repository format
      (a list of packages, each with a manifest), so any webosbrew-style repo.json can be added. */
   var PRESETS = [
