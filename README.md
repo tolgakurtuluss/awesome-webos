@@ -62,6 +62,8 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 
 - [YouTube AdFree](https://github.com/webosbrew/youtube-webos) - YouTube TV app with ad blocking and SponsorBlock integration. Uninstall the official YouTube app before installing it. ![Stars](https://img.shields.io/github/stars/webosbrew/youtube-webos?style=flat-square)
 - [Plyn](https://github.com/plyn-tv/plyn) - Unofficial native Plex client, not affiliated with Plex. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/plyn-tv/plyn?style=flat-square)
+
+- [Luge](https://github.com/altheus/Luge) - Native Silo client built on Plyn for direct playback of 4K Blu-ray remuxes, HDR and Dolby Vision. Runs in Developer Mode without root. Lossless audio passthrough requires root and additional setup. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/altheus/Luge?style=flat-square)
 - [Nuvio TV (Smart)](https://github.com/NuvioMedia/NuvioTVSmart) - Official Chromium web-based Nuvio client app. Nuvio TV supports LG webOS TVs from 2020 onward (webOS 5+). ![Stars](https://img.shields.io/github/stars/NuvioMedia/NuvioTVSmart?style=flat-square)
 - [Jellyfin](https://github.com/jellyfin/jellyfin-webos) - Client for Jellyfin Server on webOS. ![Stars](https://img.shields.io/github/stars/jellyfin/jellyfin-webos?style=flat-square)
 - [Nuvio Native Legacy](https://github.com/iqui27/nuvio-native-legacy) - An unofficial native Nuvio client app for LG webOS 3+ TVs. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/iqui27/nuvio-native-legacy?style=flat-square)

@@ -47,6 +47,7 @@
     }
   },
   "root": {
+    "altheus/Luge": "optional",
     "ohmybahgosh/TiviBro": "optional",
     "sodasoba1/BrewDash": true,
     "tr33k/smart-lg-remote": true,
@@ -133,6 +134,7 @@
     "markgyoni/tvgo-webos": false
   },
   "allow_prerelease": [
+    "altheus/Luge",
     "ohmybahgosh/TiviBro",
     "sodasoba1/BrewDash"
   ]
