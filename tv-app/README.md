@@ -36,7 +36,7 @@ The app store for LG webOS homebrew. **More than 300 apps** in one place on your
 ### Sources, settings and languages
 
 - **App sources:** Awesome webOS comes first, then Homebrew Channel's official repository, then other sources. itsRealM12C's repository is added already, and any other address in Homebrew Channel's format can be added. An app that a higher source already has isn't shown again from a lower one.
-- **Settings** (the gear at the top right) has five short sections: look and language, Homebrew Channel, app sources, help (the tour and the safety notes again) and feedback, with a QR code that opens a new issue on GitHub.
+- **Settings** (the gear at the top right) has five short sections: look and language (with the page the app opens on: Discover, Apps or Library), Homebrew Channel, app sources, help (the tour and the safety notes again) and feedback, with a QR code that opens a new issue on GitHub.
 - **Languages:** English, Türkçe, Deutsch, Español, Français and Português, picked on the welcome screen and changeable in Settings.
 - **Bottom line:** the app's version, the TV's free space, and its webOS version and firmware on the left; a slogan on the right, read from [`slogans.txt`](slogans.txt) on GitHub so it changes without an app update.
 - **First run:** a welcome screen with the language choice, safety notes (these are unofficial community apps, used at your own risk), and an optional four-screen tour that can be skipped.

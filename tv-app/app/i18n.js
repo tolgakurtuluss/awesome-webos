@@ -5,6 +5,8 @@ window.I18N = {
   langs: [["en", "English"], ["tr", "Türkçe"], ["de", "Deutsch"], ["es", "Español"], ["fr", "Français"], ["pt", "Português"]],
   dict: {
     "tr": {
+      "Start page": "Açılış sayfası",
+      "The page the app opens on. Press OK to switch between Discover, Apps and Library.": "Uygulamanın açıldığı sayfa. Keşfet, Uygulamalar ve Kitaplık arasında geçmek için OK'a basın.",
       "Homebrew Channel can't be used on this TV, so Awesome App Store installs apps itself.": "Homebrew Channel bu TV'de kullanılamıyor, bu yüzden Awesome App Store uygulamaları kendisi kuruyor.",
       "Awesome App Store closes while it updates itself. Open it again in a minute.": "Awesome App Store kendini güncellerken kapanır. Bir dakika sonra yeniden açın.",
       "The app's service reported an error.": "Uygulamanın servisi bir hata bildirdi.",
@@ -284,6 +286,8 @@ window.I18N = {
       "Dec": "Ara"
     },
     "de": {
+      "Start page": "Startseite",
+      "The page the app opens on. Press OK to switch between Discover, Apps and Library.": "Die Seite, mit der die App startet. OK wechselt zwischen Entdecken, Apps und Mediathek.",
       "Homebrew Channel can't be used on this TV, so Awesome App Store installs apps itself.": "Homebrew Channel kann auf diesem Fernseher nicht genutzt werden, daher installiert Awesome App Store die Apps selbst.",
       "Awesome App Store closes while it updates itself. Open it again in a minute.": "Awesome App Store schließt sich, während es sich selbst aktualisiert. Öffne es in einer Minute wieder.",
       "The app's service reported an error.": "Der Dienst der App hat einen Fehler gemeldet.",
@@ -563,6 +567,8 @@ window.I18N = {
       "Dec": "Dez."
     },
     "es": {
+      "Start page": "Página de inicio",
+      "The page the app opens on. Press OK to switch between Discover, Apps and Library.": "La página con la que se abre la app. Pulsa OK para cambiar entre Descubrir, Apps y Biblioteca.",
       "Homebrew Channel can't be used on this TV, so Awesome App Store installs apps itself.": "Homebrew Channel no se puede usar en este televisor, así que Awesome App Store instala las apps por sí misma.",
       "Awesome App Store closes while it updates itself. Open it again in a minute.": "Awesome App Store se cierra mientras se actualiza. Vuelve a abrirla en un minuto.",
       "The app's service reported an error.": "El servicio de la app informó de un error.",
@@ -842,6 +848,8 @@ window.I18N = {
       "Dec": "dic"
     },
     "fr": {
+      "Start page": "Page d'accueil",
+      "The page the app opens on. Press OK to switch between Discover, Apps and Library.": "La page sur laquelle l'appli s'ouvre. Appuyez sur OK pour passer de Découvrir à Applis et Bibliothèque.",
       "Homebrew Channel can't be used on this TV, so Awesome App Store installs apps itself.": "Homebrew Channel ne peut pas être utilisé sur cette TV, donc Awesome App Store installe les applis lui-même.",
       "Awesome App Store closes while it updates itself. Open it again in a minute.": "Awesome App Store se ferme pendant sa mise à jour. Rouvrez-le dans une minute.",
       "The app's service reported an error.": "Le service de l'appli a signalé une erreur.",
@@ -1121,6 +1129,8 @@ window.I18N = {
       "Dec": "déc."
     },
     "pt": {
+      "Start page": "Página inicial",
+      "The page the app opens on. Press OK to switch between Discover, Apps and Library.": "A página em que o app abre. Pressione OK para alternar entre Descobrir, Apps e Biblioteca.",
       "Homebrew Channel can't be used on this TV, so Awesome App Store installs apps itself.": "O Homebrew Channel não pode ser usado nesta TV, então o Awesome App Store instala os apps sozinho.",
       "Awesome App Store closes while it updates itself. Open it again in a minute.": "O Awesome App Store fecha enquanto se atualiza. Abra de novo em um minuto.",
       "The app's service reported an error.": "O serviço do app informou um erro.",
