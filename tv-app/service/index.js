@@ -8,7 +8,7 @@ var Service = require('webos-service');
 var Phone = require('./phone').Phone;
 var Installer = require('./installer').Installer;
 
-var VERSION = '1.2.3';
+var VERSION = '1.2.4';
 var service = new Service('com.tk.awesomewebos.service');
 var LOG_FILE = '/tmp/awesome-app-store.log';
 function log(msg) {
