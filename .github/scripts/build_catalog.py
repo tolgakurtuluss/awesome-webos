@@ -223,12 +223,47 @@ def looks_like_screenshot(w, h):
     return w >= SHOT_MIN_W and h >= SHOT_MIN_H and w / h <= SHOT_MAX_RATIO and h / w <= 2.5
 
 
+USER_ASSET = re.compile(r'href="(https://github\.com/user-attachments/assets/[\w-]+)"')
+
+
+def image_url(repo, src, page, at):
+    """The address the site and the TV app can load for an <img src> in the README's HTML.
+    GitHub gives pictures kept in the repository as paths relative to the README, so they are
+    read from raw.githubusercontent.com. Pictures uploaded to an issue or a README edit come as
+    private-user-images addresses whose token runs out within minutes; the github.com address
+    of the link around them stays valid."""
+    if src.startswith("//"):
+        src = "https:" + src
+    if re.match(r"(?i)^[a-z][a-z0-9+.-]*:", src):
+        if not src.startswith("https://"):
+            return None
+        if "private-user-images.githubusercontent.com" in src:
+            m = None
+            for m in USER_ASSET.finditer(page, max(0, at - 600), at):
+                pass
+            return m.group(1) if m else None
+        m = re.match(r"https://github\.com/([^/]+/[^/]+)/blob/(.+)$", src)
+        if m:
+            return f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}"
+        return src
+    if src.startswith("#"):
+        return None
+    path = src.split("#")[0].lstrip("/")
+    while path.startswith("./"):
+        path = path[2:]
+    if not path or ".." in path.split("/"):
+        return None
+    return f"https://raw.githubusercontent.com/{repo}/HEAD/{path}"
+
+
 def screenshots(repo, limit=6):
     shots = []
-    for tag in IMG.finditer(readme_html(repo)):
+    page = readme_html(repo)
+    for tag in IMG.finditer(page):
         attrs = {k.lower(): html.unescape(v) for k, v in ATTR.findall(tag.group(0))}
         src, original = attrs.get("src", ""), attrs.get("data-canonical-src", "")
-        if not src.startswith("https://") or src in shots:
+        src = image_url(repo, src, page, tag.start())
+        if not src or src in shots:
             continue
         if NOT_SHOT.search(src) or NOT_SHOT.search(original) or re.search(r"badge|button|logo|icon", attrs.get("alt", ""), re.I):
             continue

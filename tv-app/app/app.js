@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.2.3";
+  var VERSION = "1.2.4";
   var SELF = "com.tk.awesomewebos";
   var SVC = "luna://com.tk.awesomewebos.service/";
   var NAME = "Awesome App Store";
@@ -1670,6 +1670,7 @@
     var n0 = current();
     if (n0) n0.className = n0.className.replace(/ ?\bfocus\b/g, "");
     $("modal").hidden = true;
+    $("modal-box").className = $("modal-box").className.replace(/ ?\bqr-big\b/g, "");
     modalCtx = null;
     ctx = beforeModal.ctx;
     inTabs = beforeModal.inTabs;
@@ -1687,6 +1688,15 @@
       return img;
     } catch (e) { return null; }
   }
+  /* A QR code can be shown larger on demand (#104): on a 720p panel the normal size can be too
+     small for a phone with a poor camera. The choice stays for the rest of the session. */
+  var qrBig = false;
+  function qrSizeApply() {
+    var box = $("modal-box"), b = box.querySelector(".qr-size");
+    box.className = box.className.replace(/ ?\bqr-big\b/g, "") + (qrBig ? " qr-big" : "");
+    if (b) b.textContent = qrBig ? t("Smaller code") : t("Larger code");
+  }
+  function qrSizeButton() { return [qrBig ? t("Smaller code") : t("Larger code"), "qr-size", function () { qrBig = !qrBig; qrSizeApply(); }]; }
   function showQr(url, title, text) {
     var box = $("modal-box");
     clear(box);
@@ -1696,10 +1706,11 @@
     q.appendChild(el("p", "", (text || t("Scan with your phone to open this page.")) + "\n\n" + url));
     box.appendChild(q);
     var gap = el("div", ""); gap.style.height = "2rem"; box.appendChild(gap);
-    openModal(box, [[t("Close"), "pri", hideModal], [t("Open in the TV's browser"), "", function () {
+    openModal(box, [[t("Close"), "pri", hideModal], qrSizeButton(), [t("Open in the TV's browser"), "", function () {
       launch("com.webos.app.browser", { target: url }, function (r) { if (failed(r)) toast(t("The TV's browser could not be opened.")); });
       hideModal();
     }]]);
+    qrSizeApply();
   }
   /* ---------- Install from phone ----------
      The phone button next to the gear starts a small page on the home network (in this app's
@@ -1769,7 +1780,8 @@
     q.appendChild(tx);
     box.appendChild(q);
     var gap = el("div", ""); gap.style.height = "2rem"; box.appendChild(gap);
-    openModal(box, [[t("Close"), "pri", phoneClose]]);
+    openModal(box, addr ? [[t("Close"), "pri", phoneClose], qrSizeButton()] : [[t("Close"), "pri", phoneClose]]);
+    qrSizeApply();
   }
   function phoneLine(st) {
     if (!st) return "";
