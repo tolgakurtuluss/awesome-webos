@@ -58,11 +58,10 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 ## Apps
 
 ### Media and streaming
-- [Kodi](https://github.com/xbmc/xbmc) - Open-source media player and entertainment hub. The catalog lists webOS 4.0 or later as a requirement. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/xbmc/xbmc?style=flat-square)
 
+- [Kodi](https://github.com/xbmc/xbmc) - Open-source media player and entertainment hub. The catalog lists webOS 4.0 or later as a requirement. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/xbmc/xbmc?style=flat-square)
 - [YouTube AdFree](https://github.com/webosbrew/youtube-webos) - YouTube TV app with ad blocking and SponsorBlock integration. Uninstall the official YouTube app before installing it. ![Stars](https://img.shields.io/github/stars/webosbrew/youtube-webos?style=flat-square)
 - [Plyn](https://github.com/plyn-tv/plyn) - Unofficial native Plex client, not affiliated with Plex. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/plyn-tv/plyn?style=flat-square)
-
 - [Nuvio TV (Smart)](https://github.com/NuvioMedia/NuvioTVSmart) - Official Chromium web-based Nuvio client app. Nuvio TV supports LG webOS TVs from 2020 onward (webOS 5+). ![Stars](https://img.shields.io/github/stars/NuvioMedia/NuvioTVSmart?style=flat-square)
 - [Jellyfin](https://github.com/jellyfin/jellyfin-webos) - Client for Jellyfin Server on webOS. ![Stars](https://img.shields.io/github/stars/jellyfin/jellyfin-webos?style=flat-square)
 - [Nuvio Native Legacy](https://github.com/iqui27/nuvio-native-legacy) - An unofficial native Nuvio client app for LG webOS 3+ TVs. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/iqui27/nuvio-native-legacy?style=flat-square)
@@ -129,12 +128,15 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Memories TV](https://github.com/Whisprin/memories-tv-webos) - Browse a Nextcloud Memories photo and video library from the couch. Needs webOS 23 or later. ![Stars](https://img.shields.io/github/stars/Whisprin/memories-tv-webos?style=flat-square)
 - [Cast Receiver](https://github.com/zeronex98/Cast-Receiver-for-webOS-TV) - DLNA/UPnP receiver that plays video, music and photos cast from phone apps, no root needed. README in Chinese. ![Stars](https://img.shields.io/github/stars/zeronex98/Cast-Receiver-for-webOS-TV?style=flat-square)
 - [TVGO-WebOS](https://github.com/markgyoni/tvgo-webos) - Unofficial Magyar Telekom TV GO client for subscribers in Hungary, with live TV, 7-day catch-up and a programme guide. Needs webOS 6 or later, no root needed. ![Stars](https://img.shields.io/github/stars/markgyoni/tvgo-webos?style=flat-square)
+- [coax](https://github.com/404Developer/coax) - Live TV from your own M3U and EPG sources, on Windows, Android TV and LG webOS TV. ![Stars](https://img.shields.io/github/stars/404Developer/coax?style=flat-square)
+- [kromatv](https://github.com/kromatv/kroma) - Kroma turns the films and series you own into an app for your television, your phone and every other screen. It is free, and it runs on a computer you already have. ![Stars](https://img.shields.io/github/stars/kromatv/kroma?style=flat-square)
+- [velvet](https://github.com/getvelvet/velvet) - Velvet is a free, open-source home cinema you run on a computer you already own. It gathers your local files, Jellyfin or Plex libraries, and stream addons onto one wall. ![Stars](https://img.shields.io/github/stars/getvelvet/velvet?style=flat-square)
 
 ### Games and game streaming
+
 - [Moonlight TV](https://github.com/mariotaku/moonlight-tv) - Lightweight NVIDIA GameStream client for streaming PC games to your TV. Supports up to four controllers. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/moonlight-tv?style=flat-square)
 - [Nightjar](https://github.com/RamazanKara/nightjar) - Moonlight client with a Rust streaming engine for streaming games from a PC running Sunshine. Needs webOS 4 or later. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/RamazanKara/nightjar?style=flat-square)
 - [IHSplay](https://github.com/mariotaku/ihsplay) - SDL2-based Steam Link client for webOS TV. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/mariotaku/ihsplay?style=flat-square)
-
 - [PSBox Cloud Gaming](https://github.com/RafaelNGP/psbox-cloud-gaming) - Xbox Cloud Gaming client with hardware H.264 decoding. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/RafaelNGP/psbox-cloud-gaming?style=flat-square)
 - [RetroArch](https://github.com/webosbrew/RetroArch) - Free, open-source frontend for emulators, game engines, and media players built on the libretro API. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/webosbrew/RetroArch?style=flat-square)
 - [Punktfunk](https://github.com/punktfunk/client-webos/) - Low-latency desktop/game streaming client. ![Native](https://img.shields.io/badge/Native-blueviolet?style=flat-square) ![Stars](https://img.shields.io/github/stars/punktfunk/client-webos?style=flat-square)
@@ -189,6 +191,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Aerial webOS screensaver](https://github.com/rchalaaa/custom-screensaver) - Another aerial-style custom screensaver. ![Stars](https://img.shields.io/github/stars/rchalaaa/custom-screensaver?style=flat-square)
 
 ### TV utilities
+
 - [LGTV Companion](https://github.com/JPersson77/LGTVCompanion) - Windows utility that automatically turns LG webOS TVs on and off with the PC, with command-line control and automation support. ![Stars](https://img.shields.io/github/stars/JPersson77/LGTVCompanion?style=flat-square)
 - [Awesome App Store](https://github.com/tolgakurtuluss/awesome-webos/releases/latest) - Unofficial app store for LG webOS TVs with more than 300 apps from Awesome webOS, the official Homebrew Channel repository and other community sources, with downloads, GitHub stars, screenshots, release notes, update checks and six languages. ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/awesome-webos?style=flat-square)
 - [dts_restore_plus](https://github.com/josippapez/dts_restore_plus) - Restore DTS audio playback (and add Matroska Dolby Vision support) on rooted LG webOS TVs, where LG deliberately removed DTS decoding in firmware. ![Stars](https://img.shields.io/github/stars/josippapez/dts_restore_plus?style=flat-square)
@@ -247,6 +250,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [CA Bundle Manager](https://github.com/alpinesox/lg-homebrew-ca-bundle-updater) - Selects, applies and updates the TV's trusted certificate authorities. Rooted TVs only. ![Stars](https://img.shields.io/github/stars/alpinesox/lg-homebrew-ca-bundle-updater?style=flat-square)
 - [Good Splash Replacer](https://github.com/helv-io/good-splash-replacer) - Replaces the LG logo on the power-off screen with your own image, without writing to flash. Rooted TVs only. ![Stars](https://img.shields.io/github/stars/helv-io/good-splash-replacer?style=flat-square)
 - [Pouch File Manager](https://github.com/tolgakurtuluss/pouch-webos) - A file manager and archive viewer for LG webOS TVs, made for the remote control. ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/pouch-webos?style=flat-square)
+- [LG Camera Overlay](https://github.com/mbsintegrations/LG-Camera-Overlay) - Live camera overlays on LG webOS TVs over native apps and Apple TV HDMI playback, with a portable relay and Home Assistant blueprints. ![Stars](https://img.shields.io/github/stars/mbsintegrations/LG-Camera-Overlay?style=flat-square)
 
 ### Privacy and debloating
 
@@ -259,8 +263,8 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [LGPrivacyShield](https://github.com/snapetech-org/LGPrivacyShield) - Shows Live Plus and voice status, adjusts the privacy controls your TV supports and saves settings to restore later. Some settings need root. ![Stars](https://img.shields.io/github/stars/snapetech-org/LGPrivacyShield?style=flat-square)
 
 ### Launchers and home screens
-- [Free My TV](https://github.com/simbasjungles/free-my-tv) - A fast, ad-free home screen for Google TV, LG webOS and Samsung Tizen. One button to undo. ![Stars](https://img.shields.io/github/stars/simbasjungles/free-my-tv?style=flat-square)
 
+- [Free My TV](https://github.com/simbasjungles/free-my-tv) - A fast, ad-free home screen for Google TV, LG webOS and Samsung Tizen. One button to undo. ![Stars](https://img.shields.io/github/stars/simbasjungles/free-my-tv?style=flat-square)
 - [Glasshouse](https://github.com/rorygallagher2024/glasshouse) - Rooted-TV dashboard with a home screen, app management, debloating, ad blocking, and custom screensavers. ![Stars](https://img.shields.io/github/stars/rorygallagher2024/glasshouse?style=flat-square)
 - [CleanYourTV](https://github.com/lasharor/cleanyourtv-WebOS) - A home screen that replaces LG's Home on rooted LG webOS TVs; requires root and the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/lasharor/cleanyourtv-WebOS?style=flat-square)
 - [Clean Your TV (Razdva122)](https://github.com/Razdva122/clean-your-tv-lg-webos) - A customizable home screen with an app grid and dock. Install from a computer or Android device using LG Developer Mode without root, or use an existing root connection. ![Stars](https://img.shields.io/github/stars/Razdva122/clean-your-tv-lg-webos?style=flat-square)
