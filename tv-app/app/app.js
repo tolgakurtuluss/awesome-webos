@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.2.2";
+  var VERSION = "1.2.4";
   var SELF = "com.tk.awesomewebos";
   var SVC = "luna://com.tk.awesomewebos.service/";
   var NAME = "Awesome App Store";
@@ -333,7 +333,7 @@
     running = a;
     job.text = "Downloading";
     refreshJob(a);
-    var viaOwn = useOwn();
+    var viaOwn = useOwn() || !!a.tryOwn;
     if (viaOwn && a.id === SELF) toast(t("Awesome App Store closes while it updates itself. Open it again in a minute."), 6000);
     var params = viaOwn ? { id: a.id, ipkUrl: m.ipkUrl, sha256: m.ipkHash.sha256, subscribe: true } :
       { id: a.id, ipkUrl: m.ipkUrl, ipkHash: m.ipkHash.sha256, subscribe: true };
@@ -347,10 +347,26 @@
           runQueue();
           return true;
         }
+        // Homebrew Channel took the job but its install failed: on some TVs without root it can't
+        // hand packages to the TV's installer. The app's own installer gets one try.
+        if (!viaOwn && own.service !== false) {
+          a.tryOwn = true;
+          a.hbcError = r.errorText || "";
+          running = null;
+          job.text = "Waiting";
+          job.progress = 0;
+          queue.unshift(a);
+          runQueue();
+          return true;
+        }
+        delete a.tryOwn;
         delete jobs[a.id];
         running = null;
         refreshJob(a);
-        toast(t("{0} was not installed: {1}", a.title, r.errorText || (viaOwn ? t("The app's service reported an error.") : t("Homebrew Channel reported an error."))), 8000);
+        var why = r.errorText || (viaOwn ? t("The app's service reported an error.") : t("Homebrew Channel reported an error."));
+        if (a.hbcError) why += " (Homebrew Channel: " + a.hbcError + ")";
+        delete a.hbcError;
+        toast(t("{0} was not installed: {1}", a.title, why), 12000);
         if (a.onDone) a.onDone(false);
         runQueue();
         return true;
@@ -358,6 +374,7 @@
       if (r.statusText) job.text = /instal/i.test(r.statusText) ? "Installing" : /download/i.test(r.statusText) ? "Downloading" : r.statusText.replace(/…|\.\.\./g, "");
       if (typeof r.progress === "number") job.progress = r.progress;
       if (r.finished) {
+        if (a.tryOwn) { delete a.tryOwn; delete a.hbcError; switchToOwn(""); }
         delete jobs[a.id];
         running = null;
         installed[a.id] = m.version;
@@ -1653,6 +1670,7 @@
     var n0 = current();
     if (n0) n0.className = n0.className.replace(/ ?\bfocus\b/g, "");
     $("modal").hidden = true;
+    $("modal-box").className = $("modal-box").className.replace(/ ?\bqr-big\b/g, "");
     modalCtx = null;
     ctx = beforeModal.ctx;
     inTabs = beforeModal.inTabs;
@@ -1670,6 +1688,15 @@
       return img;
     } catch (e) { return null; }
   }
+  /* A QR code can be shown larger on demand (#104): on a 720p panel the normal size can be too
+     small for a phone with a poor camera. The choice stays for the rest of the session. */
+  var qrBig = false;
+  function qrSizeApply() {
+    var box = $("modal-box"), b = box.querySelector(".qr-size");
+    box.className = box.className.replace(/ ?\bqr-big\b/g, "") + (qrBig ? " qr-big" : "");
+    if (b) b.textContent = qrBig ? t("Smaller code") : t("Larger code");
+  }
+  function qrSizeButton() { return [qrBig ? t("Smaller code") : t("Larger code"), "qr-size", function () { qrBig = !qrBig; qrSizeApply(); }]; }
   function showQr(url, title, text) {
     var box = $("modal-box");
     clear(box);
@@ -1679,10 +1706,11 @@
     q.appendChild(el("p", "", (text || t("Scan with your phone to open this page.")) + "\n\n" + url));
     box.appendChild(q);
     var gap = el("div", ""); gap.style.height = "2rem"; box.appendChild(gap);
-    openModal(box, [[t("Close"), "pri", hideModal], [t("Open in the TV's browser"), "", function () {
+    openModal(box, [[t("Close"), "pri", hideModal], qrSizeButton(), [t("Open in the TV's browser"), "", function () {
       launch("com.webos.app.browser", { target: url }, function (r) { if (failed(r)) toast(t("The TV's browser could not be opened.")); });
       hideModal();
     }]]);
+    qrSizeApply();
   }
   /* ---------- Install from phone ----------
      The phone button next to the gear starts a small page on the home network (in this app's
@@ -1752,7 +1780,8 @@
     q.appendChild(tx);
     box.appendChild(q);
     var gap = el("div", ""); gap.style.height = "2rem"; box.appendChild(gap);
-    openModal(box, [[t("Close"), "pri", phoneClose]]);
+    openModal(box, addr ? [[t("Close"), "pri", phoneClose], qrSizeButton()] : [[t("Close"), "pri", phoneClose]]);
+    qrSizeApply();
   }
   function phoneLine(st) {
     if (!st) return "";

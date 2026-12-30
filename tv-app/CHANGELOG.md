@@ -2,6 +2,18 @@
 
 All notable changes to Awesome App Store (formerly the Awesome webOS TV app). The release workflow takes each version's notes from this file.
 
+## 1.2.4 (2026-12-30)
+
+- New: **Larger code** button on every QR code window (an app's project page and Install from phone). It shows the code about twice as large and keeps it sharp, for 720p TVs and phone cameras that can't read the normal size ([#104](https://github.com/tolgakurtuluss/awesome-webos/issues/104)). The choice stays until the app is closed.
+- Fixed: app pages showed only the QR code where the project's README has screenshots. The catalog skipped every picture kept in a project's own repository, because GitHub gives those as relative paths. Screenshots now come back with the next catalog build, also on the website; no app update is needed for that part.
+
+## 1.2.3 (2026-12-29)
+
+- Fixed: on some TVs without root (reported on webOS 6.5.3), apps downloaded but then failed to install. When Homebrew Channel takes a job but its install fails, the app now tries its own installer once for that app, and keeps using it if that works.
+- Changed: the app's own installer tries more ways before it gives up: through its own service and through the TV's `luna-send-pub` tool, first with the package in `/media/developer/temp` and then with a copy in `/tmp`. The package file is made readable for the TV's installer.
+- Changed: when an install fails, the message shows the TV's error text from both Homebrew Channel and the app's own installer, so it can be reported as it is.
+- Not yet tried on a webOS 6 TV.
+
 ## 1.2.2 (2026-12-29)
 
 - Changed: the "New and updated" shelf and the New and Updated labels now cover the last 3 days instead of 14, so they show what actually just changed. The catalog is now built every day, so a new release reaches the shelf within a day.

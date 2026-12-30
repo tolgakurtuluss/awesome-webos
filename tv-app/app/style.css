@@ -299,3 +299,12 @@ body.oled .shot.qrshot { background: #fff; }
 .phonebox .phone-addr { color: #fff; font-weight: 600; word-break: break-all; }
 .phonebox .phone-st { color: #b8aeff; min-height: 2.1rem; }
 #modal p { white-space: pre-line; }
+
+/* Larger QR code on demand (#104). Pixels stay sharp when the small code image is scaled up. */
+img.qr { image-rendering: -webkit-optimize-contrast; image-rendering: pixelated; }
+#modal .box.qr-big { width: 56rem; margin-left: -28rem; }
+#modal .box.qr-big .qrbox { -webkit-flex-direction: column; flex-direction: column; }
+#modal .box.qr-big .qrbox img.qr { width: 44rem; height: 44rem; padding: 1.4rem; }
+#modal .box.qr-big .qrbox > p, #modal .box.qr-big .phone-tx p { display: none; }
+#modal .box.qr-big .phone-tx { margin: 1rem 0 0; text-align: center; }
+#modal .box.qr-big .phone-tx p.phone-addr, #modal .box.qr-big .phone-tx p.phone-st { display: block; margin: 0 0 .4rem; max-width: none; }
