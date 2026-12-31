@@ -4,8 +4,8 @@
   ],
   "asset": {
     "Razdva122/clean-your-tv-lg-webos": {
-      "^click\\.cytv\\.installer_[0-9]+\\.[0-9]+\\.[0-9]+_all\\.ipk$": "Root Setup, webOS 5+",
-      "^click\\.cytv\\.setup_[0-9]+\\.[0-9]+\\.[0-9]+_all\\.ipk$": "No-root Setup, webOS 4+"
+      "^click\\.cytv\\.installer_[0-9]+\\.[0-9]+\\.[0-9]+_all\\.ipk$": "webOS 5+",
+      "^click\\.cytv\\.setup_[0-9]+\\.[0-9]+\\.[0-9]+_all\\.ipk$": "webOS 4+"
     },
     "NuvioMedia/NuvioTVSmart": {
       "^NuvioTV-webOS-[\\d.]+\\.ipk$": "4K/8K",
