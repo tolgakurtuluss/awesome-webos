@@ -130,6 +130,7 @@
     "alpinesox/lg-homebrew-ca-bundle-updater": true,
     "helv-io/good-splash-replacer": true,
     "lucaasdias/bt-unlock": true,
+    "RF1705/webos-duke3d": "optional",
     "RF1705/webos-network-storage": true,
     "snapetech-org/LGPrivacyShield": "optional",
     "steam20011972-code/tv-vpn": true,
