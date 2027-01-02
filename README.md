@@ -272,6 +272,7 @@ Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements 
 - [Pouch File Manager](https://github.com/tolgakurtuluss/pouch-webos) - A file manager and archive viewer for LG webOS TVs, made for the remote control. ![Stars](https://img.shields.io/github/stars/tolgakurtuluss/pouch-webos?style=flat-square)
 - [Perimeter](https://github.com/ByteThis/webos-tapo-camera) - Live view of up to 10 TP-Link Tapo cameras on rooted 64-bit TVs with webOS 10 or later; tested on an OLED G5. ![Stars](https://img.shields.io/github/stars/ByteThis/webos-tapo-camera?style=flat-square)
 - [Ridge for Proton VPN](https://github.com/Diederiki/ridge-webos) - Unofficial Proton VPN client for rooted TVs that switches between saved WireGuard servers with the remote. Not affiliated with Proton. ![Stars](https://img.shields.io/github/stars/Diederiki/ridge-webos?style=flat-square)
+- [webOS-Controllers](https://github.com/Cazed/webOS-Controllers) - Pairs and connects Bluetooth game controllers on rooted TVs, with a fix for Xbox Series X|S controllers that connect but have no working buttons. Tested on webOS 4.4 with a 43UK6200PLA. Requires root and the Homebrew Channel. ![Stars](https://img.shields.io/github/stars/Cazed/webOS-Controllers?style=flat-square)
 
 ### Privacy and debloating
 

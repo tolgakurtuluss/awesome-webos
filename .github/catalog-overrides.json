@@ -173,7 +173,8 @@
     "IrvingGuerra/lglow": true,
     "gprot42/webos-launch-home": true,
     "hoangvya19/lg-tv-webos-vibehack": "optional",
-    "trk501/lg-soundbar-volume-osd": true
+    "trk501/lg-soundbar-volume-osd": true,
+    "Cazed/webOS-Controllers": true
   },
   "allow_prerelease": [
     "altheus/Luge",
