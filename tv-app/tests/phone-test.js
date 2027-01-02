@@ -47,8 +47,29 @@ p.start(function (err, st) {
                   var file = path.join(dir, s.file.token + '.ipk');
                   p.stop();
                   assert.ok(!fs.existsSync(file), 'file removed when the page stops');
-                  console.log('install-from-phone test passed (' + s.file.id + ' ' + s.file.version + ')');
-                  process.exit(0);
+                  var raceResults = [];
+                  function onRace(e, st2) {
+                    assert.ifError(e);
+                    raceResults.push(st2);
+                    if (raceResults.length < 2) return;
+                    assert.strictEqual(raceResults[0].port, raceResults[1].port, 'concurrent start shares port');
+                    assert.strictEqual(raceResults[0].pin, raceResults[1].pin, 'concurrent start shares pin');
+                    assert.strictEqual(raceResults[0].key, raceResults[1].key, 'concurrent start shares key');
+                    p.stop();
+                    var p2 = new Phone({ dirs: [dir], onChange: function () {} });
+                    p2.start(function (e2) {
+                      assert.ok(e2, 'stop during start cancels pending start');
+                      setTimeout(function () {
+                        assert.strictEqual(p2.server, null, 'late listen does not leave server running');
+                        assert.strictEqual(p2.port, 0, 'late listen does not set port');
+                        console.log('install-from-phone test passed (' + s.file.id + ' ' + s.file.version + ')');
+                        process.exit(0);
+                      }, 50);
+                    });
+                    p2.stop();
+                  }
+                  p.start(onRace);
+                  p.start(onRace);
                 });
               });
             });
