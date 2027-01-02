@@ -23,6 +23,7 @@ function Phone(opts) {
   this.onChange = opts.onChange || function () {};
   this.dirs = opts.dirs || DIRS;
   this.server = null; this.port = 0; this.pin = ''; this.key = '';
+  this._starting = null; this._gen = 0;
   this.fails = 0; this.lockedUntil = 0;
   this.file = null;      // { token, path, name, size, sha256, id, version, title }
   this.status = '';      // shown on the phone page: waiting, received, installing, installed, failed
@@ -42,31 +43,51 @@ Phone.prototype.state = function () {
 Phone.prototype.start = function (cb) {
   var self = this;
   if (this.server) return cb(null, this.state());
+  if (this._starting) { this._starting.push(cb); return; }
+  var gen = ++this._gen;
+  this._starting = [cb];
+  function finish(err, state) {
+    var pending = self._starting || [];
+    self._starting = null;
+    for (var i = 0; i < pending.length; i++) pending[i](err, state);
+  }
   this.pin = String(1000 + crypto.randomBytes(2).readUInt16BE(0) % 9000);
   this.key = crypto.randomBytes(12).toString('hex');
   this.fails = 0; this.status = 'waiting'; this.receiving = null;
   var ports = PORTS.slice();
   (function tryPort() {
-    if (!ports.length) return cb(new Error('no free port'));
+    if (gen !== self._gen) return;
+    if (!ports.length) return finish(new Error('no free port'));
     var port = ports.shift(), srv = http.createServer(function (req, res) { self._handle(req, res); });
-    srv.once('error', function () { tryPort(); });
+    srv.once('error', function () {
+      if (gen !== self._gen) return;
+      tryPort();
+    });
     srv.listen(port, '0.0.0.0', function () {
+      if (gen !== self._gen) { try { srv.close(); } catch (e) {} return; }
       self.server = srv; self.port = srv.address().port;
       srv.on('error', function (e) { self.log('phone: ' + e.message); });
       self.log('install from phone on port ' + self.port);
       self.onChange();
-      cb(null, self.state());
+      finish(null, self.state());
     });
   })();
 };
 
 Phone.prototype.stop = function () {
+  this._gen++;
+  var pending = this._starting;
+  this._starting = null;
   if (this.server) { try { this.server.close(); } catch (e) {} }
   this.server = null; this.port = 0; this.key = ''; this.pin = '';
   this.discard();
   this.status = ''; this.receiving = null;
   this.log('install from phone off');
   this.onChange();
+  if (pending) {
+    var err = new Error('stopped');
+    for (var i = 0; i < pending.length; i++) pending[i](err);
+  }
 };
 
 Phone.prototype.discard = function () {
