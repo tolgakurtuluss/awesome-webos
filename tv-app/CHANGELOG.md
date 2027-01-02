@@ -2,6 +2,10 @@
 
 All notable changes to Awesome App Store (formerly the Awesome webOS TV app). The release workflow takes each version's notes from this file.
 
+## 1.2.5 (2027-01-02)
+
+- Fixed: the Install from phone page could leave a second web server running on the TV. When the page was asked to start twice in quick succession, two servers started on ports 8905 and 8906, and turning the page off closed only one of them. Both requests now share one server, and turning the page off while it is still starting closes it too ([#119](https://github.com/tolgakurtuluss/awesome-webos/issues/119), fixed by [@kirangitlabs](https://github.com/kirangitlabs) in [#120](https://github.com/tolgakurtuluss/awesome-webos/pull/120)).
+
 ## 1.2.4 (2026-12-30)
 
 - New: **Larger code** button on every QR code window (an app's project page and Install from phone). It shows the code about twice as large and keeps it sharp, for 720p TVs and phone cameras that can't read the normal size ([#104](https://github.com/tolgakurtuluss/awesome-webos/issues/104)). The choice stays until the app is closed.
