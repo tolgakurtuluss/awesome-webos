@@ -58,6 +58,7 @@
     "altheus/Luge": "optional",
     "ohmybahgosh/TiviBro": "optional",
     "Valnjes/LG-WebOS-TV-Shield-AdGuardHome": true,
+    "nickcst/LG-WebOS-8bitdo-Driver": true,
     "depius/uxair-webos": true,
     "sodasoba1/BrewDash": true,
     "tr33k/smart-lg-remote": true,
