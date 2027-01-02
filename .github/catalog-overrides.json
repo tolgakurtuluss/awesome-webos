@@ -7,6 +7,10 @@
       "^click\\.cytv\\.installer_[0-9]+\\.[0-9]+\\.[0-9]+_all\\.ipk$": "Root Setup, webOS 5+",
       "^click\\.cytv\\.setup_[0-9]+\\.[0-9]+\\.[0-9]+_all\\.ipk$": "No-root Setup, webOS 4+"
     },
+    "depius/uxair-webos": {
+      "-webOS3-4-Starfish\\.ipk$": "Starfish, webOS 3-4",
+      "-webOS5plus-NDL-Beta\\.ipk$": "NDL beta, webOS 5+"
+    },
     "NuvioMedia/NuvioTVSmart": {
       "^NuvioTV-webOS-[\\d.]+\\.ipk$": "4K/8K",
       "^NuvioTV-webOS-FullHD-[\\d.]+\\.ipk$": "Full HD"
@@ -53,9 +57,11 @@
     "Razdva122/clean-your-tv-lg-webos": "optional",
     "altheus/Luge": "optional",
     "ohmybahgosh/TiviBro": "optional",
+    "Valnjes/LG-WebOS-TV-Shield-AdGuardHome": true,
+    "depius/uxair-webos": true,
     "sodasoba1/BrewDash": true,
     "tr33k/smart-lg-remote": true,
-    "Valnjes/LG-WebOS-NetBird": true,
+    "Valnjes/LG-WebOS-NetBird-Manager-Client": true,
     "lewisdoesstuff/webos-nxe": true,
     "nexoraDV/nexora-radio": false,
     "tolgakurtuluss/openarena-webos": false,
