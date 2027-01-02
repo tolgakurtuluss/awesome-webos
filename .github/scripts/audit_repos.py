@@ -29,7 +29,7 @@ def api(repo):
     except urllib.error.HTTPError as e:
         if e.code in (404, 451):
             return None
-        sys.exit(f"API hatası {e.code}: {repo}")
+        sys.exit(f"API error {e.code}: {repo}")
 
 
 def entries():
@@ -73,21 +73,21 @@ for n, (cat, name, repo) in enumerate(entries()):
     pushed = datetime.fromisoformat(data["pushed_at"].replace("Z", "+00:00"))
     age = (now - pushed).days
     if age > STALE_DAYS:
-        stale.append(f"{name} (`{repo}`) — son push {age} gün önce")
+        stale.append(f"{name} (`{repo}`) — last push {age} days ago")
     if data["full_name"].lower() != repo.lower():
         renamed.append(f"{name}: `{repo}` → `{data['full_name']}`")
     if not data.get("license"):
         nolic.append(f"{name} (`{repo}`)")
 
 sections = [
-    ("Arşivlenmiş (listeden çıkarılmalı)", archived),
-    ("Bulunamayan / devre dışı", missing),
-    (f"{STALE_DAYS} günden uzun süredir güncellenmeyen", stale),
-    ("Taşınmış / yeniden adlandırılmış (linki güncelle)", renamed),
-    ("Lisans dosyası bulunmayan (bilgi)", nolic),
-    ("GitHub dışı (otomatik denetlenemedi)", nongh),
+    ("Archived (remove from the list)", archived),
+    ("Not found or disabled", missing),
+    (f"No push for more than {STALE_DAYS} days", stale),
+    ("Moved or renamed (update the link)", renamed),
+    ("No license file (for information)", nolic),
+    ("Not on GitHub (not checked automatically)", nongh),
 ]
-md = [f"# Repo sağlık denetimi ({len(seen)} repo)", ""]
+md = [f"# Repo health check ({len(seen)} repositories)", ""]
 for title, items in sections:
     md += [f"## {title} ({len(items)})", ""] + [f"- {x}" for x in items] + [""]
 text = "\n".join(md)
