@@ -48,10 +48,10 @@ Many apps in this list are also available as a ready-to-use **Homebrew Channel r
 To install from your TV, add this address as a custom repository in Homebrew Channel on a rooted TV:
 
 ```
-https://tinyurl.com/awesomewebos
+https://tolgakurtuluss.github.io/awesome-webos/apps.json
 ```
 
-The short address points to `https://tolgakurtuluss.github.io/awesome-webos/apps.json`, which you can also use directly. Apps that are already in the official webosbrew repository are not duplicated.
+Use this full address. Homebrew Channel 0.8.0 cannot load the catalog through a short link such as TinyURL, most likely because the redirect does not allow other sites to read it (see [#109](https://github.com/tolgakurtuluss/awesome-webos/issues/109)). Apps that are already in the official webosbrew repository are not duplicated.
 
 Want your app in the catalog? See [CATALOG.md](CATALOG.md) for the requirements and steps. Like everything on this list, the catalog is unofficial and not audited, so read the safety notes at the top of this page first.
 
