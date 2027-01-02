@@ -114,7 +114,7 @@ hr.sep{height:0;margin:8px 0 28px;border:0;border-top:1px solid var(--line)}
 .steps li:before{content:counter(s);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--pri-soft);color:var(--pri);font-weight:700;font-size:.85rem;text-align:center;line-height:26px}
 .steps li strong{color:var(--ink)}
 .addr{display:flex;align-items:stretch;margin-top:10px}
-.addr code{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--bg);color:var(--pri);font:700 1rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font:700 clamp(.85rem,2vw,1.15rem)/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addr code{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--bg);color:var(--pri);font:700 1rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font:700 clamp(.85rem,2vw,1.15rem)/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .addr .btn{border-radius:0 12px 12px 0}
 .full{margin:10px 0 0;font-size:.82rem;color:var(--faint)}
 .tvapp{display:flex;align-items:flex-start;margin:6px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:.88rem}
@@ -330,9 +330,9 @@ iframe{flex:1;width:100%;border:0;background:var(--surface);margin-bottom:env(sa
       <ol class="steps">
         <li>Open <strong>Homebrew Channel</strong> and go to <strong>Settings</strong>.</li>
         <li>Choose <strong>Add repository</strong>.</li>
-        <li>Enter this address. It is short on purpose, so it is easy to type with a remote.
-          <div class="addr"><code>https://tinyurl.com/awesomewebos</code><button class="btn pri" data-copy="https://tinyurl.com/awesomewebos">Copy</button></div>
-          <p class="full">Or use the full address: <button id="copy-full"></button></p>
+        <li>Enter this address.
+          <div class="addr"><code id="catalog-addr">https://tolgakurtuluss.github.io/awesome-webos/apps.json</code><button class="btn pri" id="copy-catalog" data-copy="https://tolgakurtuluss.github.io/awesome-webos/apps.json">Copy</button></div>
+          <p class="full">Short links such as TinyURL don't load in Homebrew Channel 0.8.0, so type the full address.</p>
         </li>
       </ol>
       <p class="tvapp"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M9 20h6"/></svg><span>Prefer to browse on the TV? Get <b><a href="https://tolgakurtuluss.github.io/awesome-webos/?official=1#com.tk.awesomewebos">Awesome App Store</a></b> for your TV to reach more than 300 apps.</span></p>
@@ -448,7 +448,6 @@ var CAT = {}; CATS.forEach(function (c) { CAT[c[0]] = { name: c[1], rgb: c[2], d
 var ALL = { name: "All apps", rgb: "255,198,92", desc: "Everything in one list" };
 var SHELF_SIZE = 6;
 var FRESH_DAYS = 3; // how long an app stays on the "New and updated" shelf
-var TINY = "https://tinyurl.com/awesomewebos";
 
 function $(id) { return document.getElementById(id); }
 function el(tag, props) {
@@ -491,8 +490,8 @@ var expanded = {}; // shelves opened with "Show all" on the All apps view
 
 /* Copy buttons */
 var catalogUrl = new URL("apps.json", location.href).href;
-$("copy-full").textContent = catalogUrl;
-$("copy-full").setAttribute("data-copy", catalogUrl);
+$("catalog-addr").textContent = catalogUrl;
+$("copy-catalog").setAttribute("data-copy", catalogUrl);
 function toast(t) { var n = $("toast"); n.textContent = t; n.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { n.classList.remove("show"); }, 1800); }
 document.addEventListener("click", function (e) {
   var b = e.target.closest && e.target.closest("[data-copy]"); if (!b) return;

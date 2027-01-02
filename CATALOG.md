@@ -16,10 +16,7 @@ Catalog URL:
 https://tolgakurtuluss.github.io/awesome-webos/apps.json
 ```
 
-Shortened Alternative Catalog URL:
-```
-https://tinyurl.com/awesomewebos
-```
+Use this full address. Short links such as `https://tinyurl.com/awesomewebos` don't load in Homebrew Channel 0.8.0, most likely because the redirect does not allow other sites to read it ([#109](https://github.com/tolgakurtuluss/awesome-webos/issues/109)).
 
 
 - **Homebrew Channel:** add the URL as a custom repository in the app's settings, then browse and install apps from it. Requires a rooted TV with the Homebrew Channel.
