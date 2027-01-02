@@ -286,7 +286,7 @@ body.lite #pop { -webkit-transition: none; transition: none; }
 body.lite .card { opacity: 1; }
 
 /* First item of the screenshot strip on an app page: a QR code for the project's GitHub page. */
-.shot.qrshot { width: 22.5rem; background: #fff; color: #10122a; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; padding: 1.2rem; text-align: center; }
+.shot.qrshot { width: 22.5rem; background: #fff; color: #10122a; display: -webkit-inline-flex; display: inline-flex; vertical-align: top; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; padding: 1.2rem; text-align: center; }
 .shot.qrshot img.qr { width: 13.5rem; height: 13.5rem; object-fit: contain; }
 .shot.qrshot .qrt b { display: block; font-size: 1.2rem; margin-top: .6rem; }
 .shot.qrshot .qrt span { display: block; font-size: .95rem; color: #4a4e70; margin-top: .25rem; word-break: break-all; }

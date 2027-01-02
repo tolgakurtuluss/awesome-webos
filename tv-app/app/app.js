@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.2.5";
+  var VERSION = "1.2.6";
   var SELF = "com.tk.awesomewebos";
   var SVC = "luna://com.tk.awesomewebos.service/";
   var NAME = "Awesome App Store";

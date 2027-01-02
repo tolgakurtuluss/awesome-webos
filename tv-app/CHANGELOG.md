@@ -2,6 +2,10 @@
 
 All notable changes to Awesome App Store (formerly the Awesome webOS TV app). The release workflow takes each version's notes from this file.
 
+## 1.2.6 (2027-01-02)
+
+- Fixed: on an app's page, the Screenshots row broke in two. The project's QR code card stood alone on the first line and the screenshots moved to a second line, so moving along the row slid the pictures sideways and the last one was cut off at the screen's edge. The QR card now sits in the same row as the screenshots, on every screen size.
+
 ## 1.2.5 (2027-01-02)
 
 - Fixed: the Install from phone page could leave a second web server running on the TV. When the page was asked to start twice in quick succession, two servers started on ports 8905 and 8906, and turning the page off closed only one of them. Both requests now share one server, and turning the page off while it is still starting closes it too ([#119](https://github.com/tolgakurtuluss/awesome-webos/issues/119), fixed by [@kirangitlabs](https://github.com/kirangitlabs) in [#120](https://github.com/tolgakurtuluss/awesome-webos/pull/120)).
